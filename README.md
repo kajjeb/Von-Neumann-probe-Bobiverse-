@@ -55,6 +55,10 @@ Add mulitple Supermini Fleets
 
 ### Update 10
 
+Add Guppies!
+
+### Update 11
+
 exploration missions on planets (gravity wells)
 
 ### Final update
