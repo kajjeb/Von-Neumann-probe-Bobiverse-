@@ -6,6 +6,10 @@ One ESP32-S3 full board to act as a fleet gateway, BobNet.
 
 Multiple ESP32-S3 Superminis to create Fleets.
 
+All of this is then uploaded to a website to see the actual travel in space.
+
+Can we add exploration missions on planets (gravity wells) later ?
+
 
 ## Rough timeline of what's planned:
 
@@ -48,6 +52,10 @@ Transfer the html page to github pages
 ### Update 9
 
 Add mulitple Supermini Fleets
+
+### Update 10
+
+exploration missions on planets (gravity wells)
 
 ### Final update
 
