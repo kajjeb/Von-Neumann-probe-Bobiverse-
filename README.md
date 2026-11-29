@@ -51,7 +51,7 @@ Transfer the html page to github pages
 
 ### Update 9
 
-Add mulitple Supermini Fleets
+Add mulitple Supermini Fleets, self replication
 
 ### Update 10
 
@@ -60,6 +60,10 @@ Add Guppies!
 ### Update 11
 
 exploration missions on planets (gravity wells)
+
+### Update 12
+
+set the environment from earth. Add 3D.
 
 ### Final update
 
