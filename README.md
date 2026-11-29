@@ -1,5 +1,10 @@
 # Von-Neumann-probe-Bobiverse-
-Trying to create an artificial neural network on traveling space probes based on the Bobiverse books
+
+Trying to create an artificial neural network on traveling space probes based on the Bobiverse books.
+
+One ESP32-S3 full board to act as a fleet gateway, BobNet.
+
+Multiple ESP32-S3 Superminis to create Fleets.
 
 
 ## Rough timeline of what's planned:
@@ -39,6 +44,10 @@ modify the HTML5 canvas to draw tail-particle lines behind each ship to chart th
 ### Update 8
 
 Transfer the html page to github pages
+
+### Update 9
+
+Add mulitple Supermini Fleets
 
 ### Final update
 
