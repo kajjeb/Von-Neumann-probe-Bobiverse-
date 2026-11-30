@@ -35,7 +35,9 @@ set up on-chip flash memory saving (Preferences API) so the ESP32 doesn't forget
 
 ### Update 6
 
-add a way to see the ships position on a website once per hour
+add a way to see the ships position on a website once per hour on a separate node called BobNet, the gateway. 
+
+The gateway could also hold a persistent real world universe map, or solar system, to create real life travel, with gravity wells and spin.
 
 ### Update 7
 
@@ -51,7 +53,7 @@ Transfer the html page to github pages
 
 ### Update 9
 
-Add mulitple Supermini Fleets, self replication
+Add mulitple Supermini Fleets, self replication,all communicating thru SCUT, for real time positions.
 
 ### Update 10
 
