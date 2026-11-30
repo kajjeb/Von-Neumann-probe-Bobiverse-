@@ -55,6 +55,8 @@ Transfer the html page to github pages
 
 Add mulitple Supermini Fleets, self replication,all communicating thru SCUT, for real time positions.
 
+I would add an ANN to determine 3 outcomes: exploration of system, travel or replicate. 9-6-3 model. Some changes (input) come from the gateway.
+
 ### Update 10
 
 Add Guppies!
@@ -62,6 +64,8 @@ Add Guppies!
 ### Update 11
 
 exploration missions on planets (gravity wells)
+
+add resources gathering to gateway. trade to clone.
 
 ### Update 12
 
