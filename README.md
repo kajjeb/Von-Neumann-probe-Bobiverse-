@@ -10,6 +10,8 @@ All of this is then uploaded to a website to see the actual travel in space.
 
 Can we add exploration missions on planets (gravity wells) later ?
 
+### The TicTacToe Timeline might actually be better.
+
 
 ## Rough timeline of what's planned:
 
