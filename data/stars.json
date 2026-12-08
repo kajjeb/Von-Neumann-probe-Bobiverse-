@@ -1,0 +1,31 @@
+{
+  "_note": "Real nearby stars. ra_h = right ascension in hours, dec_deg = declination in degrees, ly = distance from the Sun in light years. Rounded catalogue values (public facts), list chosen for Project 2. x,y,z in ly are computed by the site: x = ly*cos(dec)*cos(ra), y = ly*cos(dec)*sin(ra), z = ly*sin(dec), with ra in radians (ra_h * 15 degrees).",
+  "stars": [
+    {"name": "Sol",              "type": "G2V",  "ra_h": 0.00,  "dec_deg":   0.00, "ly":  0.0},
+    {"name": "Alpha Centauri",   "type": "G2V",  "ra_h": 14.66, "dec_deg": -60.83, "ly":  4.37},
+    {"name": "Barnard's Star",   "type": "M4V",  "ra_h": 17.96, "dec_deg":   4.69, "ly":  5.96},
+    {"name": "Wolf 359",         "type": "M6V",  "ra_h": 10.94, "dec_deg":   7.01, "ly":  7.9},
+    {"name": "Lalande 21185",    "type": "M2V",  "ra_h": 11.06, "dec_deg":  35.97, "ly":  8.3},
+    {"name": "Sirius",           "type": "A1V",  "ra_h": 6.75,  "dec_deg": -16.72, "ly":  8.6},
+    {"name": "Epsilon Eridani",  "type": "K2V",  "ra_h": 3.55,  "dec_deg":  -9.46, "ly": 10.5},
+    {"name": "61 Cygni",         "type": "K5V",  "ra_h": 21.12, "dec_deg":  38.75, "ly": 11.4},
+    {"name": "Procyon",          "type": "F5IV", "ra_h": 7.66,  "dec_deg":   5.22, "ly": 11.5},
+    {"name": "Groombridge 34",   "type": "M1V",  "ra_h": 0.30,  "dec_deg":  44.02, "ly": 11.6},
+    {"name": "Epsilon Indi",     "type": "K5V",  "ra_h": 22.06, "dec_deg": -56.79, "ly": 11.9},
+    {"name": "Tau Ceti",         "type": "G8V",  "ra_h": 1.73,  "dec_deg": -15.94, "ly": 11.9},
+    {"name": "Omicron2 Eridani", "type": "K0V",  "ra_h": 4.25,  "dec_deg":  -7.65, "ly": 16.3},
+    {"name": "Altair",           "type": "A7V",  "ra_h": 19.85, "dec_deg":   8.87, "ly": 16.7},
+    {"name": "Eta Cassiopeiae",  "type": "G0V",  "ra_h": 0.82,  "dec_deg":  57.82, "ly": 19.4},
+    {"name": "82 Eridani",       "type": "G8V",  "ra_h": 3.33,  "dec_deg": -43.07, "ly": 19.7},
+    {"name": "Delta Pavonis",    "type": "G8IV", "ra_h": 20.15, "dec_deg": -66.18, "ly": 19.9},
+    {"name": "Beta Hydri",       "type": "G2IV", "ra_h": 0.43,  "dec_deg": -77.25, "ly": 24.3},
+    {"name": "Vega",             "type": "A0V",  "ra_h": 18.62, "dec_deg":  38.78, "ly": 25.0},
+    {"name": "Fomalhaut",        "type": "A3V",  "ra_h": 22.96, "dec_deg": -29.62, "ly": 25.1},
+    {"name": "Zeta Tucanae",     "type": "F9V",  "ra_h": 0.33,  "dec_deg": -64.87, "ly": 28.0},
+    {"name": "Gamma Leporis",    "type": "F6V",  "ra_h": 5.74,  "dec_deg": -22.45, "ly": 29.1},
+    {"name": "Delta Eridani",    "type": "K0IV", "ra_h": 3.72,  "dec_deg":  -9.76, "ly": 29.5},
+    {"name": "Kappa Ceti",       "type": "G5V",  "ra_h": 3.32,  "dec_deg":   3.37, "ly": 29.9},
+    {"name": "Gamma Pavonis",    "type": "F9V",  "ra_h": 21.44, "dec_deg": -65.37, "ly": 30.2},
+    {"name": "Pollux",           "type": "K0III","ra_h": 7.76,  "dec_deg":  28.03, "ly": 33.8}
+  ]
+}

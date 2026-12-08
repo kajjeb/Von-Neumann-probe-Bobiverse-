@@ -1,0 +1,31 @@
+<!DOCTYPE html><html><head><script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js"}}</script><style>body{margin:0;background:#04060b}</style></head><body><script type="module">
+import * as T from 'three';import {GLTFLoader} from 'https://unpkg.com/three@0.170.0/examples/jsm/loaders/GLTFLoader.js';import {MeshoptDecoder} from 'https://unpkg.com/three@0.170.0/examples/jsm/libs/meshopt_decoder.module.js';
+const L=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+const stars=(await (await fetch('../../data/stars.json')).json()).stars;
+const W=1400,H=900,r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(W,H);r.setClearColor(0x04060b);r.outputColorSpace=T.SRGBColorSpace;document.body.appendChild(r.domElement);
+const s=new T.Scene();s.add(new T.AmbientLight(0xffffff,1.4));const dl=new T.DirectionalLight(0xffffff,2.2);dl.position.set(2,4,3);s.add(dl);
+const table=(await L.loadAsync('../../assets/models/map_starchart_table.glb')).scene;let b=new T.Box3().setFromObject(table);const k=4/(b.max.x-b.min.x);table.scale.setScalar(k);
+b=new T.Box3().setFromObject(table);const c0=b.getCenter(new T.Vector3());table.position.x-=c0.x;table.position.z-=c0.z;table.position.y-=b.max.y;s.add(table);
+const R=1.75,S=R/36; // 36 ly to table edge
+for(const rr of[10,20,30]){const m=new T.Mesh(new T.RingGeometry(rr*S-.006,rr*S+.006,96),new T.MeshBasicMaterial({color:0x2ee6d6,transparent:true,opacity:.7,side:T.DoubleSide}));m.rotation.x=-Math.PI/2;m.position.y=.004;s.add(m);}
+const pinSrc=(await L.loadAsync('../../assets/models/map_star_marker_pin.glb')).scene;let pb=new T.Box3().setFromObject(pinSrc);const ph=pb.max.y-pb.min.y;
+function label(t,c='#dff'){const cv=document.createElement('canvas');cv.width=512;cv.height=64;const x=cv.getContext('2d');x.font='bold 30px DejaVu Sans';x.fillStyle=c;x.shadowColor='#000';x.shadowBlur=6;x.fillText(t,4,42);
+ const sp=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(cv),depthTest:false}));sp.scale.set(.8,.1,1);sp.center.set(0,.5);sp.renderOrder=5;return sp;}
+const P={};
+for(const st of stars){const ra=st.ra_h*15*Math.PI/180,de=st.dec_deg*Math.PI/180;
+ const x=st.ly*Math.cos(de)*Math.cos(ra),y=st.ly*Math.cos(de)*Math.sin(ra),z=st.ly*Math.sin(de);
+ const hgt=.10+(z+30)/60*.22; const p=pinSrc.clone();const sc=hgt/ph;p.scale.setScalar(sc);p.position.set(x*S,-pb.min.y*sc,-y*S);s.add(p);
+ P[st.name]=new T.Vector3(x*S,hgt*.85,-y*S);const l=label(st.name);l.position.set(x*S+.04,hgt+.02,-y*S);s.add(l);}
+const tok=(await L.loadAsync('../../assets/models/map_probe_position_token.glb')).scene,bea=(await L.loadAsync('../../assets/models/map_route_waypoint_beacon.glb')).scene;
+const tb=new T.Box3().setFromObject(tok),ts=tb.getSize(new T.Vector3()),tc=tb.getCenter(new T.Vector3());tok.position.sub(tc);
+const bb2=new T.Box3().setFromObject(bea),bs=bb2.getSize(new T.Vector3()),bc=bb2.getCenter(new T.Vector3());bea.position.sub(bc);
+const routes=[['Sol','Epsilon Eridani'],['Sol','Alpha Centauri'],['Epsilon Eridani','Omicron2 Eridani'],['Sol','61 Cygni'],['Alpha Centauri','Delta Pavonis']];
+const pc=[0xffcc33,0xff44cc,0x88ccff,0xaaff44,0xff8844];
+routes.forEach(([a,bb],i)=>{const g=new T.BufferGeometry().setFromPoints([P[a],P[bb]]);const ln=new T.Line(g,new T.LineDashedMaterial({color:pc[i],dashSize:.05,gapSize:.03}));ln.computeLineDistances();s.add(ln);
+ const pos=P[a].clone().lerp(P[bb],.55);const w=new T.Group();const inner=new T.Group();inner.add(tok.clone());inner.scale.setScalar(.13/ts.y);inner.rotation.x=-Math.PI/2;w.add(inner);
+ const dir=P[bb].clone().sub(P[a]);w.position.copy(pos);w.rotation.y=Math.atan2(-dir.x,-dir.z);w.rotation.order='YXZ';w.rotation.x=0.25;s.add(w);
+ const ring=new T.Mesh(new T.RingGeometry(.075,.09,24),new T.MeshBasicMaterial({color:pc[i],side:T.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.position.copy(pos).setY(pos.y-.04);s.add(ring);
+ const bw=new T.Group();const bi=bea.clone();bw.add(bi);bw.scale.setScalar(.09/bs.y);bw.position.copy(P[a].clone().lerp(P[bb],.9)).add(new T.Vector3(0,.07,0));s.add(bw);});
+const g=new T.BufferGeometry(),a=[];for(let i=0;i<3000;i++){const v=new T.Vector3().randomDirection().multiplyScalar(30);a.push(v.x,v.y,v.z);}g.setAttribute('position',new T.Float32BufferAttribute(a,3));s.add(new T.Points(g,new T.PointsMaterial({color:0x8899aa,size:.03})));
+const cam=new T.PerspectiveCamera(38,W/H,.01,100);cam.position.set(.25,1.9,1.9);cam.lookAt(.2,0,-.1);r.render(s,cam);window.done=true;
+</script></body></html>

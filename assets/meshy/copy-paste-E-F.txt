@@ -1,0 +1,30 @@
+MESHY PROMPTS, READY TO PASTE (sections E and F)
+Copy one whole prompt (the paragraph under each title) into Meshy as it is.
+
+==================== E. BOBNET SIGN (4 variants) ====================
+
+16. Sign v1, relay ring
+Wide horizontal sign, a blank glowing teal plate framed by a thin half-ring of antenna spines, two small dish antennas at each end, faint data-light stripes along the frame, stylised low-poly sci-fi game asset, chunky readable shapes, clean hand-painted texture, matte white and graphite panels with teal glowing accents, single object, centred, no base, no text, no logos
+
+17. Sign v2, orbital banner
+Long horizontal sign, a blank glowing teal plate held between two small hexagonal probe pods, thin cables, tiny thruster flames under each pod as if holding it up in space, stylised low-poly sci-fi game asset, chunky readable shapes, clean hand-painted texture, matte white and graphite panels with teal glowing accents, single object, centred, no base, no text, no logos
+
+18. Sign v3, salvaged hull
+Wide horizontal sign, a blank glowing teal plate riveted onto a chunky curved piece of graphite hull plating, bolts, scratches, a small blinking red beacon on the top corner, workshop-built look, stylised low-poly sci-fi game asset, chunky readable shapes, clean hand-painted texture, matte white and graphite panels with teal glowing accents, single object, centred, no base, no text, no logos
+
+19. Sign v4, holo-projector
+Low flat projector base with three teal lenses, projecting a wide blank translucent holographic panel above it, scanlines, small floating sparkles around the edges, stylised low-poly sci-fi game asset, chunky readable shapes, clean hand-painted texture, matte white and graphite panels with teal glowing accents, single object, centred, no base, no text, no logos
+
+==================== F. GALACTIC MAP PIECES ====================
+
+20. Star-chart table (the map frame)
+Round holographic star-chart table seen at an angle, a wide flat dark graphite disc with a thin glowing teal rim, faint engraved concentric range rings and tick marks around the edge, three short sturdy legs, small control panel with teal buttons on one side, the top surface empty and flat, stylised low-poly sci-fi game asset, chunky readable shapes, clean hand-painted texture, matte white and graphite panels with teal glowing accents, single object, centred, no base, no text, no logos
+
+21. Star marker pin
+Small glowing star sphere on a thin vertical light stalk standing on a tiny flat ring base, like a map pin, simple and readable, stylised low-poly sci-fi game asset, chunky readable shapes, clean hand-painted texture, matte white and graphite panels with teal glowing accents, single object, centred, no base, no text, no logos
+
+22. Probe position token
+Small flat arrowhead-shaped map token, white with a teal glowing edge and a tiny hexagon emblem in the middle, slight thickness, like a game piece pointing forward, stylised low-poly sci-fi game asset, chunky readable shapes, clean hand-painted texture, matte white and graphite panels with teal glowing accents, single object, centred, no base, no text, no logos
+
+23. Route waypoint beacon
+Tiny octahedron crystal floating above a small disc, glowing teal, for marking a planned jump on the map, stylised low-poly sci-fi game asset, chunky readable shapes, clean hand-painted texture, matte white and graphite panels with teal glowing accents, single object, centred, no base, no text, no logos
