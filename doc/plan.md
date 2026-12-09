@@ -33,6 +33,9 @@ extra-terrestrial encounter**. Together they give each probe a personality that 
   charisma, threat, anger, satisfaction.
 - Which inputs are fixed at birth and which change over time. One possible split (from
   microcontroland): fixed traits such as ego and ambition, changing state such as fear.
+- Replication onto a new board (step d): does the copy's network go over ESP-NOW (81 bytes fits in one
+  packet, but Project 1's rule is that weights never go over the air), or does the new board evolve its own
+  from the parent's settings?
 
 ## Lessons carried over from Tic-Tac-Toe (Project 1)
 - Elitist (8 + 32) evolution, children win ties, int8 weights clamped to +-127, int32 arithmetic.
@@ -83,13 +86,39 @@ The M5Stack CoreP4X has no working ESP-NOW with official firmware, so it is not 
   and trade to clone, a 3D view starting from Earth.
 
 ## Branches and versions
-- Branches: `step2-<topic>` (for example `step2-simulator`), `misc-<topic>` for docs and tooling.
-- Firmware versions follow NeuroEvo's scheme `<project>.<step>.<n>`, so Project 2 firmware is `2.0.n`.
+- Branches: `step2a-<topic>` to `step2i-<topic>` after the step they belong to (for example `step2a-simulator`),
+  `step2-<topic>` for plan work across steps, `misc-<topic>` for docs and tooling.
+- Firmware versions follow NeuroEvo's scheme `<project>.<step>.<n>`, so Project 2 firmware is `2.<step>.n`:
+  the simulator on a board is 2.1.n, BobNet's radio 2.3.n, the probe nodes 2.4.n.
   One line per version in a CHANGELOG.md once firmware lands here.
 
-## Suggested order
-1. Environment simulator (PC first, with seeded scenarios), and settle the two missing inputs.
-2. Evolve the 9-6-3 network on the PC, then on a SuperMini; measure speed and memory on the board.
-3. Probes and BobNet over ESP-NOW (reuse the Project 1 protocol).
-4. BobNet uploads positions; the site draws them on the star-chart table.
-5. Journals, sounds, guppies, planets.
+## Steps
+Lettered like Project 1 (Tic-Tac-Toe): branch `step2a-<topic>` ... `step2i-<topic>`, firmware `2.<step>.n` (a = 1 ... i = 9).
+Each step names the old README "Update" it comes from, so nothing from the first roadmap is lost.
+
+- [ ] **a. Simulator (PC).** A 2D space travel environment as a hardware-free library with tests that run on the PC:
+  stars from `data/stars.json`, fuel, resources, hazards, travel time, and seeded scenarios so every candidate
+  network faces the same ones. The `2D Ship on M5Stack.ino` sketch is the starting point. (Update 1)
+- [ ] **b. Probe brain.** Evolve the 9-6-3 network (`Mlp<9, 6, 3>` from NeuroEvo) in the simulator on the PC,
+  then on one SuperMini; measure speed and memory on the board; save the champion in NVS (flash).
+  Needs the two missing inputs: until Karl picks them, they stay at 0. (Updates 3, 4, 5)
+- [ ] **c. BobNet radio.** The N16R8 gateway finds probes by broadcast, sets the TICK, sends environment events
+  (space anomaly, alien encounter) and collects each probe's position and choice. Starts from the Project 1
+  ESP-NOW protocol (sequence numbers, retries, 250-byte limit). (Updates 2, 3)
+- [ ] **d. Probe nodes.** Each SuperMini runs its own network, flies in the map BobNet holds, and keeps
+  evolving between TICKs. Replication makes a mutated copy of the network: first as a new probe inside
+  the simulation, later on a new board. (Update 9, self-replication)
+- [ ] **e. BobNet screen.** 2D fleet map on the 2.8" ILI9341 with touch (reuse the Project 1 gateway display),
+  flight-path tails behind each probe, and the "A Bob is born!" arrival sound. (Update 6, tails from Update 9)
+- [ ] **f. BobNet site live.** Turn on GitHub Pages; BobNet uploads one fleet file per TICK
+  (`doc/data-format.md`), GitHub only, no server, as the Tic Tac Toe Stadium does; probes on the 3D star-chart
+  table with flight-path tails; journal from a sentence bank on the gateway. The first site on sample data
+  is done (PR 3). (Updates 6, 7, 8, 9)
+- [ ] **g. More fleets.** Several SuperMini fleets, each probe's position shared between fleets close to
+  real time. (Update 9)
+- [ ] **h. Helpers ("guppies").** Sub-agents that help a probe: mining resources to replicate, trade between
+  probes, control of smaller drone ships. BobNet keeps the resource counts. (Updates 10, 11)
+- [ ] **i. Planets and 3D.** Missions down into planets' gravity wells with planet scans, and a 3D universe
+  that starts from Earth, with gravity wells and spin. (Updates 6, 11, 12)
+
+Ideas that are not steps yet: a tiny on-board language model that writes the journal (see "Ideas to look at").
