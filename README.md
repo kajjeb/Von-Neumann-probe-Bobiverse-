@@ -1,7 +1,9 @@
 # Von-Neumann-probe-Bobiverse-
 
 Self-replicating space probes, each with its own small neural network, on ESP32-S3 boards. Inspired by the
-ideas in the Bobiverse books; our own designs only (no names, ships, characters or art from the books).
+ideas in the Bobiverse books; our own designs, text and art. The one exception is probe names: like the probes
+in the books, ours pick names from geek lore ([data/names.json](data/names.json)), bare names only, with no
+text, descriptions, art or logos from any franchise.
 
 Project 2 of [NeuroEvo](https://github.com/kajjeb/NeuroEvo), which holds the shared engine and Project 1 (Tic-Tac-Toe).
 
@@ -10,8 +12,8 @@ Project 2 of [NeuroEvo](https://github.com/kajjeb/NeuroEvo), which holds the sha
   **exploring** the current system, **travelling** to another star, or **replicating**.
 - **Nodes**: 5 ESP32-S3 SuperMinis. Each starts with one founder probe and grows a population as its probes
   replicate. Copies stay on their node, with a mutated network and a slight drift in their fixed-at-birth
-  inputs, so each line drifts from its founder. IDs run per line (`Bob_1`, `Bob_2`, ...); a probe
-  can later pick its own name. Details in [doc/plan.md](doc/plan.md).
+  inputs, so each line drifts from its founder. IDs run per line (`Bob_1`, `Bob_2`, ...), and at birth or
+  replication each probe picks a name from the geek-lore list in [data/names.json](data/names.json). Details in [doc/plan.md](doc/plan.md).
 - **BobNet**: an ESP32-S3 N16R8 as the fleet gateway. It sets the tempo (the TICK), feeds some inputs (a space
   anomaly, an alien encounter) and collects the probes' positions over ESP-NOW.
 - **BobNet site**: a GitHub Pages site that shows the fleet's travel on a 3D star chart of real nearby stars,
@@ -35,6 +37,7 @@ Von-Neumann-probe-Bobiverse-/   repository root
   js/bobnet.js                  site logic (reads data/fleet/)
   js/bobnet3d.js                3D star-chart table (three.js); bundled into js/bobnet3d.bundle.js
   data/stars.json               26 real nearby stars (RA, Dec, distance) from a public catalogue
+  data/names.json               names probes pick from at birth (bare names + source tag)
   data/fleet/                   sample fleet files (index.json + one file per upload)
   assets/meshy/                 Meshy prompts (sections A-F, copy-paste text)
   assets/models/                23 web-ready 3D models (GLB)
@@ -121,6 +124,7 @@ Updated 2026-12-09.
 - Which personality inputs are fixed at birth and which change over time (likely "natural behaviour").
 - How many probes fit on one node (to measure in steps b and d).
 - The five founders' names (examples so far: Bob, Riker, Bill, Mario).
+- How a probe picks from the name list: at random among unused names, or guided by its personality.
 
 ## Licence
 MIT, see [LICENSE](LICENSE).

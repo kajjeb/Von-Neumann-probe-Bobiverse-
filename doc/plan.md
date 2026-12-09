@@ -6,7 +6,8 @@ The engine (genome, network, evolution loop, flash saves) lives in
 This repo holds what is special to Project 2: the probes, the BobNet gateway, the simulator and the site.
 
 Inspired by the ideas in the Bobiverse books (self-replicating probes with personalities).
-Our own designs only: no names, ships, characters or cover art from the books.
+Our own designs, text and art: no ships, characters, descriptions or cover art from the books or any other
+franchise. Probe names are the one exception (see "Names" below).
 
 ## The idea
 - Five ESP32-S3 SuperMinis are nodes, each holding a growing population of probes. One ESP32-S3 N16R8 is
@@ -41,8 +42,13 @@ extra-terrestrial encounter**. Together they give each probe a personality that 
 - **5 SuperMini nodes.** Each board is a node that holds a population of probes, not a single probe.
 - **5 founders.** Each node starts with one original probe, the founder of its line. Names to be picked
   (Karl's examples: Bob, Riker, Bill, Mario).
-- **IDs.** Every probe gets a sequential ID in its line (`Bob_1`, `Bob_2`, ...). A probe can later
-  pick a name of its own; the ID stays.
+- **IDs.** Every probe gets a sequential ID in its line (`Bob_1`, `Bob_2`, ...). The ID never changes.
+- **Names (Karl, 2026-12-09).** At birth or replication a probe picks a name from a list, as the probes in the
+  books pick names from geek lore rather than at random. The list, [data/names.json](../data/names.json),
+  holds names from everything good, fun, geeky and nerdy: Star Wars, Star Trek, Lord of the Rings, the
+  Bobiverse books, famous scientists and more. Bare names plus a source tag only; no text, descriptions, art
+  or logos from any franchise. A name is used once in the fleet. Open: random among unused names, or guided
+  by the probe's personality. The list fits easily in flash on every node (or BobNet hands names out).
 - **Replication stays on the node.** A probe that chooses to replicate makes its copy inside its own node.
   Networks never go over ESP-NOW; only small messages do.
 - **Replication drift.** A copy gets a mutated network and slightly different fixed-at-birth inputs, so each
