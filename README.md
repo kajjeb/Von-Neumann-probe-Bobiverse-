@@ -78,17 +78,18 @@ Transfer the html page to github pages
 
 ### Update 9
 
-Add mulitple Supermini Fleets, self replication,all communicating thru SCUT, for real time positions.
+Add mulitple Supermini Fleets, self replication,all communicating thru SCUT, for real time positions.https://bobiverse.fandom.com/wiki/SCUT
 
 I would add an ANN to determine 3 outcomes: exploration of system, travel or replicate. 9-6-3 model. Some changes (input) come from the gateway.
 
 ### Update 10
 
-Add Guppies!
+Add Guppies! Sub-agents to help with task. https://bobiverse.fandom.com/wiki/GUPPI
+Possible tasks : Mining ressources to self-replicate or trading economie. Drone control of smaller fleet ships.
 
 ### Update 11
 
-exploration missions on planets (gravity wells)
+exploration missions on planets (gravity wells) using SUDDAR https://bobiverse.fandom.com/wiki/SUDDAR
 
 add resources gathering to gateway. trade to clone.
 
