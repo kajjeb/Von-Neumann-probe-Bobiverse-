@@ -7,7 +7,7 @@ with glTF-Transform (MIT): `gltf-transform optimize in.glb out.glb --compress me
 The second batch (probes, hub, buoy, scenery) has 0.9 to 3.9 million triangles per model, and Meshy's
 many texture seams stop the normal simplify early. So `tools/reduce.mjs` first cuts each to 30,000
 triangles with meshoptimizer's "Permissive" mode (MIT), then the same command runs with `--simplify false`:
-`node tools/reduce.mjs in.glb tmp.glb 30000`. Avatars (10,000 triangles) are not simplified. Each avatar
+`node tools/reduce.mjs in.glb tmp.glb 30000` (first `npm i @gltf-transform/cli meshoptimizer` in the repo root; `node_modules/` is not committed). Avatars (10,000 triangles) are not simplified. Each avatar
 file is Meshy's merged-animations export, which already holds all its clips, so the single-clip exports
 (idle, victory, defeat) are not needed.
 
