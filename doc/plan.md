@@ -93,13 +93,11 @@ The M5Stack CoreP4X has no working ESP-NOW with official firmware, so it is not 
 ## BobNet site
 - **Planned site changes (Karl, 2026-12-09), part of step f:**
   - Tabs along the top: **BobNet** (home, latest news), **StarMap** (the 3D star-chart table), **Events**
-    (event log with headlines and reactions), Biographies (one page per probe: line, generation, name,
-    personality, drift distance, life steps) and Factions, both under Bobiverse (below), **The Council** (the Elders), **The Project**
-    (how it is built: boards, network, links to the repos).
-  - **Bobiverse** is a tab with a menu of three sub-pages: **History** (the story of our own fleet as the
-    simulation writes it: founders, births, events, faction splits; not a retelling of the books),
-    **Biographies** and **Factions**. So the top row is: BobNet, StarMap, Events, Bobiverse, The Council,
-    The Project.
+    (event log with headlines and reactions), **Bobiverse** (a menu, below), **The Council** (the Elders),
+    **The Project** (how it is built: boards, network, links to the repos).
+  - The **Bobiverse** menu has three sub-pages: **History** (the story of our own fleet as the simulation
+    writes it: founders, births, events, faction splits; not a retelling of the books), **Biographies** (one
+    page per probe: line, generation, name, personality, drift distance, life steps) and **Factions**.
 - Its own GitHub Pages site, separate from the Tic Tac Toe Stadium (Karl chose two repos, two sites).
 - Look: the "intranet café" idea (late-1990s cybercafé, green text, guestbook) moved here from Project 1,
   combined with a 3D star-chart table (see `assets/`).
