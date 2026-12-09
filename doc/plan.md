@@ -148,6 +148,22 @@ The M5Stack CoreP4X has no working ESP-NOW with official firmware, so it is not 
   Each faction would react differently: Wardens help, Traders bargain, Ascenders ignore them.
 - **Events** (Karl, 2026-12-09): a later update where events (sent by BobNet) shift the probes' changing
   inputs, for example a disaster raising fear across a region. Builds on the anomaly and encounter events of step c.
+  Event types, each with the inputs it pushes (up or down) for the probes it reaches:
+  | Event | Reach | Inputs shifted |
+  | --- | --- | --- |
+  | Hostile attack | one region | fear up, brotherhood up (they band together) |
+  | Home-world disaster and evacuation | whole fleet | brotherhood up, ambition up (a job to do), curiosity down |
+  | Species near extinction, rescue call | one system | brotherhood up, fear up a little |
+  | First contact | one system | curiosity up, extra-terrestrial encounter on, fear up or down by faction |
+  | Primitive species found (help or leave alone) | one system | curiosity up, ego up for those who help |
+  | Colony turns against the probes | near the colony | brotherhood down toward humans, fear up, ego down |
+  | Faction split | one line or faction | brotherhood down between the two sides, ego up |
+  | Fleet-wide war | whole fleet | fear up, brotherhood up inside factions, ambition up |
+  | Galaxy-scale threat | whole fleet | fear up sharply, brotherhood up across all factions |
+  | Space anomaly (step c) | one system | curiosity up, space anomaly input on |
+  Events touch only the changing inputs; fixed-at-birth inputs stay as they are. Each shift fades over a few
+  TICKs, so the fleet calms down again. BobNet picks events at random, weighted by what is happening on the map,
+  and writes them into the journal.
 - Later roadmap items from the README: guppies, planet missions in gravity wells, resource gathering
   and trade to clone, a 3D view starting from Earth.
 
