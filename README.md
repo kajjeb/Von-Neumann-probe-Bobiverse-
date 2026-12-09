@@ -84,9 +84,9 @@ Lettered like Project 1. Each step names the "Update" of the first README roadma
   is done (PR 3). (Updates 6, 7, 8, 9)
 - [ ] **g. More fleets.** Several SuperMini fleets, each probe's position shared between fleets close to
   real time. (Update 9)
-- [ ] **h. Helpers ("guppies"), called Stewards.** Every probe carries a Steward that does its chores: mining
-  resources to replicate, building copies, launching and steering drone ships, trade, logging. BobNet keeps the
-  resource counts. Design in [doc/plan.md](doc/plan.md), "Stewards". (Updates 10, 11)
+- [ ] **h. Helpers ("guppies").** Each probe carries small helpers, one per kind of task (PLECO, MOLLY,
+  DORIS...): mining resources to replicate, building copies, drone ships, navigation, logging. BobNet keeps the
+  resource counts; the site gets a Helpers tab. Design in [doc/plan.md](doc/plan.md), "Helpers". (Updates 10, 11)
 - [ ] **i. Planets and 3D.** Missions down into planets' gravity wells with planet scans, and a 3D universe
   that starts from Earth, with gravity wells and spin. (Updates 6, 11, 12)
 

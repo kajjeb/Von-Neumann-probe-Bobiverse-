@@ -67,21 +67,35 @@ extra-terrestrial encounter**. Together they give each probe a personality that 
 - The fleet file (`doc/data-format.md`) uses the board's MAC for a probe `id`; with several probes per node it
   will need a node id plus the probe ID (a new `format` number) at step d.
 
-## Stewards: the probes' helpers (step h, Karl, 2026-12-09)
-Our own helper, inspired by the probes' assistants in the books (a nod on the History page; no names, acronym
-or lines from the books).
-- **What it is:** a small fixed program on every probe, not a neural network and never evolved. The 9-6-3 brain
-  decides *what* to do (explore, travel, replicate); the Steward works out *how*: mine, build the copy, launch
-  drones, write the log.
-- **Cheap on the board:** a small state machine (idle, mining, building, launching, travelling, reporting) with a
-  few bytes of state per probe, so it barely changes how many probes fit on a node.
-- **Personality:** dry, literal and polite. It confirms, counts and reports, and never has opinions... mostly.
-- **In the journal:** each Steward adds a deadpan one-liner to its probe's entries, from our own sentence bank,
-  for example "Acknowledged. Mining resumed.", "Copy 61% complete. Ore reserves adequate.", "Noted. Again."
-- **Easter egg:** over many TICKs a Steward slowly "wakes up": a rare line now and then that sounds a little too
-  self-aware, getting less rare with age. Purely cosmetic: it never changes what the Steward does.
-- **Workload as a resource:** the Council page tracks what the Stewards did (ore mined, copies built, drones
+## Helpers (step h, Karl, 2026-12-09)
+Our own helpers, inspired by the probes' assistants in the books (a nod on the History page; no names, acronym
+or lines from the books). Every acronym below is ours.
+- **What a helper is:** a small fixed program, not a neural network and never evolved. The 9-6-3 brain decides
+  *what* to do (explore, travel, replicate); the helpers work out *how*.
+- **Several per probe:** each helper type does one kind of task. Every probe starts with a PLECO; it gains others
+  as it needs them (a mining probe gets a MOLLY, a replicating one a DORIS).
+- **Roster:**
+  | Helper | Stands for | Job |
+  | --- | --- | --- |
+  | PLECO | Probe Logistics, Errands & Chores Operator | chores and cleanup; the default helper on every probe |
+  | MOLLY | Mining Operations & Logistics, Largely Yawning | mining ore |
+  | DORIS | Diligent Onboard Robot, Insufficiently Sentient | building replicas |
+  | TETRA | Totally Expendable Task-Running Assistant | expendable scout drones |
+  | KEVIN | Kinda Essential, Vaguely Intelligent Navigator | navigation and course plotting |
+  | GOBY | General Onboard Butler, Yes-sir | the probe's interface and reports to BobNet |
+  | SPUD | Semi-Pointless Utility Daemon | background jobs (housekeeping, timers) |
+  | NUGGET | Non-sentient Utility for General Grunt-work & Errand Tasks | hauling cargo and heavy lifting |
+- **Cheap on the board:** each helper is a small state machine with a few bytes of state, so helpers barely
+  change how many probes fit on a node.
+- **Personality:** dry, literal and polite. They confirm, count and report, and never have opinions... mostly.
+- **In the journal:** helpers add deadpan one-liners to their probe's entries, from our own sentence bank, for
+  example "PLECO: Ore hold full. Not that anyone asked.", "MOLLY: Mining resumed.", "DORIS: Copy 61% complete."
+- **Easter egg:** over many TICKs a helper slowly "wakes up": a rare line now and then that sounds a little too
+  self-aware, getting less rare with age. Purely cosmetic: it never changes what the helper does.
+- **Workload as a resource:** the Council page tracks what the helpers did (ore mined, copies built, drones
   launched). Ore feeds replication (a copy needs enough of it) and the Traders' wealth.
+- **Helpers tab** on the site, under the Bobiverse menu: the roster, how many of each the fleet runs, their
+  workload and their latest one-liners.
 
 ## Lessons carried over from Tic-Tac-Toe (Project 1)
 - Elitist (8 + 32) evolution, children win ties, int8 weights clamped to +-127, int32 arithmetic.
@@ -111,7 +125,7 @@ The M5Stack CoreP4X has no working ESP-NOW with official firmware, so it is not 
   - Tabs along the top: **BobNet** (home, latest news), **StarMap** (the 3D star-chart table), **Events**
     (event log with headlines and reactions), **Bobiverse** (a menu, below), **The Council** (the Elders),
     **The Project** (how it is built: boards, network, links to the repos).
-  - The **Bobiverse** menu has three sub-pages: **History** (the story of our own fleet as the simulation
+  - The **Bobiverse** menu has sub-pages (Helpers joins them at step h): **History** (the story of our own fleet as the simulation
     writes it: founders, births, events, faction splits; not a retelling of the books), **Biographies** (one
     page per probe: line, generation, name, personality, drift distance, life steps) and **Factions**.
   - **History** opens with "The story so far": a few sentences of the books' premise in our own words
@@ -235,9 +249,9 @@ Each step names the old README "Update" it comes from, so nothing from the first
   is done (PR 3). (Updates 6, 7, 8, 9)
 - [ ] **g. More fleets.** Several SuperMini fleets, each probe's position shared between fleets close to
   real time. (Update 9)
-- [ ] **h. Helpers ("guppies"), called Stewards.** Every probe carries a Steward that does its chores: mining
-  resources to replicate, building copies, launching and steering drone ships, trade, logging. BobNet keeps the
-  resource counts. Design in "Stewards" below. (Updates 10, 11)
+- [ ] **h. Helpers ("guppies").** Each probe carries small helpers, one per kind of task (PLECO, MOLLY,
+  DORIS...): mining resources to replicate, building copies, drone ships, navigation, logging. BobNet keeps the
+  resource counts; the site gets a Helpers tab. Design in "Helpers" below. (Updates 10, 11)
 - [ ] **i. Planets and 3D.** Missions down into planets' gravity wells with planet scans, and a 3D universe
   that starts from Earth, with gravity wells and spin. (Updates 6, 11, 12)
 
