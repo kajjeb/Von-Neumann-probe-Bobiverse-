@@ -30,25 +30,25 @@ franchise. Probe names are the one exception (see "Names" below).
 Seven of the nine are named: **ambition, ego, fear, curiosity, probe brotherhood, space anomaly,
 extra-terrestrial encounter**. Together they give each probe a personality that changes its choices.
 
-**Open, not decided (Karl's call):**
+**Open, not decided (kajjeb's call):**
 - The two missing inputs. Candidates seen in microcontroland's citizens (also 9-6-3 int8 brains):
   charisma, threat, anger, satisfaction.
-- Which inputs are fixed at birth and which change over time. Karl's lead: they will probably end up
+- Which inputs are fixed at birth and which change over time. kajjeb's lead: they will probably end up
   as "natural behaviour". One possible split (from microcontroland): fixed traits such as ego and
   ambition, changing state such as fear.
 - How many probes fit on one node (see below).
 
-## Nodes, probes and replication (Karl, 2026-12-09)
+## Nodes, probes and replication (kajjeb, 2026-12-09)
 - **5 SuperMini nodes.** Each board is a node that holds a population of probes, not a single probe.
 - **5 founders.** Each node starts with one original probe, the founder of its line. Names to be picked
-  (Karl's examples: Bob, Riker, Bill, Mario).
+  (kajjeb's examples: Bob, Riker, Bill, Mario).
 - **IDs.** Every probe gets a sequential ID in its line (`Bob_1`, `Bob_2`, ...). The ID never changes.
-- **Names (Karl, 2026-12-09).** At birth or replication a probe picks a name from a list, as the probes in the
+- **Names (kajjeb, 2026-12-09).** At birth or replication a probe picks a name from a list, as the probes in the
   books pick names from geek lore rather than at random. The list, [data/names.json](../data/names.json),
   holds names from everything good, fun, geeky and nerdy: Star Wars, Star Trek, Lord of the Rings, the
   Bobiverse books, famous scientists and more. Bare names plus a source tag only; no text, descriptions, art
   or logos from any franchise. A name is used once in the fleet. The list fits easily in flash on every node (or BobNet hands names out).
-- **Picking by personality (Karl's choice, 2026-12-09).** Proposed way to do it:
+- **Picking by personality (kajjeb's choice, 2026-12-09).** Proposed way to do it:
   1. Give each name in the list a few trait scores, 0 to 3, using the probe's personality inputs
      (for example a bold commander scores high on ambition and ego, a scholar high on curiosity).
      Tagging waits until the personality inputs are final.
@@ -91,7 +91,7 @@ extra-terrestrial encounter**. Together they give each probe a personality that 
 The M5Stack CoreP4X has no working ESP-NOW with official firmware, so it is not used for probes or the gateway.
 
 ## BobNet site
-- **Planned site changes (Karl, 2026-12-09), part of step f:**
+- **Planned site changes (kajjeb, 2026-12-09), part of step f:**
   - Tabs along the top: **BobNet** (home, latest news), **StarMap** (the 3D star-chart table), **Events**
     (event log with headlines and reactions), **Bobiverse** (a menu, below), **The Council** (the Elders),
     **The Project** (how it is built: boards, network, links to the repos).
@@ -103,9 +103,9 @@ The M5Stack CoreP4X has no working ESP-NOW with official firmware, so it is not 
     - a **tribute to Dennis E. Taylor**, author of the Bobiverse books, for the world this project grew from;
     - a clear **fan-project notice**: unofficial, made by a fan, not affiliated with or endorsed by the author
       or the publisher; with links to the author's own site and to where the books can be bought.
-    Karl has written to the author about the project and has had no answer yet, so the site must not suggest
+    kajjeb has written to the author about the project and has had no answer yet, so the site must not suggest
     any approval. The same notice goes in the site footer and the README.
-- Its own GitHub Pages site, separate from the Tic Tac Toe Stadium (Karl chose two repos, two sites).
+- Its own GitHub Pages site, separate from the Tic Tac Toe Stadium (kajjeb chose two repos, two sites).
 - Look: the "intranet café" idea (late-1990s cybercafé, green text, guestbook) moved here from Project 1,
   combined with a 3D star-chart table (see `assets/`).
 - Map on **real star positions**: `data/stars.json` lists 26 real stars within about 34 light years,
@@ -126,7 +126,7 @@ The M5Stack CoreP4X has no working ESP-NOW with official firmware, so it is not 
 - **microcontroland** (forks of branbriere's repos): an N16R8 gateway with S3 nodes, hourly TICK,
   9-6-3 brains with personality inputs, biographies with life steps (born, cloned, met aliens fit Bob
   lineages), and a nightly newspaper published to GitHub Pages without a backend.
-- **Factions** (Karl, 2026-12-09): probes group into factions, and later faction conflicts, as in the books.
+- **Factions** (kajjeb, 2026-12-09): probes group into factions, and later faction conflicts, as in the books.
   A future step after i. Our own sketch, in our own words (source to read: a
   [fan discussion of Bob factions](https://www.reddit.com/r/bobiverse/comments/1iaqk4a/bob_and_sub_bob_factions/)):
   - **Why factions appear:** copies drift a little each generation, so after a few generations two lines
@@ -151,7 +151,7 @@ The M5Stack CoreP4X has no working ESP-NOW with official firmware, so it is not 
   - **Conflict later:** factions that are far apart in profile (for example Wardens and Ascenders) disagree (who gets a star system, whether to
     replicate there); BobNet could turn that into events that raise fear or lower brotherhood.
   - Open: how many factions, their names, and whether a faction is an extra network input.
-- **Others in the galaxy** (Karl, 2026-12-09): non-probe groups the fleet can meet, later than factions.
+- **Others in the galaxy** (kajjeb, 2026-12-09): non-probe groups the fleet can meet, later than factions.
   Generic kinds of our own, each a source of events and of the "extra-terrestrial encounter" input:
   - a primitive species the probes can choose to help up the tech ladder (or leave alone);
   - a species close to extinction that the probes can rescue or relocate;
@@ -160,7 +160,7 @@ The M5Stack CoreP4X has no working ESP-NOW with official firmware, so it is not 
   - human colonies that the probes helped settle, often distrustful of them;
   - a group of humans opposed to self-replicating probes altogether.
   Each faction would react differently: Wardens help, Traders bargain, Ascenders ignore them.
-- **Events** (Karl, 2026-12-09): a later update where events (sent by BobNet) shift the probes' changing
+- **Events** (kajjeb, 2026-12-09): a later update where events (sent by BobNet) shift the probes' changing
   inputs, for example a disaster raising fear across a region. Builds on the anomaly and encounter events of step c.
   Event types, each with the inputs it pushes (up or down) for the probes it reaches:
   | Event | Reach | Inputs shifted |
@@ -177,7 +177,7 @@ The M5Stack CoreP4X has no working ESP-NOW with official firmware, so it is not 
   | Space anomaly (step c) | one system | curiosity up, space anomaly input on |
   Events touch only the changing inputs; fixed-at-birth inputs stay as they are. Each shift fades over a few
   TICKs, so the fleet calms down again. BobNet picks events at random, weighted by what is happening on the map.
-  **Events in the journal** (Karl, 2026-12-09): each event writes entries on the BobNet site:
+  **Events in the journal** (kajjeb, 2026-12-09): each event writes entries on the BobNet site:
   - a BobNet headline for the event ("Hostile ships sighted near Tau Ceti"), and
   - short reactions from two or three of the probes it reached, flavoured by their faction and personality
     (a Warden rallies others, a Trader sees an opening, an Ascender shrugs, a fearful probe worries).
@@ -203,7 +203,7 @@ Each step names the old README "Update" it comes from, so nothing from the first
   network faces the same ones. The `2D Ship on M5Stack.ino` sketch is the starting point. (Update 1)
 - [ ] **b. Probe brain.** Evolve the 9-6-3 network (`Mlp<9, 6, 3>` from NeuroEvo) in the simulator on the PC,
   then on one SuperMini; measure speed and memory on the board; save the champion in NVS (flash).
-  Needs the two missing inputs: until Karl picks them, they stay at 0. (Updates 3, 4, 5)
+  Needs the two missing inputs: until kajjeb picks them, they stay at 0. (Updates 3, 4, 5)
 - [ ] **c. BobNet radio.** The N16R8 gateway finds probes by broadcast, sets the TICK, sends environment events
   (space anomaly, alien encounter) and collects each probe's position and choice. Starts from the Project 1
   ESP-NOW protocol (sequence numbers, retries, 250-byte limit). (Updates 2, 3)
