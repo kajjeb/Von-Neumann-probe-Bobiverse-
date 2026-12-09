@@ -1,42 +1,57 @@
 # Von-Neumann-probe-Bobiverse-
 
-Trying to create an artificial neural network on traveling space probes based on the Bobiverse books.
+Self-replicating space probes, each with its own small neural network, on ESP32-S3 boards. Inspired by the
+ideas in the Bobiverse books; our own designs only (no names, ships, characters or art from the books).
 
-One ESP32-S3 full board to act as a fleet gateway, BobNet.
+Project 2 of [NeuroEvo](https://github.com/kajjeb/NeuroEvo), which holds the shared engine and Project 1 (Tic-Tac-Toe).
 
-Multiple ESP32-S3 Superminis to create Fleets.
+## Parts
+- **Probes**: ESP32-S3 SuperMinis, each running a 9-6-3 network (9 inputs, 6 hidden neurons, 3 outputs) that
+  chooses between **exploring** the current system, **travelling** to another star, or **replicating**. Several
+  probes make a fleet.
+- **BobNet**: an ESP32-S3 N16R8 as the fleet gateway. It sets the tempo (the TICK), feeds some inputs (a space
+  anomaly, an alien encounter) and collects the probes' positions over ESP-NOW.
+- **BobNet site**: a GitHub Pages site that shows the fleet's travel on a 3D star chart of real nearby stars,
+  with each probe's avatar and journal.
 
-All of this is then uploaded to a website to see the actual travel in space.
+## Getting the code
+```bash
+git clone https://github.com/kajjeb/Von-Neumann-probe-Bobiverse-.git
+```
+The engine (genome, network, evolution loop, flash saves) is in [kajjeb/NeuroEvo](https://github.com/kajjeb/NeuroEvo);
+clone it next to this one once the firmware steps start. Everything decided and still open is in [doc/plan.md](doc/plan.md).
+Short names and terms are explained in NeuroEvo's [doc/glossary.md](https://github.com/kajjeb/NeuroEvo/blob/main/doc/glossary.md).
 
-Can we add exploration missions on planets (gravity wells) later ?
+## Folder layout
+```
+Von-Neumann-probe-Bobiverse-/   repository root
+  README.md
+  doc/plan.md                   the full Project 2 plan: network, inputs, radio, hardware, site, ideas
+  doc/data-format.md            the fleet file BobNet uploads for the site
+  index.html, style.css         the BobNet site
+  js/bobnet.js                  site logic (reads data/fleet/)
+  js/bobnet3d.js                3D star-chart table (three.js); bundled into js/bobnet3d.bundle.js
+  data/stars.json               26 real nearby stars (RA, Dec, distance) from a public catalogue
+  data/fleet/                   sample fleet files (index.json + one file per upload)
+  assets/meshy/                 Meshy prompts (sections A-F, copy-paste text)
+  assets/models/                23 web-ready 3D models (GLB)
+  assets/previews/              preview images
+  tools/reduce.mjs              shrinks Meshy models for the web (see assets/README.md)
+  tools/preview/                three.js preview pages for the signs and the star-chart table
+  2D Ship on M5Stack.ino        the first 2D ship test (starting point for step a)
+```
 
-## In this repo
-- [doc/plan.md](doc/plan.md): everything decided and still open for Project 2 (network, inputs, radio, hardware, site, ideas).
-- [assets/](assets/): Meshy prompts, web-ready 3D models (BobNet signs, star-chart table, pins, probe tokens) and previews.
-- [data/stars.json](data/stars.json): 26 real nearby stars (RA, Dec, distance) for the map.
-- `index.html`, `style.css`, `js/`: the **BobNet site** (GitHub Pages). A 3D star-chart table with the real stars, the fleet's probes, the BobNet sign, each probe's avatar and the journal. Data format: [doc/data-format.md](doc/data-format.md); a sample fleet is in `data/fleet/`.
-- `2D Ship on M5Stack.ino`: the first 2D ship test.
+## Status
+Project 2 starts for real after Project 1 (Tic-Tac-Toe) is done.
 
-### BobNet site
-Open it locally with `python -m http.server` in the repo root, then http://localhost:8000.
-The page needs no build step. Only after changing `js/bobnet3d.js`: `npm install` once, then `npm run build`, which rebuilds `js/bobnet3d.bundle.js` (three.js, MIT, bundled with esbuild, MIT). Bump the `?v=` numbers in `index.html` when css or js change.
-
-Project 2 of [NeuroEvo](https://github.com/kajjeb/NeuroEvo), which holds the shared engine and Project 1.
-
-## Status (2026-12-09)
-Project 2 starts for real after Project 1 (Tic-Tac-Toe) is done. What is ready so far:
+### Ready so far (done)
 - [x] Plan with everything decided and still open: [doc/plan.md](doc/plan.md) (PR 1).
 - [x] Meshy prompts and 23 web-ready 3D models: BobNet signs and relays, star-chart table, map pins and scenery, probes in four states, four probe avatars (PRs 1 and 2).
 - [x] 26 real nearby stars for the map, from a public catalogue (PR 1).
 - [x] First BobNet site: 3D star-chart table, fleet, avatars and journal, running on sample data (PR 3).
-- [ ] Turn on GitHub Pages: Settings, Pages, "Deploy from a branch", branch `main`, folder `/ (root)`. The site then appears at https://kajjeb.github.io/Von-Neumann-probe-Bobiverse-/.
-- [ ] Steps a to i below, starting with the simulator (a) and the 9-6-3 probe network (b).
-- [ ] Open: the two missing network inputs, which personality inputs are fixed at birth and which change over time, and how a copy reaches a new board (see [doc/plan.md](doc/plan.md)).
 
-## Steps
-Lettered like Project 1 (Tic-Tac-Toe): branch `step2a-<topic>` ... `step2i-<topic>`, firmware `2.<step>.n` (a = 1 ... i = 9).
-Each step names the old README "Update" it comes from, so nothing from the first roadmap is lost.
-
+### Project 2 steps
+Lettered like Project 1. Each step names the "Update" of the first README roadmap it comes from, so nothing is lost.
 - [ ] **a. Simulator (PC).** A 2D space travel environment as a hardware-free library with tests that run on the PC:
   stars from `data/stars.json`, fuel, resources, hazards, travel time, and seeded scenarios so every candidate
   network faces the same ones. The `2D Ship on M5Stack.ino` sketch is the starting point. (Update 1)
@@ -62,9 +77,45 @@ Each step names the old README "Update" it comes from, so nothing from the first
 - [ ] **i. Planets and 3D.** Missions down into planets' gravity wells with planet scans, and a 3D universe
   that starts from Earth, with gravity wells and spin. (Updates 6, 11, 12)
 
-Ideas that are not steps yet: a tiny on-board language model that writes the journal (see [doc/plan.md](doc/plan.md)).
+Ideas that are not steps yet: a tiny on-board language model that writes the journal (see "Ideas and references").
 
-### IDEAS
+## Ideas and references
+- **Tiny LLM on the ESP32-S3**: probes or BobNet could write their own journal entries (details in [doc/plan.md](doc/plan.md)). A learning reference, not a dependency.
+- **microcontroland**: N16R8 gateway with S3 nodes, hourly TICK, 9-6-3 brains with personality inputs, a nightly newspaper on GitHub Pages. Notes in NeuroEvo's [doc/microcontroland-notes.md](https://github.com/kajjeb/NeuroEvo/blob/main/doc/microcontroland-notes.md).
+- Karl's search: [ESP32-S3 space travel on a 2D plane](https://www.google.com/search?q=+esp32-s3+space+travel+on+a+2d+plane&sca_esv=d28dadea53b59b7e&rlz=1C1ONGR_frCA1199CA1199&biw=2560&bih=1271&sxsrf=AKL5yDjafvuQlDtREKlVj_qMu860uk468Q%3A1795980330010&ei=KnwMa6ILyuXQ8Q-n5vTxBQ&uact=5&oq=+esp32-s3+space+travel+on+a+2d+plane&gs_lp=Egxnd3Mtd2l6LXNlcnAiJCBlc3AzMi1zMyBzcGFjZSB0cmF2ZWwgb24gYSAyZCBwbGFuZTIFEAAY7wUyBRAAGO8FMggQABiABBiiBDIFEAAY7wUyBRAAGO8FSI9VUABYwUhwAHgBkAEAmAF_oAGvC6oBBDEyLjS4AQPIAQD4AQGYAhCgAtELwgIEECEYCpgDAOIDBRIBMSBAkgcEMTIuNKAH1DCyBwQxMi40uAfRC8IHBDEuMTXIBxSACAE&sclient=gws-wiz-serp&mstk=AUtExfCMCB1WEqHVZFQUUg0ydVLZY6CNNWvL03uCLc_JrnDYAhul-ao6S8WZSDh5IlKopl853DaXYGuDaZrIB6Q-soSUzpPGDN6SjvxU7hD0DZxvrAfPmX7m6JU1DDJ6OTtzr-OSUSrSG794J2WRTH-yl79nVXp29-qZ__rdEVlJrUeFXJAIOmhqSZ5yzLfInwX5aECpJGQ9_1c0fPKqbMadmyB1C5msXYBINBAuC893aNdnhZol685HlPHi5RzxMkLn4PXy-WeUwmm624OabbT-FW8gBQR-JIsEI7CxmYNsFLkjTJNaSlnzbGGxg78Lp2ikHtXt1BkcPaZdJuzYhmJiHt_8FoGpAoRDj028te_zFPZKcpC95UA6I0QHrXf9WSzc16CqGs1DHCzCM0D5LneNjf18ZjyLk0Sl6dBmn_89TTwAg11sgk2jrzyyYR5WIVtiNOsqyt-Fk-LeWUyV2LpBFVluxnSqdzQXEXEh12o1GN8TgM2iLk-gR4T3OJHjvOMdrGS6-ddtezRm6TbMdlhpL4OzImh2oDBYINtydVgmtARK1nZJq1kQadpu9XCAYDkZpdG6D0CVnAl3K3p5yPH0ZMhvCHC-&csuir=1&aioh=3&mtid=zHwMa4LyIo3aptQPiaOi0Ac&udm=50#aof=1).
+- These are ideas only. Each is decided when its step starts.
 
-https://www.google.com/search?q=+esp32-s3+space+travel+on+a+2d+plane&sca_esv=d28dadea53b59b7e&rlz=1C1ONGR_frCA1199CA1199&biw=2560&bih=1271&sxsrf=AKL5yDjafvuQlDtREKlVj_qMu860uk468Q%3A1795980330010&ei=KnwMa6ILyuXQ8Q-n5vTxBQ&uact=5&oq=+esp32-s3+space+travel+on+a+2d+plane&gs_lp=Egxnd3Mtd2l6LXNlcnAiJCBlc3AzMi1zMyBzcGFjZSB0cmF2ZWwgb24gYSAyZCBwbGFuZTIFEAAY7wUyBRAAGO8FMggQABiABBiiBDIFEAAY7wUyBRAAGO8FSI9VUABYwUhwAHgBkAEAmAF_oAGvC6oBBDEyLjS4AQPIAQD4AQGYAhCgAtELwgIEECEYCpgDAOIDBRIBMSBAkgcEMTIuNKAH1DCyBwQxMi40uAfRC8IHBDEuMTXIBxSACAE&sclient=gws-wiz-serp&mstk=AUtExfCMCB1WEqHVZFQUUg0ydVLZY6CNNWvL03uCLc_JrnDYAhul-ao6S8WZSDh5IlKopl853DaXYGuDaZrIB6Q-soSUzpPGDN6SjvxU7hD0DZxvrAfPmX7m6JU1DDJ6OTtzr-OSUSrSG794J2WRTH-yl79nVXp29-qZ__rdEVlJrUeFXJAIOmhqSZ5yzLfInwX5aECpJGQ9_1c0fPKqbMadmyB1C5msXYBINBAuC893aNdnhZol685HlPHi5RzxMkLn4PXy-WeUwmm624OabbT-FW8gBQR-JIsEI7CxmYNsFLkjTJNaSlnzbGGxg78Lp2ikHtXt1BkcPaZdJuzYhmJiHt_8FoGpAoRDj028te_zFPZKcpC95UA6I0QHrXf9WSzc16CqGs1DHCzCM0D5LneNjf18ZjyLk0Sl6dBmn_89TTwAg11sgk2jrzyyYR5WIVtiNOsqyt-Fk-LeWUyV2LpBFVluxnSqdzQXEXEh12o1GN8TgM2iLk-gR4T3OJHjvOMdrGS6-ddtezRm6TbMdlhpL4OzImh2oDBYINtydVgmtARK1nZJq1kQadpu9XCAYDkZpdG6D0CVnAl3K3p5yPH0ZMhvCHC-&csuir=1&aioh=3&mtid=zHwMa4LyIo3aptQPiaOi0Ac&udm=50#aof=1
+## Firmware versions
+Same scheme as NeuroEvo: `<project>.<step>.<n>`, so Project 2 firmware is `2.<step>.n` (a = 1 ... i = 9):
+the simulator on a board is 2.1.n, BobNet's radio 2.3.n, the probe nodes 2.4.n. `n` goes up by one per merged
+change and starts again at 0 on a new step. One line per version in a `CHANGELOG.md` once firmware lands here.
 
+Branch names: `step2a-<topic>` to `step2i-<topic>` after their step, `step2-<topic>` for plan work across steps,
+`misc-<topic>` for docs and tooling.
+
+## Build and test
+The BobNet site needs no build step to view:
+```
+python -m http.server        # in the repo root, then open http://localhost:8000
+```
+Only after changing `js/bobnet3d.js`:
+```
+npm install                  # once
+npm run build                # rebuilds js/bobnet3d.bundle.js (three.js and esbuild, both MIT)
+```
+Bump the `?v=` numbers in `index.html` when css or js change. Firmware build and test commands come with step a.
+
+## Next steps
+Updated 2026-12-09.
+
+### Now
+- [ ] Turn on GitHub Pages: Settings, Pages, "Deploy from a branch", branch `main`, folder `/ (root)`. The site then appears at https://kajjeb.github.io/Von-Neumann-probe-Bobiverse-/.
+- [ ] Step a, the simulator, once Project 1 is done.
+
+### Open questions (not decided)
+- The two missing network inputs (seven are named: ambition, ego, fear, curiosity, probe brotherhood, space anomaly, extra-terrestrial encounter).
+- Which personality inputs are fixed at birth and which change over time.
+- How a copy reaches a new board (step d): its network over ESP-NOW, or the new board evolves its own.
+
+## Licence
+MIT, see [LICENSE](LICENSE).
