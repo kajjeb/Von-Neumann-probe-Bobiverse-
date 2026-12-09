@@ -112,8 +112,21 @@ The M5Stack CoreP4X has no working ESP-NOW with official firmware, so it is not 
 - **microcontroland** (forks of branbriere's repos): an N16R8 gateway with S3 nodes, hourly TICK,
   9-6-3 brains with personality inputs, biographies with life steps (born, cloned, met aliens fit Bob
   lineages), and a nightly newspaper published to GitHub Pages without a backend.
-- **Factions** (Karl, 2026-12-09): probes group into factions (by line, by personality, or by choice), and
-  later faction conflicts, as in the books. A future step after i.
+- **Factions** (Karl, 2026-12-09): probes group into factions, and later faction conflicts, as in the books.
+  A future step after i. Our own sketch, in our own words (source to read: a
+  [fan discussion of Bob factions](https://www.reddit.com/r/bobiverse/comments/1iaqk4a/bob_and_sub_bob_factions/)):
+  - **Why factions appear:** copies drift a little each generation, so after a few generations two lines
+    can disagree on what the fleet is for. A faction is a group of probes whose personalities lean the same way.
+  - **Three starting kinds**, from broad leanings rather than any named group:
+    - *Guardians*: protect and help others (high probe brotherhood, low ego).
+    - *Free agents*: go their own way, want no one's orders (high ego and ambition, low brotherhood).
+    - *Dreamers*: explore, study, or withdraw into their own pursuits (high curiosity, low ambition, often high fear).
+  - **How a probe joins:** like the name pick, compare its fixed-at-birth inputs with each faction's profile
+    and join the closest one. A copy usually joins its parent's faction, but if drift moves it closer to
+    another one, it switches; a line can split this way.
+  - **Conflict later:** factions that are far apart in profile disagree (who gets a star system, whether to
+    replicate there); BobNet could turn that into events that raise fear or lower brotherhood.
+  - Open: how many factions, their names, and whether a faction is an extra network input.
 - **Events** (Karl, 2026-12-09): a later update where events (sent by BobNet) shift the probes' changing
   inputs, for example a disaster raising fear across a region. Builds on the anomaly and encounter events of step c.
 - Later roadmap items from the README: guppies, planet missions in gravity wells, resource gathering
