@@ -17,8 +17,9 @@ Project 2 of [NeuroEvo](https://github.com/kajjeb/NeuroEvo), which holds the sha
   [data/names.json](data/names.json). Details in [doc/plan.md](doc/plan.md).
 - **BobNet**: an ESP32-S3 N16R8 as the fleet gateway. It sets the tempo (the TICK), feeds some inputs (a space
   anomaly, an alien encounter) and collects the probes' positions over ESP-NOW.
-- **BobNet site**: a GitHub Pages site that shows the fleet's travel on a 3D star chart of real nearby stars,
-  with each probe's avatar and journal.
+- **BobNet site**: a GitHub Pages site (https://kajjeb.github.io/Von-Neumann-probe-Bobiverse-/) with tabs:
+  BobNet (latest news), StarMap (3D star chart of real nearby stars, each probe's avatar), Events, a Bobiverse
+  menu (History, Biographies, Factions), The Council and The Project.
 
 ## Getting the code
 ```bash
@@ -35,7 +36,8 @@ Von-Neumann-probe-Bobiverse-/   repository root
   doc/plan.md                   the full Project 2 plan: network, inputs, radio, hardware, site, ideas
   doc/data-format.md            the fleet file BobNet uploads for the site
   index.html, style.css         the BobNet site
-  js/bobnet.js                  site logic (reads data/fleet/)
+  js/bobnet.js                  site logic: loads data/fleet/, switches tabs, runs the StarMap tab
+  js/pages.js                   the text pages (home, Events, History, Biographies, Factions, Council)
   js/bobnet3d.js                3D star-chart table (three.js); bundled into js/bobnet3d.bundle.js
   data/stars.json               26 real nearby stars (RA, Dec, distance) from a public catalogue
   data/names.json               names probes pick from at birth (bare names + source tag)
@@ -131,3 +133,6 @@ Updated 2026-12-09.
 
 ## Licence
 MIT, see [LICENSE](LICENSE).
+
+**Fan project.** Unofficial and made by a fan, inspired by the Bobiverse books by Dennis E. Taylor. Not
+affiliated with or endorsed by the author or his publishers. The Bobiverse and its story belong to its author.
