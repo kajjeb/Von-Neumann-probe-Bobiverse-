@@ -6,10 +6,12 @@ The engine (genome, network, evolution loop, flash saves) lives in
 This repo holds what is special to Project 2: the probes, the BobNet gateway, the simulator and the site.
 
 Inspired by the ideas in the Bobiverse books (self-replicating probes with personalities).
-Our own designs only: no names, ships, characters or cover art from the books.
+Our own designs, text and art: no ships, characters, descriptions or cover art from the books or any other
+franchise. Probe names are the one exception (see "Names" below).
 
 ## The idea
-- Several ESP32-S3 SuperMinis are probes. One ESP32-S3 N16R8 is the fleet gateway, **BobNet**.
+- Five ESP32-S3 SuperMinis are nodes, each holding a growing population of probes. One ESP32-S3 N16R8 is
+  the fleet gateway, **BobNet**.
 - Each probe runs a **9-6-3 network** (9 inputs, 6 hidden neurons, 3 outputs) that chooses
   between **exploring** the current system, **travelling** to another star, or **replicating**.
 - Some inputs come from the gateway (for example a space anomaly or an alien encounter).
@@ -31,11 +33,39 @@ extra-terrestrial encounter**. Together they give each probe a personality that 
 **Open, not decided (Karl's call):**
 - The two missing inputs. Candidates seen in microcontroland's citizens (also 9-6-3 int8 brains):
   charisma, threat, anger, satisfaction.
-- Which inputs are fixed at birth and which change over time. One possible split (from
-  microcontroland): fixed traits such as ego and ambition, changing state such as fear.
-- Replication onto a new board (step d): does the copy's network go over ESP-NOW (81 bytes fits in one
-  packet, but Project 1's rule is that weights never go over the air), or does the new board evolve its own
-  from the parent's settings?
+- Which inputs are fixed at birth and which change over time. Karl's lead: they will probably end up
+  as "natural behaviour". One possible split (from microcontroland): fixed traits such as ego and
+  ambition, changing state such as fear.
+- How many probes fit on one node (see below).
+
+## Nodes, probes and replication (Karl, 2026-12-09)
+- **5 SuperMini nodes.** Each board is a node that holds a population of probes, not a single probe.
+- **5 founders.** Each node starts with one original probe, the founder of its line. Names to be picked
+  (Karl's examples: Bob, Riker, Bill, Mario).
+- **IDs.** Every probe gets a sequential ID in its line (`Bob_1`, `Bob_2`, ...). The ID never changes.
+- **Names (Karl, 2026-12-09).** At birth or replication a probe picks a name from a list, as the probes in the
+  books pick names from geek lore rather than at random. The list, [data/names.json](../data/names.json),
+  holds names from everything good, fun, geeky and nerdy: Star Wars, Star Trek, Lord of the Rings, the
+  Bobiverse books, famous scientists and more. Bare names plus a source tag only; no text, descriptions, art
+  or logos from any franchise. A name is used once in the fleet. The list fits easily in flash on every node (or BobNet hands names out).
+- **Picking by personality (Karl's choice, 2026-12-09).** Proposed way to do it:
+  1. Give each name in the list a few trait scores, 0 to 3, using the probe's personality inputs
+     (for example a bold commander scores high on ambition and ego, a scholar high on curiosity).
+     Tagging waits until the personality inputs are final.
+  2. At birth, compare the probe's fixed-at-birth inputs with every unused name's scores
+     (sum of the differences, the smaller the closer).
+  3. Take the five closest names and pick one of them at random, so probes alike in personality do not
+     all end up with the same kind of name.
+  A copy's inputs drift from its parent's, so its name drifts too, which shows the drift on the site.
+- **Replication stays on the node.** A probe that chooses to replicate makes its copy inside its own node.
+  Networks never go over ESP-NOW; only small messages do.
+- **Replication drift.** A copy gets a mutated network and slightly different fixed-at-birth inputs, so each
+  line drifts away from its founder over the generations.
+- **How many probes per node** depends on the size of one probe (network, inputs, state, history) and the
+  SuperMini's memory: to measure in steps b and d. microcontroland keeps 20 citizens per board, all created
+  at the start; here the population grows by replication.
+- The fleet file (`doc/data-format.md`) uses the board's MAC for a probe `id`; with several probes per node it
+  will need a node id plus the probe ID (a new `format` number) at step d.
 
 ## Lessons carried over from Tic-Tac-Toe (Project 1)
 - Elitist (8 + 32) evolution, children win ties, int8 weights clamped to +-127, int32 arithmetic.
@@ -82,6 +112,10 @@ The M5Stack CoreP4X has no working ESP-NOW with official firmware, so it is not 
 - **microcontroland** (forks of branbriere's repos): an N16R8 gateway with S3 nodes, hourly TICK,
   9-6-3 brains with personality inputs, biographies with life steps (born, cloned, met aliens fit Bob
   lineages), and a nightly newspaper published to GitHub Pages without a backend.
+- **Factions** (Karl, 2026-12-09): probes group into factions (by line, by personality, or by choice), and
+  later faction conflicts, as in the books. A future step after i.
+- **Events** (Karl, 2026-12-09): a later update where events (sent by BobNet) shift the probes' changing
+  inputs, for example a disaster raising fear across a region. Builds on the anomaly and encounter events of step c.
 - Later roadmap items from the README: guppies, planet missions in gravity wells, resource gathering
   and trade to clone, a 3D view starting from Earth.
 
@@ -105,12 +139,12 @@ Each step names the old README "Update" it comes from, so nothing from the first
 - [ ] **c. BobNet radio.** The N16R8 gateway finds probes by broadcast, sets the TICK, sends environment events
   (space anomaly, alien encounter) and collects each probe's position and choice. Starts from the Project 1
   ESP-NOW protocol (sequence numbers, retries, 250-byte limit). (Updates 2, 3)
-- [ ] **d. Probe nodes.** Each SuperMini runs its own network, flies in the map BobNet holds, and keeps
-  evolving between TICKs. Replication makes a mutated copy of the network: first as a new probe inside
-  the simulation, later on a new board. (Update 9, self-replication)
+- [ ] **d. Probe nodes.** Each of the 5 SuperMinis holds its founder and the probes it replicates into, flying
+  in the map BobNet holds and evolving between TICKs. Replication happens inside the node, with drift in the
+  fixed-at-birth inputs; measure how many probes fit. (Update 9, self-replication)
 - [ ] **e. BobNet screen.** 2D fleet map on the 2.8" ILI9341 with touch (reuse the Project 1 gateway display),
   flight-path tails behind each probe, and the "A Bob is born!" arrival sound. (Update 6, tails from Update 9)
-- [ ] **f. BobNet site live.** Turn on GitHub Pages; BobNet uploads one fleet file per TICK
+- [ ] **f. BobNet site live.** GitHub Pages is on (2026-12-09); BobNet uploads one fleet file per TICK
   (`doc/data-format.md`), GitHub only, no server, as the Tic Tac Toe Stadium does; probes on the 3D star-chart
   table with flight-path tails; journal from a sentence bank on the gateway. The first site on sample data
   is done (PR 3). (Updates 6, 7, 8, 9)

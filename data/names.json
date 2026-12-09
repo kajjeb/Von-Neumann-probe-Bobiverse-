@@ -1,0 +1,374 @@
+{
+ "format": 1,
+ "note": "Names a probe can pick at birth or replication, the one closest to its personality (doc/plan.md, Names). Bare names and a source tag only: no text, art or logos from any franchise. Trait scores get added once the personality inputs are final. Add freely; keep each name unique.",
+ "names": [
+  {
+   "name": "Bob",
+   "source": "bobiverse"
+  },
+  {
+   "name": "Riker",
+   "source": "bobiverse"
+  },
+  {
+   "name": "Bill",
+   "source": "bobiverse"
+  },
+  {
+   "name": "Mario",
+   "source": "bobiverse"
+  },
+  {
+   "name": "Homer",
+   "source": "bobiverse"
+  },
+  {
+   "name": "Milo",
+   "source": "bobiverse"
+  },
+  {
+   "name": "Garfield",
+   "source": "bobiverse"
+  },
+  {
+   "name": "Calvin",
+   "source": "bobiverse"
+  },
+  {
+   "name": "Hobbes",
+   "source": "bobiverse"
+  },
+  {
+   "name": "Bender",
+   "source": "bobiverse"
+  },
+  {
+   "name": "Howard",
+   "source": "bobiverse"
+  },
+  {
+   "name": "Marvin",
+   "source": "bobiverse"
+  },
+  {
+   "name": "Luke",
+   "source": "bobiverse"
+  },
+  {
+   "name": "Linus",
+   "source": "bobiverse"
+  },
+  {
+   "name": "Picard",
+   "source": "star-trek"
+  },
+  {
+   "name": "Kirk",
+   "source": "star-trek"
+  },
+  {
+   "name": "Spock",
+   "source": "star-trek"
+  },
+  {
+   "name": "Data",
+   "source": "star-trek"
+  },
+  {
+   "name": "Worf",
+   "source": "star-trek"
+  },
+  {
+   "name": "Uhura",
+   "source": "star-trek"
+  },
+  {
+   "name": "Sulu",
+   "source": "star-trek"
+  },
+  {
+   "name": "Scotty",
+   "source": "star-trek"
+  },
+  {
+   "name": "Janeway",
+   "source": "star-trek"
+  },
+  {
+   "name": "Sisko",
+   "source": "star-trek"
+  },
+  {
+   "name": "Geordi",
+   "source": "star-trek"
+  },
+  {
+   "name": "Troi",
+   "source": "star-trek"
+  },
+  {
+   "name": "Crusher",
+   "source": "star-trek"
+  },
+  {
+   "name": "Odo",
+   "source": "star-trek"
+  },
+  {
+   "name": "Quark",
+   "source": "star-trek"
+  },
+  {
+   "name": "Seven",
+   "source": "star-trek"
+  },
+  {
+   "name": "Yoda",
+   "source": "star-wars"
+  },
+  {
+   "name": "Leia",
+   "source": "star-wars"
+  },
+  {
+   "name": "Han",
+   "source": "star-wars"
+  },
+  {
+   "name": "Chewie",
+   "source": "star-wars"
+  },
+  {
+   "name": "Obi-Wan",
+   "source": "star-wars"
+  },
+  {
+   "name": "Ahsoka",
+   "source": "star-wars"
+  },
+  {
+   "name": "Lando",
+   "source": "star-wars"
+  },
+  {
+   "name": "Rey",
+   "source": "star-wars"
+  },
+  {
+   "name": "Finn",
+   "source": "star-wars"
+  },
+  {
+   "name": "Padme",
+   "source": "star-wars"
+  },
+  {
+   "name": "Wedge",
+   "source": "star-wars"
+  },
+  {
+   "name": "Mando",
+   "source": "star-wars"
+  },
+  {
+   "name": "Gandalf",
+   "source": "lotr"
+  },
+  {
+   "name": "Frodo",
+   "source": "lotr"
+  },
+  {
+   "name": "Samwise",
+   "source": "lotr"
+  },
+  {
+   "name": "Aragorn",
+   "source": "lotr"
+  },
+  {
+   "name": "Legolas",
+   "source": "lotr"
+  },
+  {
+   "name": "Gimli",
+   "source": "lotr"
+  },
+  {
+   "name": "Pippin",
+   "source": "lotr"
+  },
+  {
+   "name": "Merry",
+   "source": "lotr"
+  },
+  {
+   "name": "Bilbo",
+   "source": "lotr"
+  },
+  {
+   "name": "Elrond",
+   "source": "lotr"
+  },
+  {
+   "name": "Galadriel",
+   "source": "lotr"
+  },
+  {
+   "name": "Faramir",
+   "source": "lotr"
+  },
+  {
+   "name": "Eowyn",
+   "source": "lotr"
+  },
+  {
+   "name": "Treebeard",
+   "source": "lotr"
+  },
+  {
+   "name": "Newton",
+   "source": "scientist"
+  },
+  {
+   "name": "Einstein",
+   "source": "scientist"
+  },
+  {
+   "name": "Curie",
+   "source": "scientist"
+  },
+  {
+   "name": "Darwin",
+   "source": "scientist"
+  },
+  {
+   "name": "Tesla",
+   "source": "scientist"
+  },
+  {
+   "name": "Feynman",
+   "source": "scientist"
+  },
+  {
+   "name": "Hawking",
+   "source": "scientist"
+  },
+  {
+   "name": "Sagan",
+   "source": "scientist"
+  },
+  {
+   "name": "Hopper",
+   "source": "scientist"
+  },
+  {
+   "name": "Lovelace",
+   "source": "scientist"
+  },
+  {
+   "name": "Turing",
+   "source": "scientist"
+  },
+  {
+   "name": "Kepler",
+   "source": "scientist"
+  },
+  {
+   "name": "Galileo",
+   "source": "scientist"
+  },
+  {
+   "name": "Hubble",
+   "source": "scientist"
+  },
+  {
+   "name": "Noether",
+   "source": "scientist"
+  },
+  {
+   "name": "Meitner",
+   "source": "scientist"
+  },
+  {
+   "name": "Lamarr",
+   "source": "scientist"
+  },
+  {
+   "name": "Goodall",
+   "source": "scientist"
+  },
+  {
+   "name": "Tyson",
+   "source": "scientist"
+  },
+  {
+   "name": "Babbage",
+   "source": "scientist"
+  },
+  {
+   "name": "Arthur",
+   "source": "other"
+  },
+  {
+   "name": "Ford",
+   "source": "other"
+  },
+  {
+   "name": "Zaphod",
+   "source": "other"
+  },
+  {
+   "name": "Trillian",
+   "source": "other"
+  },
+  {
+   "name": "Ripley",
+   "source": "other"
+  },
+  {
+   "name": "Doc",
+   "source": "other"
+  },
+  {
+   "name": "Marty",
+   "source": "other"
+  },
+  {
+   "name": "Neo",
+   "source": "other"
+  },
+  {
+   "name": "Trinity",
+   "source": "other"
+  },
+  {
+   "name": "Groot",
+   "source": "other"
+  },
+  {
+   "name": "Rocket",
+   "source": "other"
+  },
+  {
+   "name": "Wall-E",
+   "source": "other"
+  },
+  {
+   "name": "Sheldon",
+   "source": "other"
+  },
+  {
+   "name": "Leonard",
+   "source": "other"
+  },
+  {
+   "name": "Penny",
+   "source": "other"
+  },
+  {
+   "name": "Hiro",
+   "source": "other"
+  }
+ ]
+}

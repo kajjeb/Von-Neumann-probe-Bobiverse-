@@ -1,14 +1,20 @@
 # Von-Neumann-probe-Bobiverse-
 
 Self-replicating space probes, each with its own small neural network, on ESP32-S3 boards. Inspired by the
-ideas in the Bobiverse books; our own designs only (no names, ships, characters or art from the books).
+ideas in the Bobiverse books; our own designs, text and art. The one exception is probe names: like the probes
+in the books, ours pick names from geek lore ([data/names.json](data/names.json)), bare names only, with no
+text, descriptions, art or logos from any franchise.
 
 Project 2 of [NeuroEvo](https://github.com/kajjeb/NeuroEvo), which holds the shared engine and Project 1 (Tic-Tac-Toe).
 
 ## Parts
-- **Probes**: ESP32-S3 SuperMinis, each running a 9-6-3 network (9 inputs, 6 hidden neurons, 3 outputs) that
-  chooses between **exploring** the current system, **travelling** to another star, or **replicating**. Several
-  probes make a fleet.
+- **Probes**: each probe runs a 9-6-3 network (9 inputs, 6 hidden neurons, 3 outputs) that chooses between
+  **exploring** the current system, **travelling** to another star, or **replicating**.
+- **Nodes**: 5 ESP32-S3 SuperMinis. Each starts with one founder probe and grows a population as its probes
+  replicate. Copies stay on their node, with a mutated network and a slight drift in their fixed-at-birth
+  inputs, so each line drifts from its founder. IDs run per line (`Bob_1`, `Bob_2`, ...), and at birth or
+  replication each probe picks a name that suits its personality from the geek-lore list in
+  [data/names.json](data/names.json). Details in [doc/plan.md](doc/plan.md).
 - **BobNet**: an ESP32-S3 N16R8 as the fleet gateway. It sets the tempo (the TICK), feeds some inputs (a space
   anomaly, an alien encounter) and collects the probes' positions over ESP-NOW.
 - **BobNet site**: a GitHub Pages site that shows the fleet's travel on a 3D star chart of real nearby stars,
@@ -32,6 +38,7 @@ Von-Neumann-probe-Bobiverse-/   repository root
   js/bobnet.js                  site logic (reads data/fleet/)
   js/bobnet3d.js                3D star-chart table (three.js); bundled into js/bobnet3d.bundle.js
   data/stars.json               26 real nearby stars (RA, Dec, distance) from a public catalogue
+  data/names.json               names probes pick from at birth (bare names + source tag)
   data/fleet/                   sample fleet files (index.json + one file per upload)
   assets/meshy/                 Meshy prompts (sections A-F, copy-paste text)
   assets/models/                23 web-ready 3D models (GLB)
@@ -49,6 +56,8 @@ Project 2 starts for real after Project 1 (Tic-Tac-Toe) is done.
 - [x] Meshy prompts and 23 web-ready 3D models: BobNet signs and relays, star-chart table, map pins and scenery, probes in four states, four probe avatars (PRs 1 and 2).
 - [x] 26 real nearby stars for the map, from a public catalogue (PR 1).
 - [x] First BobNet site: 3D star-chart table, fleet, avatars and journal, running on sample data (PR 3).
+- [x] GitHub Pages on (2026-12-09): https://kajjeb.github.io/Von-Neumann-probe-Bobiverse-/
+- [x] Plan: lettered steps a-i (PR 5); nodes, founders and replication on the node (Karl, 2026-12-09).
 
 ### Project 2 steps
 Lettered like Project 1. Each step names the "Update" of the first README roadmap it comes from, so nothing is lost.
@@ -61,12 +70,12 @@ Lettered like Project 1. Each step names the "Update" of the first README roadma
 - [ ] **c. BobNet radio.** The N16R8 gateway finds probes by broadcast, sets the TICK, sends environment events
   (space anomaly, alien encounter) and collects each probe's position and choice. Starts from the Project 1
   ESP-NOW protocol (sequence numbers, retries, 250-byte limit). (Updates 2, 3)
-- [ ] **d. Probe nodes.** Each SuperMini runs its own network, flies in the map BobNet holds, and keeps
-  evolving between TICKs. Replication makes a mutated copy of the network: first as a new probe inside
-  the simulation, later on a new board. (Update 9, self-replication)
+- [ ] **d. Probe nodes.** Each of the 5 SuperMinis holds its founder and the probes it replicates into, flying
+  in the map BobNet holds and evolving between TICKs. Replication happens inside the node, with drift in the
+  fixed-at-birth inputs; measure how many probes fit. (Update 9, self-replication)
 - [ ] **e. BobNet screen.** 2D fleet map on the 2.8" ILI9341 with touch (reuse the Project 1 gateway display),
   flight-path tails behind each probe, and the "A Bob is born!" arrival sound. (Update 6, tails from Update 9)
-- [ ] **f. BobNet site live.** Turn on GitHub Pages; BobNet uploads one fleet file per TICK
+- [ ] **f. BobNet site live.** GitHub Pages is on (2026-12-09); BobNet uploads one fleet file per TICK
   (`doc/data-format.md`), GitHub only, no server, as the Tic Tac Toe Stadium does; probes on the 3D star-chart
   table with flight-path tails; journal from a sentence bank on the gateway. The first site on sample data
   is done (PR 3). (Updates 6, 7, 8, 9)
@@ -83,6 +92,8 @@ Ideas that are not steps yet: a tiny on-board language model that writes the jou
 - **Tiny LLM on the ESP32-S3**: probes or BobNet could write their own journal entries (details in [doc/plan.md](doc/plan.md)). A learning reference, not a dependency.
 - **microcontroland**: N16R8 gateway with S3 nodes, hourly TICK, 9-6-3 brains with personality inputs, a nightly newspaper on GitHub Pages. Notes in NeuroEvo's [doc/microcontroland-notes.md](https://github.com/kajjeb/NeuroEvo/blob/main/doc/microcontroland-notes.md).
 - Karl's search: [ESP32-S3 space travel on a 2D plane](https://www.google.com/search?q=+esp32-s3+space+travel+on+a+2d+plane&sca_esv=d28dadea53b59b7e&rlz=1C1ONGR_frCA1199CA1199&biw=2560&bih=1271&sxsrf=AKL5yDjafvuQlDtREKlVj_qMu860uk468Q%3A1795980330010&ei=KnwMa6ILyuXQ8Q-n5vTxBQ&uact=5&oq=+esp32-s3+space+travel+on+a+2d+plane&gs_lp=Egxnd3Mtd2l6LXNlcnAiJCBlc3AzMi1zMyBzcGFjZSB0cmF2ZWwgb24gYSAyZCBwbGFuZTIFEAAY7wUyBRAAGO8FMggQABiABBiiBDIFEAAY7wUyBRAAGO8FSI9VUABYwUhwAHgBkAEAmAF_oAGvC6oBBDEyLjS4AQPIAQD4AQGYAhCgAtELwgIEECEYCpgDAOIDBRIBMSBAkgcEMTIuNKAH1DCyBwQxMi40uAfRC8IHBDEuMTXIBxSACAE&sclient=gws-wiz-serp&mstk=AUtExfCMCB1WEqHVZFQUUg0ydVLZY6CNNWvL03uCLc_JrnDYAhul-ao6S8WZSDh5IlKopl853DaXYGuDaZrIB6Q-soSUzpPGDN6SjvxU7hD0DZxvrAfPmX7m6JU1DDJ6OTtzr-OSUSrSG794J2WRTH-yl79nVXp29-qZ__rdEVlJrUeFXJAIOmhqSZ5yzLfInwX5aECpJGQ9_1c0fPKqbMadmyB1C5msXYBINBAuC893aNdnhZol685HlPHi5RzxMkLn4PXy-WeUwmm624OabbT-FW8gBQR-JIsEI7CxmYNsFLkjTJNaSlnzbGGxg78Lp2ikHtXt1BkcPaZdJuzYhmJiHt_8FoGpAoRDj028te_zFPZKcpC95UA6I0QHrXf9WSzc16CqGs1DHCzCM0D5LneNjf18ZjyLk0Sl6dBmn_89TTwAg11sgk2jrzyyYR5WIVtiNOsqyt-Fk-LeWUyV2LpBFVluxnSqdzQXEXEh12o1GN8TgM2iLk-gR4T3OJHjvOMdrGS6-ddtezRm6TbMdlhpL4OzImh2oDBYINtydVgmtARK1nZJq1kQadpu9XCAYDkZpdG6D0CVnAl3K3p5yPH0ZMhvCHC-&csuir=1&aioh=3&mtid=zHwMa4LyIo3aptQPiaOi0Ac&udm=50#aof=1).
+- **Factions**: probes group into factions, and later faction conflicts, as in the books. A future step after i.
+- **Events**: a later update where BobNet sends events that shift the probes' changing inputs (details in [doc/plan.md](doc/plan.md)).
 - These are ideas only. Each is decided when its step starts.
 
 ## Firmware versions
@@ -109,13 +120,13 @@ Bump the `?v=` numbers in `index.html` when css or js change. Firmware build and
 Updated 2026-12-09.
 
 ### Now
-- [ ] Turn on GitHub Pages: Settings, Pages, "Deploy from a branch", branch `main`, folder `/ (root)`. The site then appears at https://kajjeb.github.io/Von-Neumann-probe-Bobiverse-/.
 - [ ] Step a, the simulator, once Project 1 is done.
 
 ### Open questions (not decided)
 - The two missing network inputs (seven are named: ambition, ego, fear, curiosity, probe brotherhood, space anomaly, extra-terrestrial encounter).
-- Which personality inputs are fixed at birth and which change over time.
-- How a copy reaches a new board (step d): its network over ESP-NOW, or the new board evolves its own.
+- Which personality inputs are fixed at birth and which change over time (likely "natural behaviour").
+- How many probes fit on one node (to measure in steps b and d).
+- The five founders' names (examples so far: Bob, Riker, Bill, Mario).
 
 ## Licence
 MIT, see [LICENSE](LICENSE).
