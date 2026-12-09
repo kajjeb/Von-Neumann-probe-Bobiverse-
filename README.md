@@ -82,6 +82,9 @@ Lettered like Project 1. Each step names the "Update" of the first README roadma
   (`doc/data-format.md`), GitHub only, no server, as the Tic Tac Toe Stadium does; probes on the 3D star-chart
   table with flight-path tails; journal from a sentence bank on the gateway. The first site on sample data
   is done (PR 3). (Updates 6, 7, 8, 9)
+  - [ ] **StarMap rework.** The current star-chart table layout is not settled: kajjeb will look at other
+    layouts and choose one before it is rebuilt. The fan Bobiverse map (see "Ideas and references") is a
+    source of ideas, for looks only.
 - [ ] **g. More fleets.** Several SuperMini fleets, each probe's position shared between fleets close to
   real time. (Update 9)
 - [ ] **h. Helpers ("guppies").** Each probe carries small helpers, one per kind of task (PLECO, MOLLY,
@@ -131,6 +134,7 @@ Updated 2026-12-09.
 - The two missing network inputs (seven are named: ambition, ego, fear, curiosity, probe brotherhood, space anomaly, extra-terrestrial encounter).
 - Which personality inputs are fixed at birth and which change over time (likely "natural behaviour").
 - How many probes fit on one node (to measure in steps b and d).
+- The StarMap layout (rework in step f; kajjeb to look at options, the fan map can give ideas).
 - The five founders' names (examples so far: Bob, Riker, Bill, Mario).
 
 ## Licence

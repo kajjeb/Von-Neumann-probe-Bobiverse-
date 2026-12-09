@@ -250,6 +250,9 @@ Each step names the old README "Update" it comes from, so nothing from the first
   (`doc/data-format.md`), GitHub only, no server, as the Tic Tac Toe Stadium does; probes on the 3D star-chart
   table with flight-path tails; journal from a sentence bank on the gateway. The first site on sample data
   is done (PR 3). (Updates 6, 7, 8, 9)
+  - [ ] **StarMap rework.** The current star-chart table layout is not settled: kajjeb will look at other
+    layouts and choose one before it is rebuilt. The fan Bobiverse map (see "Ideas and references") is a
+    source of ideas, for looks only.
 - [ ] **g. More fleets.** Several SuperMini fleets, each probe's position shared between fleets close to
   real time. (Update 9)
 - [ ] **h. Helpers ("guppies").** Each probe carries small helpers, one per kind of task (PLECO, MOLLY,
