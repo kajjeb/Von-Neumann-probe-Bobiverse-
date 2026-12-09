@@ -30,72 +30,39 @@ Project 2 starts for real after Project 1 (Tic-Tac-Toe) is done. What is ready s
 - [x] 26 real nearby stars for the map, from a public catalogue (PR 1).
 - [x] First BobNet site: 3D star-chart table, fleet, avatars and journal, running on sample data (PR 3).
 - [ ] Turn on GitHub Pages: Settings, Pages, "Deploy from a branch", branch `main`, folder `/ (root)`. The site then appears at https://kajjeb.github.io/Von-Neumann-probe-Bobiverse-/.
-- [ ] Environment simulator, then the 9-6-3 probe network on the NeuroEvo engine.
-- [ ] Open: the two missing network inputs, and which personality inputs are fixed at birth and which change over time.
+- [ ] Steps a to i below, starting with the simulator (a) and the 9-6-3 probe network (b).
+- [ ] Open: the two missing network inputs, which personality inputs are fixed at birth and which change over time, and how a copy reaches a new board (see [doc/plan.md](doc/plan.md)).
 
-### The TicTacToe Timeline might actually be better.
+## Steps
+Lettered like Project 1 (Tic-Tac-Toe): branch `step2a-<topic>` ... `step2i-<topic>`, firmware `2.<step>.n` (a = 1 ... i = 9).
+Each step names the old README "Update" it comes from, so nothing from the first roadmap is lost.
 
+- [ ] **a. Simulator (PC).** A 2D space travel environment as a hardware-free library with tests that run on the PC:
+  stars from `data/stars.json`, fuel, resources, hazards, travel time, and seeded scenarios so every candidate
+  network faces the same ones. The `2D Ship on M5Stack.ino` sketch is the starting point. (Update 1)
+- [ ] **b. Probe brain.** Evolve the 9-6-3 network (`Mlp<9, 6, 3>` from NeuroEvo) in the simulator on the PC,
+  then on one SuperMini; measure speed and memory on the board; save the champion in NVS (flash).
+  Needs the two missing inputs: until Karl picks them, they stay at 0. (Updates 3, 4, 5)
+- [ ] **c. BobNet radio.** The N16R8 gateway finds probes by broadcast, sets the TICK, sends environment events
+  (space anomaly, alien encounter) and collects each probe's position and choice. Starts from the Project 1
+  ESP-NOW protocol (sequence numbers, retries, 250-byte limit). (Updates 2, 3)
+- [ ] **d. Probe nodes.** Each SuperMini runs its own network, flies in the map BobNet holds, and keeps
+  evolving between TICKs. Replication makes a mutated copy of the network: first as a new probe inside
+  the simulation, later on a new board. (Update 9, self-replication)
+- [ ] **e. BobNet screen.** 2D fleet map on the 2.8" ILI9341 with touch (reuse the Project 1 gateway display),
+  flight-path tails behind each probe, and the "A Bob is born!" arrival sound. (Update 6, tails from Update 9)
+- [ ] **f. BobNet site live.** Turn on GitHub Pages; BobNet uploads one fleet file per TICK
+  (`doc/data-format.md`), GitHub only, no server, as the Tic Tac Toe Stadium does; probes on the 3D star-chart
+  table with flight-path tails; journal from a sentence bank on the gateway. The first site on sample data
+  is done (PR 3). (Updates 6, 7, 8, 9)
+- [ ] **g. More fleets.** Several SuperMini fleets, each probe's position shared between fleets close to
+  real time. (Update 9)
+- [ ] **h. Helpers ("guppies").** Sub-agents that help a probe: mining resources to replicate, trade between
+  probes, control of smaller drone ships. BobNet keeps the resource counts. (Updates 10, 11)
+- [ ] **i. Planets and 3D.** Missions down into planets' gravity wells with planet scans, and a 3D universe
+  that starts from Earth, with gravity wells and spin. (Updates 6, 11, 12)
 
-## Rough timeline of what's planned:
-
-### Initial project
-
-Building a 2D space travel simulation on an ESP32-S3
-
-### Update 2
-
-add esp-now multi-ship messaging
-
-### Update 3
-
-Adding AI Navigation & Multi-Node Links
-
-### Update 4
-
-build an automated training method (such as a simple genetic algorithm) running across the ESP32 units to optimize these weights over time
-
-### Update 5
-
-set up on-chip flash memory saving (Preferences API) so the ESP32 doesn't forget its optimized weights when powered down
-
-### Update 6
-
-add a way to see the ships position on a website once per hour on a separate node called BobNet, the gateway. 
-
-The gateway could also hold a persistent real world universe map, or solar system, to create real life travel, with gravity wells and spin.
-
-### Update 7
-
-build a mock Node.js / Python Flask server snippet that captures this incoming data packet and renders it using an HTML5 interactive canvas page
-
-### Update 9
-
-modify the HTML5 canvas to draw tail-particle lines behind each ship to chart their historical flight paths
-
-### Update 8
-
-Transfer the html page to github pages
-
-### Update 9
-
-Add mulitple Supermini Fleets, self replication,all communicating thru SCUT, for real time positions.https://bobiverse.fandom.com/wiki/SCUT
-
-I would add an ANN to determine 3 outcomes: exploration of system, travel or replicate. 9-6-3 model. Some changes (input) come from the gateway.
-
-### Update 10
-
-Add Guppies! Sub-agents to help with task. https://bobiverse.fandom.com/wiki/GUPPI
-Possible tasks : Mining ressources to self-replicate or trading economie. Drone control of smaller fleet ships.
-
-### Update 11
-
-exploration missions on planets (gravity wells) using SUDDAR https://bobiverse.fandom.com/wiki/SUDDAR
-
-add resources gathering to gateway. trade to clone.
-
-### Update 12
-
-set the environment from earth. Add 3D.
+Ideas that are not steps yet: a tiny on-board language model that writes the journal (see [doc/plan.md](doc/plan.md)).
 
 ### IDEAS
 

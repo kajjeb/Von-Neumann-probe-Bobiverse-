@@ -10,7 +10,7 @@ The page reads `data/fleet/index.json`, then the file it names as `latest`.
 |---|---|
 | `format` | Version of this format. Now 1. |
 | `sample` | `true` only in hand-made test files. The page then says it shows a sample. |
-| `firmware` | Gateway firmware version (`FW_VERSION`, e.g. `2.0.0`). |
+| `firmware` | Gateway firmware version (`FW_VERSION`, e.g. `2.3.0` for BobNet radio, step c). |
 | `tick` | The gateway's tick counter (BobNet sets the tempo). |
 | `time` | UTC time of the upload, ISO 8601. `null` if the gateway had no clock yet. |
 | `probes` | Every probe the gateway knows (below). |
