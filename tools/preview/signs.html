@@ -1,0 +1,18 @@
+<!DOCTYPE html><html><head><script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js"}}</script>
+<style>body{margin:0;background:#05070d;font-family:sans-serif}#g{display:grid;grid-template-columns:1fr 1fr;width:1200px}.c{position:relative}.c span{position:absolute;left:12px;top:8px;color:#9fe;font-size:18px}</style></head>
+<body><div id="g"></div><script type="module">
+import * as T from 'three';import {GLTFLoader} from 'https://unpkg.com/three@0.170.0/examples/jsm/loaders/GLTFLoader.js';import {MeshoptDecoder} from 'https://unpkg.com/three@0.170.0/examples/jsm/libs/meshopt_decoder.module.js';
+const L=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+const names=['sign_v1_relay_ring','sign_v2_orbital_banner','sign_v3_salvaged_hull','sign_v4_holo_projector'];
+const P={sign_v1_relay_ring:[1.15,.22,0],sign_v2_orbital_banner:[.91,.2,.11],sign_v3_salvaged_hull:[1.18,.32,-.03],sign_v4_holo_projector:[1.6,.55,.23]};
+function tex(){const cv=document.createElement('canvas');cv.width=1024;cv.height=256;const x=cv.getContext('2d');x.font='bold 190px "DejaVu Sans", sans-serif';x.textAlign='center';x.textBaseline='middle';x.lineWidth=14;x.strokeStyle='#063a3a';x.shadowColor='#fff';x.shadowBlur=24;x.strokeText('BOBNET',512,135);x.fillStyle='#f4fffe';x.fillText('BOBNET',512,135);const t=new T.CanvasTexture(cv);t.colorSpace=T.SRGBColorSpace;return t;}
+const yaw=+(new URLSearchParams(location.search).get('yaw')||0);
+for(const n of names){const d=document.createElement('div');d.className='c';d.innerHTML=`<span>${n}</span>`;document.getElementById('g').appendChild(d);
+ const r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(600,400);r.setClearColor(0x05070d);r.outputColorSpace=T.SRGBColorSpace;d.appendChild(r.domElement);
+ const s=new T.Scene();s.add(new T.AmbientLight(0xffffff,1.5));const l=new T.DirectionalLight(0xffffff,2.5);l.position.set(2,3,5);s.add(l);
+ const g=(await L.loadAsync('../../assets/models/'+n+'.glb')).scene;const b=new T.Box3().setFromObject(g),sz=b.getSize(new T.Vector3()),ctr=b.getCenter(new T.Vector3());
+ g.position.sub(ctr);const piv=new T.Group();piv.add(g);piv.rotation.y=yaw;s.add(piv);
+ const [w,h,y]=P[n],sc=1.9/sz.x;const tp=new T.Mesh(new T.PlaneGeometry(w/sc*0.95,w/sc*0.95/4),new T.MeshBasicMaterial({map:tex(),transparent:true,depthTest:false}));tp.position.set(0,y/sc,sz.z/2+.01);tp.renderOrder=9;piv.add(tp);
+ const m=Math.max(sz.x,sz.y,sz.z);const c=new T.PerspectiveCamera(35,1.5,.01,100);c.position.set(0,m*.1,m*1.9);c.lookAt(0,0,0);r.render(s,c);
+ }
+window.done=true;</script></body></html>

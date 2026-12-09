@@ -10,6 +10,14 @@ All of this is then uploaded to a website to see the actual travel in space.
 
 Can we add exploration missions on planets (gravity wells) later ?
 
+## In this repo
+- [doc/plan.md](doc/plan.md): everything decided and still open for Project 2 (network, inputs, radio, hardware, site, ideas).
+- [assets/](assets/): Meshy prompts, web-ready 3D models (BobNet signs, star-chart table, pins, probe tokens) and previews.
+- [data/stars.json](data/stars.json): 26 real nearby stars (RA, Dec, distance) for the map.
+- `2D Ship on M5Stack.ino`: the first 2D ship test.
+
+Project 2 of [NeuroEvo](https://github.com/kajjeb/NeuroEvo), which holds the shared engine and Project 1.
+
 ### The TicTacToe Timeline might actually be better.
 
 
