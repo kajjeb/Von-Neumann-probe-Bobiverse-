@@ -67,7 +67,7 @@ extra-terrestrial encounter**. Together they give each probe a personality that 
 - The fleet file (`doc/data-format.md`) uses the board's MAC for a probe `id`; with several probes per node it
   will need a node id plus the probe ID (a new `format` number) at step d.
 
-## Helpers (step h, Karl, 2026-12-09)
+## Helpers (step h, 2026-12-09)
 Our own helpers, inspired by the probes' assistants in the books (a nod on the History page; no names, acronym
 or lines from the books). Every acronym below is ours.
 - **What a helper is:** a small fixed program, not a neural network and never evolved. The 9-6-3 brain decides
