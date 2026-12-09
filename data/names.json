@@ -1,6 +1,6 @@
 {
  "format": 1,
- "note": "Names a probe can pick at birth or replication. Bare names and a source tag only: no text, art or logos from any franchise. Add freely; keep each name unique.",
+ "note": "Names a probe can pick at birth or replication, the one closest to its personality (doc/plan.md, Names). Bare names and a source tag only: no text, art or logos from any franchise. Trait scores get added once the personality inputs are final. Add freely; keep each name unique.",
  "names": [
   {
    "name": "Bob",
