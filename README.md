@@ -14,7 +14,12 @@ Can we add exploration missions on planets (gravity wells) later ?
 - [doc/plan.md](doc/plan.md): everything decided and still open for Project 2 (network, inputs, radio, hardware, site, ideas).
 - [assets/](assets/): Meshy prompts, web-ready 3D models (BobNet signs, star-chart table, pins, probe tokens) and previews.
 - [data/stars.json](data/stars.json): 26 real nearby stars (RA, Dec, distance) for the map.
+- `index.html`, `style.css`, `js/`: the **BobNet site** (GitHub Pages). A 3D star-chart table with the real stars, the fleet's probes, the BobNet sign, each probe's avatar and the journal. Data format: [doc/data-format.md](doc/data-format.md); a sample fleet is in `data/fleet/`.
 - `2D Ship on M5Stack.ino`: the first 2D ship test.
+
+### BobNet site
+Open it locally with `python -m http.server` in the repo root, then http://localhost:8000.
+The page needs no build step. Only after changing `js/bobnet3d.js`: `npm install` once, then `npm run build`, which rebuilds `js/bobnet3d.bundle.js` (three.js, MIT, bundled with esbuild, MIT). Bump the `?v=` numbers in `index.html` when css or js change.
 
 Project 2 of [NeuroEvo](https://github.com/kajjeb/NeuroEvo), which holds the shared engine and Project 1.
 

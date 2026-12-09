@@ -1,0 +1,35 @@
+/* BobNet: a late-1990s "intranet café" terminal look (green text on black)
+   around a 3D star chart. Probe colours come from js/bobnet.js. */
+:root { --bg: #03060a; --fg: #8dffb0; --dim: #4d8a63; --teal: #2ee6d6; --panel: #07110d; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.45 "Courier New", Courier, monospace; }
+a { color: var(--teal); }
+header { text-align: center; padding: 4px 0 0; }
+#sign { width: min(760px, 96vw); height: 190px; display: block; margin: 0 auto; }
+.tag { margin: 0 0 8px; color: var(--dim); }
+.tag::after { content: ""; }
+main { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 12px; max-width: 1280px; margin: 0 auto; padding: 0 12px; }
+.map { grid-column: 1; }
+#map { width: 100%; height: min(70vh, 640px); display: block; border: 1px solid #12362c; background: #04060b; }
+.hint { color: var(--dim); font-size: 13px; margin: 4px 0; }
+#probe { grid-column: 2; border: 1px solid #12362c; background: var(--panel); padding: 8px; }
+#avatar { width: 100%; height: 260px; display: block; }
+#probe h3 { margin: 4px 0; }
+#probe p { margin: 4px 0 8px; font-size: 13px; }
+.traits { border-collapse: collapse; font-size: 12px; width: 100%; }
+.traits td { padding: 1px 4px 1px 0; white-space: nowrap; }
+.traits .bar { color: var(--teal); letter-spacing: -1px; }
+#fleet, #journal { grid-column: 1 / -1; }
+h2 { color: var(--teal); font-size: 16px; margin: 14px 0 6px; }
+#cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
+.card { text-align: left; font: inherit; color: var(--fg); background: var(--panel); border: 1px solid #12362c; border-left: 6px solid var(--c); padding: 6px 8px; cursor: pointer; }
+.card b { color: var(--c); }
+.card.on { border-color: var(--c); box-shadow: 0 0 10px var(--c); }
+.state { font-size: 12px; padding: 0 4px; border: 1px solid; }
+.state.explore { color: #aaff44; } .state.travel { color: #88ccff; } .state.replicate { color: #ffcc33; }
+#entries { list-style: none; padding: 0; margin: 0; border: 1px solid #12362c; background: var(--panel); }
+#entries li { padding: 4px 8px; border-bottom: 1px dashed #12362c; }
+#entries time { color: var(--dim); margin-right: 6px; }
+footer { max-width: 1280px; margin: 16px auto; padding: 0 12px; color: var(--dim); font-size: 13px; }
+.err { color: #ff6b6b; text-align: center; }
+@media (max-width: 860px) { main { grid-template-columns: 1fr; } #probe { grid-column: 1; } #avatar { height: 220px; } }
