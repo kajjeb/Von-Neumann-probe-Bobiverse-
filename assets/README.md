@@ -1,6 +1,6 @@
 # Assets
 
-3D models made by Karl with Meshy (Pro plan) from the prompts in `meshy/`, then shrunk for the web
+3D models made by kajjeb with Meshy (Pro plan) from the prompts in `meshy/`, then shrunk for the web
 with glTF-Transform (MIT): `gltf-transform optimize in.glb out.glb --compress meshopt --texture-compress webp --texture-size 1024 --simplify-ratio 0.1 --simplify-error 0.002`
 (texture size 512 for the small token and beacon). The Meshy originals (40 to 146 MB each) are not kept here.
 

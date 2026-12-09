@@ -1,5 +1,5 @@
 // BobNet site, the 3D parts: the star-chart table (map), the header sign and the
-// probe avatar. Built with three.js (MIT). Models are Karl's Meshy exports in
+// probe avatar. Built with three.js (MIT). Models are kajjeb's Meshy exports in
 // assets/models/, shrunk for the web (see assets/README.md).
 // Build: "npm run build" bundles this file and the parts of three.js it uses
 // into js/bobnet3d.bundle.js, which the page loads (see README "BobNet site").
