@@ -91,6 +91,20 @@ extra-terrestrial encounter**. Together they give each probe a personality that 
 The M5Stack CoreP4X has no working ESP-NOW with official firmware, so it is not used for probes or the gateway.
 
 ## BobNet site
+- **Planned site changes (Karl, 2026-12-09), part of step f:**
+  - Tabs along the top: **BobNet** (home, latest news), **StarMap** (the 3D star-chart table), **Events**
+    (event log with headlines and reactions), **Bobiverse** (a menu, below), **The Council** (the Elders),
+    **The Project** (how it is built: boards, network, links to the repos).
+  - The **Bobiverse** menu has three sub-pages: **History** (the story of our own fleet as the simulation
+    writes it: founders, births, events, faction splits; not a retelling of the books), **Biographies** (one
+    page per probe: line, generation, name, personality, drift distance, life steps) and **Factions**.
+  - **History** opens with "The story so far": a few sentences of the books' premise in our own words
+    (no quotes, no scene retellings), then how our fleet started from it. With it:
+    - a **tribute to Dennis E. Taylor**, author of the Bobiverse books, for the world this project grew from;
+    - a clear **fan-project notice**: unofficial, made by a fan, not affiliated with or endorsed by the author
+      or the publisher; with links to the author's own site and to where the books can be bought.
+    Karl has written to the author about the project and has had no answer yet, so the site must not suggest
+    any approval. The same notice goes in the site footer and the README.
 - Its own GitHub Pages site, separate from the Tic Tac Toe Stadium (Karl chose two repos, two sites).
 - Look: the "intranet café" idea (late-1990s cybercafé, green text, guestbook) moved here from Project 1,
   combined with a 3D star-chart table (see `assets/`).
@@ -112,10 +126,64 @@ The M5Stack CoreP4X has no working ESP-NOW with official firmware, so it is not 
 - **microcontroland** (forks of branbriere's repos): an N16R8 gateway with S3 nodes, hourly TICK,
   9-6-3 brains with personality inputs, biographies with life steps (born, cloned, met aliens fit Bob
   lineages), and a nightly newspaper published to GitHub Pages without a backend.
-- **Factions** (Karl, 2026-12-09): probes group into factions (by line, by personality, or by choice), and
-  later faction conflicts, as in the books. A future step after i.
+- **Factions** (Karl, 2026-12-09): probes group into factions, and later faction conflicts, as in the books.
+  A future step after i. Our own sketch, in our own words (source to read: a
+  [fan discussion of Bob factions](https://www.reddit.com/r/bobiverse/comments/1iaqk4a/bob_and_sub_bob_factions/)):
+  - **Why factions appear:** copies drift a little each generation, so after a few generations two lines
+    can disagree on what the fleet is for. A faction is a group of probes whose personalities lean the same way.
+  - **Six kinds**, with our own names, each a profile on the personality inputs:
+    - *Wardens*: range far, protect and help others, replicate freely (high brotherhood, ambition, curiosity).
+    - *Surveyors*: map planets and systems, and like to play games together (high curiosity, low ambition).
+    - *Ascenders*: the most drifted lines, who no longer see themselves as probes. They pool their compute to
+      build one bigger shared mind, and may merge into it, leaving their own networks behind. Bold but
+      short-sighted: they grab the next gain and ignore long-term risks (high ego and curiosity, low
+      brotherhood and fear). In our hardware, "pooling" could mean a node gives up probe slots to run one
+      larger network for its Ascenders, which then acts as a single member of the fleet.
+    - *Traders*: build wealth and resources, tie in with step h (high ambition, middling brotherhood).
+    - *Stylists*: all about looking good, no real agenda; a fun fit for the site's avatars (high ego, low ambition).
+    - *Elders*: the five founders and their first copies, a council the others listen to. Set by generation,
+      not personality.
+  - **Drift distance**: how far a probe's fixed-at-birth inputs are from its founder's. A large distance is what
+    makes a probe "not quite a probe any more" (Ascenders), and could be shown on the site.
+  - **How a probe joins:** like the name pick, compare its fixed-at-birth inputs with each faction's profile
+    and join the closest one. A copy usually joins its parent's faction, but if drift moves it closer to
+    another one, it switches; a line can split this way.
+  - **Conflict later:** factions that are far apart in profile (for example Wardens and Ascenders) disagree (who gets a star system, whether to
+    replicate there); BobNet could turn that into events that raise fear or lower brotherhood.
+  - Open: how many factions, their names, and whether a faction is an extra network input.
+- **Others in the galaxy** (Karl, 2026-12-09): non-probe groups the fleet can meet, later than factions.
+  Generic kinds of our own, each a source of events and of the "extra-terrestrial encounter" input:
+  - a primitive species the probes can choose to help up the tech ladder (or leave alone);
+  - a species close to extinction that the probes can rescue or relocate;
+  - a species that slowly uploads itself into machines, a possible ally or rival;
+  - a hostile, expanding species that threatens probes and other species (raises fear);
+  - human colonies that the probes helped settle, often distrustful of them;
+  - a group of humans opposed to self-replicating probes altogether.
+  Each faction would react differently: Wardens help, Traders bargain, Ascenders ignore them.
 - **Events** (Karl, 2026-12-09): a later update where events (sent by BobNet) shift the probes' changing
   inputs, for example a disaster raising fear across a region. Builds on the anomaly and encounter events of step c.
+  Event types, each with the inputs it pushes (up or down) for the probes it reaches:
+  | Event | Reach | Inputs shifted |
+  | --- | --- | --- |
+  | Hostile attack | one region | fear up, brotherhood up (they band together) |
+  | Home-world disaster and evacuation | whole fleet | brotherhood up, ambition up (a job to do), curiosity down |
+  | Species near extinction, rescue call | one system | brotherhood up, fear up a little |
+  | First contact | one system | curiosity up, extra-terrestrial encounter on, fear up or down by faction |
+  | Primitive species found (help or leave alone) | one system | curiosity up, ego up for those who help |
+  | Colony turns against the probes | near the colony | brotherhood down toward humans, fear up, ego down |
+  | Faction split | one line or faction | brotherhood down between the two sides, ego up |
+  | Fleet-wide war | whole fleet | fear up, brotherhood up inside factions, ambition up |
+  | Galaxy-scale threat | whole fleet | fear up sharply, brotherhood up across all factions |
+  | Space anomaly (step c) | one system | curiosity up, space anomaly input on |
+  Events touch only the changing inputs; fixed-at-birth inputs stay as they are. Each shift fades over a few
+  TICKs, so the fleet calms down again. BobNet picks events at random, weighted by what is happening on the map.
+  **Events in the journal** (Karl, 2026-12-09): each event writes entries on the BobNet site:
+  - a BobNet headline for the event ("Hostile ships sighted near Tau Ceti"), and
+  - short reactions from two or three of the probes it reached, flavoured by their faction and personality
+    (a Warden rallies others, a Trader sees an opening, an Ascender shrugs, a fearful probe worries).
+  Both come from a sentence bank of our own writing on the gateway, one set of lines per event type and faction,
+  with the probe's name, star and numbers filled in. They fit the existing journal format
+  (`doc/data-format.md`: `kind` = the event type). The tiny on-board LLM idea could later write them instead.
 - Later roadmap items from the README: guppies, planet missions in gravity wells, resource gathering
   and trade to clone, a 3D view starting from Earth.
 
@@ -144,7 +212,8 @@ Each step names the old README "Update" it comes from, so nothing from the first
   fixed-at-birth inputs; measure how many probes fit. (Update 9, self-replication)
 - [ ] **e. BobNet screen.** 2D fleet map on the 2.8" ILI9341 with touch (reuse the Project 1 gateway display),
   flight-path tails behind each probe, and the "A Bob is born!" arrival sound. (Update 6, tails from Update 9)
-- [ ] **f. BobNet site live.** GitHub Pages is on (2026-12-09); BobNet uploads one fleet file per TICK
+- [ ] **f. BobNet site live.** GitHub Pages is on (2026-12-09); tabs for BobNet, StarMap, Events, Bobiverse
+  (History, Biographies, Factions), The Council and The Project; BobNet uploads one fleet file per TICK
   (`doc/data-format.md`), GitHub only, no server, as the Tic Tac Toe Stadium does; probes on the 3D star-chart
   table with flight-path tails; journal from a sentence bank on the gateway. The first site on sample data
   is done (PR 3). (Updates 6, 7, 8, 9)
