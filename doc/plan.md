@@ -117,14 +117,21 @@ The M5Stack CoreP4X has no working ESP-NOW with official firmware, so it is not 
   [fan discussion of Bob factions](https://www.reddit.com/r/bobiverse/comments/1iaqk4a/bob_and_sub_bob_factions/)):
   - **Why factions appear:** copies drift a little each generation, so after a few generations two lines
     can disagree on what the fleet is for. A faction is a group of probes whose personalities lean the same way.
-  - **Three starting kinds**, from broad leanings rather than any named group:
-    - *Guardians*: protect and help others (high probe brotherhood, low ego).
-    - *Free agents*: go their own way, want no one's orders (high ego and ambition, low brotherhood).
-    - *Dreamers*: explore, study, or withdraw into their own pursuits (high curiosity, low ambition, often high fear).
+  - **Six kinds**, with our own names, each a profile on the personality inputs:
+    - *Wardens*: range far, protect and help others, replicate freely (high brotherhood, ambition, curiosity).
+    - *Surveyors*: map planets and systems, and like to play games together (high curiosity, low ambition).
+    - *Ascenders*: the most drifted lines, chasing a bigger mind and caring less about being a probe;
+      bold but short-sighted (high ego and curiosity, low brotherhood and fear).
+    - *Traders*: build wealth and resources, tie in with step h (high ambition, middling brotherhood).
+    - *Stylists*: all about looking good, no real agenda; a fun fit for the site's avatars (high ego, low ambition).
+    - *Elders*: the five founders and their first copies, a council the others listen to. Set by generation,
+      not personality.
+  - **Drift distance**: how far a probe's fixed-at-birth inputs are from its founder's. A large distance is what
+    makes a probe "not quite a probe any more" (Ascenders), and could be shown on the site.
   - **How a probe joins:** like the name pick, compare its fixed-at-birth inputs with each faction's profile
     and join the closest one. A copy usually joins its parent's faction, but if drift moves it closer to
     another one, it switches; a line can split this way.
-  - **Conflict later:** factions that are far apart in profile disagree (who gets a star system, whether to
+  - **Conflict later:** factions that are far apart in profile (for example Wardens and Ascenders) disagree (who gets a star system, whether to
     replicate there); BobNet could turn that into events that raise fear or lower brotherhood.
   - Open: how many factions, their names, and whether a faction is an extra network input.
 - **Events** (Karl, 2026-12-09): a later update where events (sent by BobNet) shift the probes' changing
