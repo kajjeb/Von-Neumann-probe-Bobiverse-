@@ -29,11 +29,14 @@ function lights(scene) {
   scene.add(new THREE.AmbientLight("#ffffff", 1.3));
   const d = new THREE.DirectionalLight("#ffffff", 2.4); d.position.set(2, 4, 3); scene.add(d);
 }
+// Returns false while the canvas is hidden (its tab is not open), so the loop skips drawing.
 function fitRenderer(renderer, camera, canvas) {
   const w = canvas.clientWidth, h = canvas.clientHeight;
+  if (!w || !h) return false;
   if (canvas.width !== Math.round(w * renderer.getPixelRatio()) || canvas.height !== Math.round(h * renderer.getPixelRatio())) {
     renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
   }
+  return true;
 }
 function newRenderer(canvas, alpha = false) {
   const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha });
@@ -170,7 +173,7 @@ export function buildMap(canvas, stars, fleet, colors, onSelect) {
   const timer = new THREE.Timer();
   renderer.setAnimationLoop(() => {
     timer.update(); const t = timer.getElapsed();
-    fitRenderer(renderer, camera, canvas);
+    if (!fitRenderer(renderer, camera, canvas)) return;
     for (const m of spinners) m.rotation.y = t * 0.4;
     for (const [id, k] of tokens) {
       k.w.position.y = k.base + Math.sin(t * 2 + k.base * 40) * 0.008;
@@ -204,7 +207,7 @@ export function buildSign(canvas) {
   const timer = new THREE.Timer();
   renderer.setAnimationLoop(() => {
     timer.update(); const t = timer.getElapsed();
-    fitRenderer(renderer, camera, canvas);
+    if (!fitRenderer(renderer, camera, canvas)) return;
     holder.rotation.y = Math.sin(t * 0.5) * 0.25; holder.position.y = Math.sin(t * 1.1) * 0.03;
     renderer.render(scene, camera);
   });
@@ -219,7 +222,7 @@ export function buildAvatar(canvas) {
   const timer = new THREE.Timer();
   renderer.setAnimationLoop(() => {
     timer.update();
-    fitRenderer(renderer, camera, canvas);
+    if (!fitRenderer(renderer, camera, canvas)) return;
     if (mixer) mixer.update(timer.getDelta());
     if (current) current.rotation.y = Math.sin(timer.getElapsed() * 0.4) * 0.3;
     renderer.render(scene, camera);

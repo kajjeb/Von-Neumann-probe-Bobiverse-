@@ -4,47 +4,148 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BobNet</title>
-<!-- "?v=1": bump this number whenever css or js change, so browsers fetch the new files. -->
-<link rel="stylesheet" href="style.css?v=1">
+<!-- "?v=2": bump this number whenever css or js change, so browsers fetch the new files. -->
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <header>
   <canvas id="sign" aria-label="BobNet sign held up by two probe pods"></canvas>
   <p class="tag">&gt; fleet relay online_ <span id="tick">tick ...</span></p>
+  <!-- One page, several tabs: the part after # in the address picks the tab (js/bobnet.js). -->
+  <nav id="tabs">
+    <a href="#bobnet">BobNet</a>
+    <a href="#starmap">StarMap</a>
+    <a href="#events">Events</a>
+    <div class="menu">
+      <button type="button" id="menuBtn" aria-haspopup="true" aria-expanded="false">Bobiverse ▾</button>
+      <div class="sub" id="menu">
+        <a href="#history">History</a>
+        <a href="#biographies">Biographies</a>
+        <a href="#factions">Factions</a>
+      </div>
+    </div>
+    <a href="#council">The Council</a>
+    <a href="#project">The Project</a>
+  </nav>
 </header>
 
 <main>
-  <section class="map">
-    <canvas id="map" aria-label="Star chart of real stars within 34 light years of the Sun, with the fleet's probes"></canvas>
-    <p id="mapNote" hidden>This browser can't draw 3D (WebGL), so only the lists below run.</p>
-    <p class="hint">Drag to turn the table, scroll to zoom, click a probe token.</p>
-  </section>
-
-  <aside id="probe" aria-live="polite">
-    <canvas id="avatar" aria-label="The selected probe's avatar"></canvas>
-    <div id="probeInfo">Pick a probe.</div>
-  </aside>
-
-  <section id="fleet">
+  <!-- BobNet: the home page, latest news. -->
+  <section class="tab" id="tab-bobnet">
+    <h2>&gt; LATEST FROM THE FLEET</h2>
+    <ol class="entries" id="news"></ol>
     <h2>&gt; FLEET</h2>
-    <div id="cards"></div>
+    <div class="cards" id="homeCards"></div>
+    <p class="more"><a href="#starmap">Open the star map</a> · <a href="#events">All events</a></p>
   </section>
 
-  <section id="journal">
-    <h2>&gt; JOURNAL</h2>
-    <ol id="entries"></ol>
+  <!-- StarMap: the 3D star-chart table and the selected probe. -->
+  <section class="tab" id="tab-starmap">
+    <div class="mapgrid">
+      <div class="map">
+        <canvas id="map" aria-label="Star chart of real stars within 34 light years of the Sun, with the fleet's probes"></canvas>
+        <p id="mapNote" hidden>This browser can't draw 3D (WebGL), so only the lists run.</p>
+        <p class="hint">Drag to turn the table, scroll to zoom, click a probe token.</p>
+      </div>
+      <aside id="probe" aria-live="polite">
+        <canvas id="avatar" aria-label="The selected probe's avatar"></canvas>
+        <div id="probeInfo">Pick a probe.</div>
+      </aside>
+    </div>
+    <h2>&gt; FLEET</h2>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section class="tab" id="tab-events">
+    <h2>&gt; EVENT LOG</h2>
+    <p class="dim">Everything the fleet did, newest first. Fleet-wide events (attacks, first contacts, splits...)
+      will show here with a BobNet headline and the probes' reactions once the gateway sends them.</p>
+    <p id="kinds" class="filters"></p>
+    <ol class="entries" id="log"></ol>
+    <h2>&gt; EVENT TYPES (COMING)</h2>
+    <table class="list" id="eventTypes"></table>
+  </section>
+
+  <section class="tab" id="tab-history">
+    <h2>&gt; THE STORY SO FAR</h2>
+    <div class="prose">
+      <p>This site is a fan project inspired by the <b>Bobiverse</b> books by <b>Dennis E. Taylor</b>.
+        In the first book, a software engineer who had paid to have his body frozen after death wakes up,
+        long afterwards, as a computer program. He is now the mind of a self-replicating space probe, sent
+        out to explore the stars. Out there he builds copies of himself, and every copy turns out a little
+        different from the one before.</p>
+      <p>That last idea is the heart of this project. Our probes are tiny neural networks on small ESP32
+        boards. Each has a personality, and when one replicates, the copy's personality drifts a little.
+        Over the generations, the lines grow apart, pick their own names and form factions.
+        Read the books for the real story; this is only our small homage to it.</p>
+    </div>
+    <h2>&gt; TRIBUTE</h2>
+    <div class="prose">
+      <p>Thank you, Dennis E. Taylor, for a universe full of curiosity, humour and very stubborn probes.
+        It made us want to build our own little fleet, one board at a time.</p>
+      <p>Find the books: <a href="https://www.simonandschuster.ca/authors/Dennis-E-Taylor/243151760">the publisher's author page</a>
+        · <a href="https://en.wikipedia.org/wiki/Dennis_E._Taylor">the author on Wikipedia</a>
+        · <a href="https://www.goodreads.com/series/192752">the series on Goodreads</a>.</p>
+    </div>
+    <h2>&gt; OUR FLEET'S HISTORY</h2>
+    <ol class="entries" id="timeline"></ol>
+  </section>
+
+  <section class="tab" id="tab-biographies">
+    <h2>&gt; BIOGRAPHIES</h2>
+    <p class="dim">One file per probe. Drift is how far its personality has moved from its line's founder (0 = identical).</p>
+    <div id="bios"></div>
+  </section>
+
+  <section class="tab" id="tab-factions">
+    <h2>&gt; FACTIONS</h2>
+    <p class="dim">Copies drift, and probes that lean the same way gather. Each probe sits in the faction whose
+      profile is closest to its personality. The Elders are set by generation instead.</p>
+    <div id="factionList"></div>
+  </section>
+
+  <section class="tab" id="tab-council">
+    <h2>&gt; THE COUNCIL</h2>
+    <p class="dim">The Elders: the founders of each line and their first copies. The rest of the fleet listens
+      to them, though it does not always obey.</p>
+    <div class="cards" id="councilCards"></div>
+  </section>
+
+  <section class="tab" id="tab-project">
+    <h2>&gt; THE PROJECT</h2>
+    <div class="prose">
+      <p>BobNet is the gateway of a small fleet of probes that live on real hardware:</p>
+      <ul>
+        <li><b>Nodes:</b> five ESP32-S3 SuperMini boards. Each node starts with one founder probe and grows
+          a population as its probes replicate.</li>
+        <li><b>Brains:</b> each probe is a 9-6-3 neural network (9 inputs, 6 hidden neurons, 3 outputs) that
+          chooses to <i>explore</i>, <i>travel</i> or <i>replicate</i>. Its inputs are its personality and
+          what is happening around it.</li>
+        <li><b>Learning:</b> networks improve by neuroevolution (mutate, test, keep the best) with the
+          <a href="https://github.com/kajjeb/NeuroEvo">NeuroEvo</a> engine, the same one that taught our
+          Tic-Tac-Toe players.</li>
+        <li><b>BobNet:</b> an ESP32-S3 N16R8 board. It sets the tempo (the tick), sends events to the probes
+          over ESP-NOW radio, and uploads the fleet's state to this site.</li>
+        <li><b>The map:</b> 26 real stars within about 34 light years, from public catalogue positions.</li>
+      </ul>
+      <p>Plan and code: <a href="https://github.com/kajjeb/Von-Neumann-probe-Bobiverse-">Von-Neumann-probe-Bobiverse-</a>
+        (<a href="https://github.com/kajjeb/Von-Neumann-probe-Bobiverse-/blob/main/doc/plan.md">the plan</a>).
+        Raw data: <a href="data/fleet/index.json">fleet files</a>, <a href="data/stars.json">stars</a>,
+        <a href="data/names.json">names</a>. 3D models made with <a href="https://www.meshy.ai">Meshy AI</a>.</p>
+    </div>
   </section>
 </main>
 
 <footer>
-  <p>Positions come from the BobNet gateway. Raw data: <a href="data/fleet/index.json">data/fleet/index.json</a>.
-     Stars: real catalogue positions (<a href="data/stars.json">data/stars.json</a>).
-     Engine: <a href="https://github.com/kajjeb/NeuroEvo">NeuroEvo</a> (MIT).
-     3D models made with <a href="https://www.meshy.ai">Meshy AI</a>.</p>
+  <p class="notice"><b>Fan project.</b> Unofficial and made by a fan. Not affiliated with or endorsed by
+    Dennis E. Taylor or his publishers. The Bobiverse belongs to its author:
+    <a href="#history">read about the books</a>.</p>
+  <p>Positions come from the BobNet gateway. Engine: <a href="https://github.com/kajjeb/NeuroEvo">NeuroEvo</a> (MIT).</p>
   <p id="sampleNote" hidden>Showing a sample fleet until the gateway sends real data.</p>
 </footer>
 
-<script src="js/bobnet3d.bundle.js?v=1"></script>
-<script src="js/bobnet.js?v=1"></script>
+<script src="js/bobnet3d.bundle.js?v=2"></script>
+<script src="js/pages.js?v=2"></script>
+<script src="js/bobnet.js?v=2"></script>
 </body>
 </html>
