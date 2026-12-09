@@ -120,8 +120,11 @@ The M5Stack CoreP4X has no working ESP-NOW with official firmware, so it is not 
   - **Six kinds**, with our own names, each a profile on the personality inputs:
     - *Wardens*: range far, protect and help others, replicate freely (high brotherhood, ambition, curiosity).
     - *Surveyors*: map planets and systems, and like to play games together (high curiosity, low ambition).
-    - *Ascenders*: the most drifted lines, chasing a bigger mind and caring less about being a probe;
-      bold but short-sighted (high ego and curiosity, low brotherhood and fear).
+    - *Ascenders*: the most drifted lines, who no longer see themselves as probes. They pool their compute to
+      build one bigger shared mind, and may merge into it, leaving their own networks behind. Bold but
+      short-sighted: they grab the next gain and ignore long-term risks (high ego and curiosity, low
+      brotherhood and fear). In our hardware, "pooling" could mean a node gives up probe slots to run one
+      larger network for its Ascenders, which then acts as a single member of the fleet.
     - *Traders*: build wealth and resources, tie in with step h (high ambition, middling brotherhood).
     - *Stylists*: all about looking good, no real agenda; a fun fit for the site's avatars (high ego, low ambition).
     - *Elders*: the five founders and their first copies, a council the others listen to. Set by generation,
