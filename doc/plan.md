@@ -96,6 +96,9 @@ The M5Stack CoreP4X has no working ESP-NOW with official firmware, so it is not 
     (event log with headlines and reactions), **Biographies** (one page per probe: line, generation, name,
     personality, drift distance, life steps), **Factions**, **The Council** (the Elders), **The Project**
     (how it is built: boards, network, links to the repos).
+  - A **Bobiverse** tab that opens a menu of sub-pages, so some of the tabs above can move under it
+    (which ones: to confirm with Karl). First sub-page: **History**, the story of our own fleet as the
+    simulation writes it (founders, births, events, faction splits), not a retelling of the books.
 - Its own GitHub Pages site, separate from the Tic Tac Toe Stadium (Karl chose two repos, two sites).
 - Look: the "intranet café" idea (late-1990s cybercafé, green text, guestbook) moved here from Project 1,
   combined with a 3D star-chart table (see `assets/`).
