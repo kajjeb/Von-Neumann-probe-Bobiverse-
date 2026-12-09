@@ -98,6 +98,13 @@ The M5Stack CoreP4X has no working ESP-NOW with official firmware, so it is not 
   - The **Bobiverse** menu has three sub-pages: **History** (the story of our own fleet as the simulation
     writes it: founders, births, events, faction splits; not a retelling of the books), **Biographies** (one
     page per probe: line, generation, name, personality, drift distance, life steps) and **Factions**.
+  - **History** opens with "The story so far": a few sentences of the books' premise in our own words
+    (no quotes, no scene retellings), then how our fleet started from it. With it:
+    - a **tribute to Dennis E. Taylor**, author of the Bobiverse books, for the world this project grew from;
+    - a clear **fan-project notice**: unofficial, made by a fan, not affiliated with or endorsed by the author
+      or the publisher; with links to the author's own site and to where the books can be bought.
+    Karl has written to the author about the project and has had no answer yet, so the site must not suggest
+    any approval. The same notice goes in the site footer and the README.
 - Its own GitHub Pages site, separate from the Tic Tac Toe Stadium (Karl chose two repos, two sites).
 - Look: the "intranet café" idea (late-1990s cybercafé, green text, guestbook) moved here from Project 1,
   combined with a 3D star-chart table (see `assets/`).
