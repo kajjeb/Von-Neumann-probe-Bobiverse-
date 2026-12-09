@@ -23,6 +23,16 @@ The page needs no build step. Only after changing `js/bobnet3d.js`: `npm install
 
 Project 2 of [NeuroEvo](https://github.com/kajjeb/NeuroEvo), which holds the shared engine and Project 1.
 
+## Status (2026-12-09)
+Project 2 starts for real after Project 1 (Tic-Tac-Toe) is done. What is ready so far:
+- [x] Plan with everything decided and still open: [doc/plan.md](doc/plan.md) (PR 1).
+- [x] Meshy prompts and 23 web-ready 3D models: BobNet signs and relays, star-chart table, map pins and scenery, probes in four states, four probe avatars (PRs 1 and 2).
+- [x] 26 real nearby stars for the map, from a public catalogue (PR 1).
+- [x] First BobNet site: 3D star-chart table, fleet, avatars and journal, running on sample data (PR 3).
+- [ ] Turn on GitHub Pages: Settings, Pages, "Deploy from a branch", branch `main`, folder `/ (root)`. The site then appears at https://kajjeb.github.io/Von-Neumann-probe-Bobiverse-/.
+- [ ] Environment simulator, then the 9-6-3 probe network on the NeuroEvo engine.
+- [ ] Open: the two missing network inputs, and which personality inputs are fixed at birth and which change over time.
+
 ### The TicTacToe Timeline might actually be better.
 
 
