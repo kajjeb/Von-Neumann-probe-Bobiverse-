@@ -82,6 +82,9 @@ Lettered like Project 1. Each step names the "Update" of the first README roadma
   (`doc/data-format.md`), GitHub only, no server, as the Tic Tac Toe Stadium does; probes on the 3D star-chart
   table with flight-path tails; journal from a sentence bank on the gateway. The first site on sample data
   is done (PR 3). (Updates 6, 7, 8, 9)
+  - [ ] **StarMap rework.** The current star-chart table layout is not settled: kajjeb will look at other
+    layouts and choose one before it is rebuilt. The fan Bobiverse map (see "Ideas and references") is a
+    source of ideas, for looks only.
 - [ ] **g. More fleets.** Several SuperMini fleets, each probe's position shared between fleets close to
   real time. (Update 9)
 - [ ] **h. Helpers ("guppies").** Each probe carries small helpers, one per kind of task (PLECO, MOLLY,
@@ -96,6 +99,7 @@ Ideas that are not steps yet: a tiny on-board language model that writes the jou
 - **Tiny LLM on the ESP32-S3**: probes or BobNet could write their own journal entries (details in [doc/plan.md](doc/plan.md)). A learning reference, not a dependency.
 - **microcontroland**: N16R8 gateway with S3 nodes, hourly TICK, 9-6-3 brains with personality inputs, a nightly newspaper on GitHub Pages. Notes in NeuroEvo's [doc/microcontroland-notes.md](https://github.com/kajjeb/NeuroEvo/blob/main/doc/microcontroland-notes.md).
 - kajjeb's search: [ESP32-S3 space travel on a 2D plane](https://www.google.com/search?q=+esp32-s3+space+travel+on+a+2d+plane&sca_esv=d28dadea53b59b7e&rlz=1C1ONGR_frCA1199CA1199&biw=2560&bih=1271&sxsrf=AKL5yDjafvuQlDtREKlVj_qMu860uk468Q%3A1795980330010&ei=KnwMa6ILyuXQ8Q-n5vTxBQ&uact=5&oq=+esp32-s3+space+travel+on+a+2d+plane&gs_lp=Egxnd3Mtd2l6LXNlcnAiJCBlc3AzMi1zMyBzcGFjZSB0cmF2ZWwgb24gYSAyZCBwbGFuZTIFEAAY7wUyBRAAGO8FMggQABiABBiiBDIFEAAY7wUyBRAAGO8FSI9VUABYwUhwAHgBkAEAmAF_oAGvC6oBBDEyLjS4AQPIAQD4AQGYAhCgAtELwgIEECEYCpgDAOIDBRIBMSBAkgcEMTIuNKAH1DCyBwQxMi40uAfRC8IHBDEuMTXIBxSACAE&sclient=gws-wiz-serp&mstk=AUtExfCMCB1WEqHVZFQUUg0ydVLZY6CNNWvL03uCLc_JrnDYAhul-ao6S8WZSDh5IlKopl853DaXYGuDaZrIB6Q-soSUzpPGDN6SjvxU7hD0DZxvrAfPmX7m6JU1DDJ6OTtzr-OSUSrSG794J2WRTH-yl79nVXp29-qZ__rdEVlJrUeFXJAIOmhqSZ5yzLfInwX5aECpJGQ9_1c0fPKqbMadmyB1C5msXYBINBAuC893aNdnhZol685HlPHi5RzxMkLn4PXy-WeUwmm624OabbT-FW8gBQR-JIsEI7CxmYNsFLkjTJNaSlnzbGGxg78Lp2ikHtXt1BkcPaZdJuzYhmJiHt_8FoGpAoRDj028te_zFPZKcpC95UA6I0QHrXf9WSzc16CqGs1DHCzCM0D5LneNjf18ZjyLk0Sl6dBmn_89TTwAg11sgk2jrzyyYR5WIVtiNOsqyt-Fk-LeWUyV2LpBFVluxnSqdzQXEXEh12o1GN8TgM2iLk-gR4T3OJHjvOMdrGS6-ddtezRm6TbMdlhpL4OzImh2oDBYINtydVgmtARK1nZJq1kQadpu9XCAYDkZpdG6D0CVnAl3K3p5yPH0ZMhvCHC-&csuir=1&aioh=3&mtid=zHwMa4LyIo3aptQPiaOi0Ac&udm=50#aof=1).
+- **Bobiverse map** (fan-made): [thunfischtoast.github.io/bobiverse-map](https://thunfischtoast.github.io/bobiverse-map/), an interactive 3D map of the stars and systems in the books. Used as a visual reference for the StarMap only: link, no data copied (its data is CC BY-SA, see [doc/plan.md](doc/plan.md)).
 - **Factions**: probes group into factions, and later faction conflicts, as in the books. A future step after i.
 - **Events**: a later update where BobNet sends events that shift the probes' changing inputs (details in [doc/plan.md](doc/plan.md)).
 - These are ideas only. Each is decided when its step starts.
@@ -130,6 +134,7 @@ Updated 2026-12-09.
 - The two missing network inputs (seven are named: ambition, ego, fear, curiosity, probe brotherhood, space anomaly, extra-terrestrial encounter).
 - Which personality inputs are fixed at birth and which change over time (likely "natural behaviour").
 - How many probes fit on one node (to measure in steps b and d).
+- The StarMap layout (rework in step f; kajjeb to look at options, the fan map can give ideas).
 - The five founders' names (examples so far: Bob, Riker, Bill, Mario).
 
 ## Licence

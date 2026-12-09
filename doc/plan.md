@@ -142,6 +142,8 @@ The M5Stack CoreP4X has no working ESP-NOW with official firmware, so it is not 
 - Map on **real star positions**: `data/stars.json` lists 26 real stars within about 34 light years,
   from public catalogue values (right ascension, declination, distance). Our own list: the
   CC BY-SA bobiverse-map fork is not used, so its licence does not apply here.
+  Visual reference for layout and which systems matter in the books: the fan map at
+  https://thunfischtoast.github.io/bobiverse-map/ (look only; nothing is copied from it).
 - Journal: after each run the winning or most active probe gets a journal entry with some bravado.
   Start with a sentence bank on the gateway (written in advance, picked by results and mood), as
   microcontroland does; an AI writer can come later.
@@ -248,6 +250,9 @@ Each step names the old README "Update" it comes from, so nothing from the first
   (`doc/data-format.md`), GitHub only, no server, as the Tic Tac Toe Stadium does; probes on the 3D star-chart
   table with flight-path tails; journal from a sentence bank on the gateway. The first site on sample data
   is done (PR 3). (Updates 6, 7, 8, 9)
+  - [ ] **StarMap rework.** The current star-chart table layout is not settled: kajjeb will look at other
+    layouts and choose one before it is rebuilt. The fan Bobiverse map (see "Ideas and references") is a
+    source of ideas, for looks only.
 - [ ] **g. More fleets.** Several SuperMini fleets, each probe's position shared between fleets close to
   real time. (Update 9)
 - [ ] **h. Helpers ("guppies").** Each probe carries small helpers, one per kind of task (PLECO, MOLLY,
