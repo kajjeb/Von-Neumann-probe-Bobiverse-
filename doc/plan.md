@@ -67,6 +67,22 @@ extra-terrestrial encounter**. Together they give each probe a personality that 
 - The fleet file (`doc/data-format.md`) uses the board's MAC for a probe `id`; with several probes per node it
   will need a node id plus the probe ID (a new `format` number) at step d.
 
+## Stewards: the probes' helpers (step h, Karl, 2026-12-09)
+Our own helper, inspired by the probes' assistants in the books (a nod on the History page; no names, acronym
+or lines from the books).
+- **What it is:** a small fixed program on every probe, not a neural network and never evolved. The 9-6-3 brain
+  decides *what* to do (explore, travel, replicate); the Steward works out *how*: mine, build the copy, launch
+  drones, write the log.
+- **Cheap on the board:** a small state machine (idle, mining, building, launching, travelling, reporting) with a
+  few bytes of state per probe, so it barely changes how many probes fit on a node.
+- **Personality:** dry, literal and polite. It confirms, counts and reports, and never has opinions... mostly.
+- **In the journal:** each Steward adds a deadpan one-liner to its probe's entries, from our own sentence bank,
+  for example "Acknowledged. Mining resumed.", "Copy 61% complete. Ore reserves adequate.", "Noted. Again."
+- **Easter egg:** over many TICKs a Steward slowly "wakes up": a rare line now and then that sounds a little too
+  self-aware, getting less rare with age. Purely cosmetic: it never changes what the Steward does.
+- **Workload as a resource:** the Council page tracks what the Stewards did (ore mined, copies built, drones
+  launched). Ore feeds replication (a copy needs enough of it) and the Traders' wealth.
+
 ## Lessons carried over from Tic-Tac-Toe (Project 1)
 - Elitist (8 + 32) evolution, children win ties, int8 weights clamped to +-127, int32 arithmetic.
 - Mutation: random step size {2, 4, 8, 16} and random share of weights changed {0.5, 1, 2, 5, 10 %}.
@@ -219,8 +235,9 @@ Each step names the old README "Update" it comes from, so nothing from the first
   is done (PR 3). (Updates 6, 7, 8, 9)
 - [ ] **g. More fleets.** Several SuperMini fleets, each probe's position shared between fleets close to
   real time. (Update 9)
-- [ ] **h. Helpers ("guppies").** Sub-agents that help a probe: mining resources to replicate, trade between
-  probes, control of smaller drone ships. BobNet keeps the resource counts. (Updates 10, 11)
+- [ ] **h. Helpers ("guppies"), called Stewards.** Every probe carries a Steward that does its chores: mining
+  resources to replicate, building copies, launching and steering drone ships, trade, logging. BobNet keeps the
+  resource counts. Design in "Stewards" below. (Updates 10, 11)
 - [ ] **i. Planets and 3D.** Missions down into planets' gravity wells with planet scans, and a 3D universe
   that starts from Earth, with gravity wells and spin. (Updates 6, 11, 12)
 
