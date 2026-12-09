@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BobNet</title>
+<!-- "?v=1": bump this number whenever css or js change, so browsers fetch the new files. -->
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header>
+  <canvas id="sign" aria-label="BobNet sign held up by two probe pods"></canvas>
+  <p class="tag">&gt; fleet relay online_ <span id="tick">tick ...</span></p>
+</header>
+
+<main>
+  <section class="map">
+    <canvas id="map" aria-label="Star chart of real stars within 34 light years of the Sun, with the fleet's probes"></canvas>
+    <p id="mapNote" hidden>This browser can't draw 3D (WebGL), so only the lists below run.</p>
+    <p class="hint">Drag to turn the table, scroll to zoom, click a probe token.</p>
+  </section>
+
+  <aside id="probe" aria-live="polite">
+    <canvas id="avatar" aria-label="The selected probe's avatar"></canvas>
+    <div id="probeInfo">Pick a probe.</div>
+  </aside>
+
+  <section id="fleet">
+    <h2>&gt; FLEET</h2>
+    <div id="cards"></div>
+  </section>
+
+  <section id="journal">
+    <h2>&gt; JOURNAL</h2>
+    <ol id="entries"></ol>
+  </section>
+</main>
+
+<footer>
+  <p>Positions come from the BobNet gateway. Raw data: <a href="data/fleet/index.json">data/fleet/index.json</a>.
+     Stars: real catalogue positions (<a href="data/stars.json">data/stars.json</a>).
+     Engine: <a href="https://github.com/kajjeb/NeuroEvo">NeuroEvo</a> (MIT).
+     3D models made with <a href="https://www.meshy.ai">Meshy AI</a>.</p>
+  <p id="sampleNote" hidden>Showing a sample fleet until the gateway sends real data.</p>
+</footer>
+
+<script src="js/bobnet3d.bundle.js?v=1"></script>
+<script src="js/bobnet.js?v=1"></script>
+</body>
+</html>

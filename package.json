@@ -1,0 +1,15 @@
+{
+  "name": "bobnet-site",
+  "private": true,
+  "license": "MIT",
+  "description": "Builds js/bobnet3d.bundle.js from js/bobnet3d.js and three.js. The site itself needs no build step. tools/reduce.mjs also uses these packages.",
+  "scripts": {
+    "build": "esbuild js/bobnet3d.js --bundle --minify --format=iife --global-name=BobNet3D --legal-comments=inline --outfile=js/bobnet3d.bundle.js"
+  },
+  "devDependencies": {
+    "@gltf-transform/cli": "4.3.0",
+    "esbuild": "0.28.2",
+    "meshoptimizer": "1.2.0",
+    "three": "0.187.0"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "sample": true,
+  "firmware": "2.0.0",
+  "tick": 42,
+  "time": "2026-12-09T01:00:00Z",
+  "probes": [
+    {"id": "1b88", "name": "Vega-1", "avatar": "captain", "parent": null, "generation": 0,
+     "state": "explore", "at": "Epsilon Eridani", "from": null, "to": null, "progress": null,
+     "fuel": 64, "mood": 40,
+     "traits": {"ambition": 80, "ego": 55, "fear": 20, "curiosity": 70, "brotherhood": 60, "anomaly": 10, "alien": 0}},
+    {"id": "1024", "name": "Halley", "avatar": "scholar", "parent": "1b88", "generation": 1,
+     "state": "travel", "at": null, "from": "Sol", "to": "Alpha Centauri", "progress": 0.6,
+     "fuel": 81, "mood": 15,
+     "traits": {"ambition": 45, "ego": 30, "fear": 35, "curiosity": 90, "brotherhood": 75, "anomaly": 0, "alien": 0}},
+    {"id": "e170", "name": "Kepler", "avatar": "worrier", "parent": "1b88", "generation": 1,
+     "state": "replicate", "at": "Tau Ceti", "from": null, "to": null, "progress": null,
+     "fuel": 22, "mood": -20,
+     "traits": {"ambition": 30, "ego": 15, "fear": 80, "curiosity": 40, "brotherhood": 85, "anomaly": 60, "alien": 0}},
+    {"id": "77a1", "name": "Rigel", "avatar": "showoff", "parent": "1024", "generation": 2,
+     "state": "travel", "at": null, "from": "Epsilon Eridani", "to": "Omicron2 Eridani", "progress": 0.3,
+     "fuel": 55, "mood": 70,
+     "traits": {"ambition": 95, "ego": 90, "fear": 5, "curiosity": 50, "brotherhood": 25, "anomaly": 0, "alien": 40}}
+  ],
+  "sites": [
+    {"star": "Sol", "kind": "hub"},
+    {"star": "Tau Ceti", "kind": "asteroids"},
+    {"star": "Omicron2 Eridani", "kind": "alien"},
+    {"star": "61 Cygni", "kind": "anomaly"},
+    {"star": "Barnard's Star", "kind": "wreck"}
+  ],
+  "journal": [
+    {"time": "2026-12-09T00:40:00Z", "probe": "e170", "kind": "replicate", "en": "Kepler started printing a copy of itself in the Tau Ceti belt. Fuel is low, but the rocks are rich."},
+    {"time": "2026-12-09T00:20:00Z", "probe": "77a1", "kind": "travel", "en": "Rigel left Epsilon Eridani for Omicron2 Eridani. \"Something out there wants to meet me. Obviously.\""},
+    {"time": "2026-12-08T23:55:00Z", "probe": "1024", "kind": "travel", "en": "Halley is 60% of the way to Alpha Centauri and has read every star catalogue twice."},
+    {"time": "2026-12-08T23:10:00Z", "probe": "1b88", "kind": "explore", "en": "Vega-1 mapped a second planet at Epsilon Eridani. Claims it found it first. It did."}
+  ],
+  "notes": ["Sample file written by hand. Real files come from the BobNet gateway."]
+}
