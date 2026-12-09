@@ -75,8 +75,8 @@ Lettered like Project 1. Each step names the "Update" of the first README roadma
   fixed-at-birth inputs; measure how many probes fit. (Update 9, self-replication)
 - [ ] **e. BobNet screen.** 2D fleet map on the 2.8" ILI9341 with touch (reuse the Project 1 gateway display),
   flight-path tails behind each probe, and the "A Bob is born!" arrival sound. (Update 6, tails from Update 9)
-- [ ] **f. BobNet site live.** GitHub Pages is on (2026-12-09); tabs for BobNet, StarMap, Events, Biographies,
-  Factions, The Council and The Project; BobNet uploads one fleet file per TICK
+- [ ] **f. BobNet site live.** GitHub Pages is on (2026-12-09); tabs for BobNet, StarMap, Events, Bobiverse
+  (History, Biographies, Factions), The Council and The Project; BobNet uploads one fleet file per TICK
   (`doc/data-format.md`), GitHub only, no server, as the Tic Tac Toe Stadium does; probes on the 3D star-chart
   table with flight-path tails; journal from a sentence bank on the gateway. The first site on sample data
   is done (PR 3). (Updates 6, 7, 8, 9)

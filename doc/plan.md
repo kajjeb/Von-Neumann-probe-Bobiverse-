@@ -93,12 +93,13 @@ The M5Stack CoreP4X has no working ESP-NOW with official firmware, so it is not 
 ## BobNet site
 - **Planned site changes (Karl, 2026-12-09), part of step f:**
   - Tabs along the top: **BobNet** (home, latest news), **StarMap** (the 3D star-chart table), **Events**
-    (event log with headlines and reactions), **Biographies** (one page per probe: line, generation, name,
-    personality, drift distance, life steps), **Factions**, **The Council** (the Elders), **The Project**
+    (event log with headlines and reactions), Biographies (one page per probe: line, generation, name,
+    personality, drift distance, life steps) and Factions, both under Bobiverse (below), **The Council** (the Elders), **The Project**
     (how it is built: boards, network, links to the repos).
-  - A **Bobiverse** tab that opens a menu of sub-pages, so some of the tabs above can move under it
-    (which ones: to confirm with Karl). First sub-page: **History**, the story of our own fleet as the
-    simulation writes it (founders, births, events, faction splits), not a retelling of the books.
+  - **Bobiverse** is a tab with a menu of three sub-pages: **History** (the story of our own fleet as the
+    simulation writes it: founders, births, events, faction splits; not a retelling of the books),
+    **Biographies** and **Factions**. So the top row is: BobNet, StarMap, Events, Bobiverse, The Council,
+    The Project.
 - Its own GitHub Pages site, separate from the Tic Tac Toe Stadium (Karl chose two repos, two sites).
 - Look: the "intranet café" idea (late-1990s cybercafé, green text, guestbook) moved here from Project 1,
   combined with a 3D star-chart table (see `assets/`).
@@ -206,8 +207,8 @@ Each step names the old README "Update" it comes from, so nothing from the first
   fixed-at-birth inputs; measure how many probes fit. (Update 9, self-replication)
 - [ ] **e. BobNet screen.** 2D fleet map on the 2.8" ILI9341 with touch (reuse the Project 1 gateway display),
   flight-path tails behind each probe, and the "A Bob is born!" arrival sound. (Update 6, tails from Update 9)
-- [ ] **f. BobNet site live.** GitHub Pages is on (2026-12-09); tabs for BobNet, StarMap, Events, Biographies,
-  Factions, The Council and The Project; BobNet uploads one fleet file per TICK
+- [ ] **f. BobNet site live.** GitHub Pages is on (2026-12-09); tabs for BobNet, StarMap, Events, Bobiverse
+  (History, Biographies, Factions), The Council and The Project; BobNet uploads one fleet file per TICK
   (`doc/data-format.md`), GitHub only, no server, as the Tic Tac Toe Stadium does; probes on the 3D star-chart
   table with flight-path tails; journal from a sentence bank on the gateway. The first site on sample data
   is done (PR 3). (Updates 6, 7, 8, 9)
