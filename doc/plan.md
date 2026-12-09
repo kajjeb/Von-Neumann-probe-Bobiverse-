@@ -114,6 +114,8 @@ The M5Stack CoreP4X has no working ESP-NOW with official firmware, so it is not 
   lineages), and a nightly newspaper published to GitHub Pages without a backend.
 - **Factions** (Karl, 2026-12-09): probes group into factions (by line, by personality, or by choice), and
   later faction conflicts, as in the books. A future step after i.
+- **Events** (Karl, 2026-12-09): a later update where events (sent by BobNet) shift the probes' changing
+  inputs, for example a disaster raising fear across a region. Builds on the anomaly and encounter events of step c.
 - Later roadmap items from the README: guppies, planet missions in gravity wells, resource gathering
   and trade to clone, a 3D view starting from Earth.
 
