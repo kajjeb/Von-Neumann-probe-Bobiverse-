@@ -134,6 +134,15 @@ The M5Stack CoreP4X has no working ESP-NOW with official firmware, so it is not 
   - **Conflict later:** factions that are far apart in profile (for example Wardens and Ascenders) disagree (who gets a star system, whether to
     replicate there); BobNet could turn that into events that raise fear or lower brotherhood.
   - Open: how many factions, their names, and whether a faction is an extra network input.
+- **Others in the galaxy** (Karl, 2026-12-09): non-probe groups the fleet can meet, later than factions.
+  Generic kinds of our own, each a source of events and of the "extra-terrestrial encounter" input:
+  - a primitive species the probes can choose to help up the tech ladder (or leave alone);
+  - a species close to extinction that the probes can rescue or relocate;
+  - a species that slowly uploads itself into machines, a possible ally or rival;
+  - a hostile, expanding species that threatens probes and other species (raises fear);
+  - human colonies that the probes helped settle, often distrustful of them;
+  - a group of humans opposed to self-replicating probes altogether.
+  Each faction would react differently: Wardens help, Traders bargain, Ascenders ignore them.
 - **Events** (Karl, 2026-12-09): a later update where events (sent by BobNet) shift the probes' changing
   inputs, for example a disaster raising fear across a region. Builds on the anomaly and encounter events of step c.
 - Later roadmap items from the README: guppies, planet missions in gravity wells, resource gathering
