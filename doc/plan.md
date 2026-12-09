@@ -142,6 +142,8 @@ The M5Stack CoreP4X has no working ESP-NOW with official firmware, so it is not 
 - Map on **real star positions**: `data/stars.json` lists 26 real stars within about 34 light years,
   from public catalogue values (right ascension, declination, distance). Our own list: the
   CC BY-SA bobiverse-map fork is not used, so its licence does not apply here.
+  Visual reference for layout and which systems matter in the books: the fan map at
+  https://thunfischtoast.github.io/bobiverse-map/ (look only; nothing is copied from it).
 - Journal: after each run the winning or most active probe gets a journal entry with some bravado.
   Start with a sentence bank on the gateway (written in advance, picked by results and mood), as
   microcontroland does; an AI writer can come later.
