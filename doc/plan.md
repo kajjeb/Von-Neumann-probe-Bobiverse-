@@ -162,8 +162,14 @@ The M5Stack CoreP4X has no working ESP-NOW with official firmware, so it is not 
   | Galaxy-scale threat | whole fleet | fear up sharply, brotherhood up across all factions |
   | Space anomaly (step c) | one system | curiosity up, space anomaly input on |
   Events touch only the changing inputs; fixed-at-birth inputs stay as they are. Each shift fades over a few
-  TICKs, so the fleet calms down again. BobNet picks events at random, weighted by what is happening on the map,
-  and writes them into the journal.
+  TICKs, so the fleet calms down again. BobNet picks events at random, weighted by what is happening on the map.
+  **Events in the journal** (Karl, 2026-12-09): each event writes entries on the BobNet site:
+  - a BobNet headline for the event ("Hostile ships sighted near Tau Ceti"), and
+  - short reactions from two or three of the probes it reached, flavoured by their faction and personality
+    (a Warden rallies others, a Trader sees an opening, an Ascender shrugs, a fearful probe worries).
+  Both come from a sentence bank of our own writing on the gateway, one set of lines per event type and faction,
+  with the probe's name, star and numbers filled in. They fit the existing journal format
+  (`doc/data-format.md`: `kind` = the event type). The tiny on-board LLM idea could later write them instead.
 - Later roadmap items from the README: guppies, planet missions in gravity wells, resource gathering
   and trade to clone, a 3D view starting from Earth.
 
