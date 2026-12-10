@@ -57,4 +57,9 @@ footer { max-width: 1280px; margin: 16px auto; padding: 0 12px; color: var(--dim
 .bio p, .faction p { margin: 4px 0; font-size: 13px; }
 .bio .traits { max-width: 420px; }
 .notice { color: var(--fg); border: 1px dashed var(--dim); padding: 6px 8px; }
+.gw { display: flex; align-items: center; gap: 16px; border: 1px solid #12362c; background: #04060b; margin: 6px 0; }
+#gateway { width: 300px; height: 380px; display: block; flex: none; }
+#gwSay { padding: 8px 12px 8px 0; }
+#gwSay p { margin: 6px 0; color: var(--teal); }
+@media (max-width: 860px) { .gw { flex-direction: column; text-align: center; } #gateway { width: 100%; max-width: 320px; } #gwSay { padding: 0 12px 12px; } }
 @media (max-width: 860px) { .mapgrid { grid-template-columns: 1fr; } #avatar { height: 220px; } }

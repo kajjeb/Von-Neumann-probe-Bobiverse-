@@ -121,3 +121,24 @@ books' invented worlds.
     like a game piece pointing forward.
 23. **Route waypoint beacon**: tiny octahedron crystal floating above a small
     disc, glowing teal, for marking a planned jump on the map.
+
+## G. Gateway avatar (the BobNet gateway's face, static)
+The gateway is the AI voice of BobNet, not a Bob: an adult, tech-looking face, not chibi. Decided with
+kajjeb 2026-12-10: floating head turned about three-quarters, a glowing wireframe of nodes, one bright
+cyan eye. It floats in a cylinder of light. Meshy makes only the head; the cylinder (HUD rings, light
+streaks, rising sparks) is drawn on the site in three.js and as a sprite on the 2.8" screen, and the
+slow float and slight turn are animation, not part of the model. Concept preview:
+`assets/previews/gateway-avatar-preview-v2.png`. Original design: no known character's face or look.
+Generate static (no rig). One model for site and screen first; for the 240x320 screen, make prompt 25, a flat
+low-poly sprite look. Render it to a few small frames (turn and float) with tools/, or draw it as one sprite.
+24. **Gateway face**: a calm artificial-intelligence head, adult realistic proportions, turned three-quarters
+    to the right, smooth pale blue-grey skin with a fine glowing wireframe of nodes and thin circuit lines
+    across the skull and cheek, one bright cyan glowing eye with a thin ring, calm serious expression,
+    bald, no neck, no shoulders, floating, stylised sci-fi game asset, clean texture, dark blue and cyan
+    glowing accents, single object, centred, no base, no text, no logos.
+25. **Gateway face, sprite (for the small screen)**: the same calm adult AI head as 24, turned three-quarters to
+    the right, built as a game sprite: flat shaded low-poly facets, a limited palette of dark blue, mid blue and
+    bright cyan, bold clean outlines, a few thick glowing cyan lines on the temple and cheek, one large glowing
+    cyan eye, big simple shapes and a strong silhouette that still reads when shrunk to about 100 pixels, no
+    fine wireframe, no tiny details, bald, no neck, floating, stylised retro sci-fi game asset, single object,
+    centred, no base, no text, no logos.

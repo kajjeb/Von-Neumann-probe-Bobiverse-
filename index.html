@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BobNet</title>
-<!-- "?v=2": bump this number whenever css or js change, so browsers fetch the new files. -->
-<link rel="stylesheet" href="style.css?v=2">
+<!-- "?v=3": bump this number whenever css or js change, so browsers fetch the new files. -->
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <header>
@@ -32,6 +32,10 @@
 <main>
   <!-- BobNet: the home page, latest news. -->
   <section class="tab" id="tab-bobnet">
+    <div class="gw">
+      <canvas id="gateway" aria-label="The BobNet gateway, an AI face floating in a cylinder of light"></canvas>
+      <div id="gwSay"><b>&gt; GATEWAY</b><p id="gwText">Link up...</p></div>
+    </div>
     <h2>&gt; LATEST FROM THE FLEET</h2>
     <ol class="entries" id="news"></ol>
     <h2>&gt; FLEET</h2>
@@ -144,8 +148,8 @@
   <p id="sampleNote" hidden>Showing a sample fleet until the gateway sends real data.</p>
 </footer>
 
-<script src="js/bobnet3d.bundle.js?v=2"></script>
-<script src="js/pages.js?v=2"></script>
-<script src="js/bobnet.js?v=2"></script>
+<script src="js/bobnet3d.bundle.js?v=3"></script>
+<script src="js/pages.js?v=3"></script>
+<script src="js/bobnet.js?v=3"></script>
 </body>
 </html>
