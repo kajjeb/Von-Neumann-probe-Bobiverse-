@@ -49,6 +49,8 @@ async function main() {
   if (fleet.sample) $("sampleNote").hidden = false;
   $("tick").textContent = `tick ${fleet.tick} · ${fleet.time ? fleet.time.replace("T", " ").slice(0, 16) + " UTC" : "no clock"}`;
 
+  const alive = fleet.probes.length;
+  $("gwText").textContent = `BobNet relay online. ${alive} probe${alive === 1 ? "" : "s"} reporting, tick ${fleet.tick}. All quiet.`;
   renderPages(fleet);
   $("cards").innerHTML = fleet.probes.map((p) => card(fleet, p)).join("");
 
@@ -56,6 +58,7 @@ async function main() {
   const B = window.BobNet3D;
   try {
     B.buildSign($("sign"));
+    B.buildGateway($("gateway"));
     avatar = B.buildAvatar($("avatar"));
     map = B.buildMap($("map"), stars.stars, fleet, COLORS, (id) => select(id));
   } catch (e) {
