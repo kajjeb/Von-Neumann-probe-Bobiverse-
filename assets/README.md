@@ -45,3 +45,9 @@ models in use (`bobnet-signs-meshy`, `starchart-table-preview`, `starchart-table
 root (`python -m http.server`) and open `tools/preview/signs.html` or `tools/preview/starchart-table.html`.
 
 All prompts in `meshy/prompts.md` are now made. Still to do: cut the pin to about 100 KB (it is drawn 26 times).
+
+## Gateway sprite (for the 2.8" screen)
+`assets/sprites/gateway_96x112_16.rgb565`: 16 frames of the sprite face turning, 96x112 pixels each, RGB565
+(2 bytes per pixel, high byte first), pure black = transparent (344,064 bytes in all). `gateway_sheet.png`
+shows the frames in a grid. Made by `node tools/render-gateway-sprite.mjs` from `models/gateway_face_sprite.glb`;
+the display code plays the frames in a loop and adds the float by moving the sprite up and down.
