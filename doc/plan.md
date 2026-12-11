@@ -113,6 +113,23 @@ or lines from the books). Every acronym below is ours.
   need a different pace from Project 1's tournament-per-upload.
 - With WiFi on for the website upload, ESP-NOW must stay on the router's channel; probes scan channels 1-13.
 
+### Radio lessons from Project 1 (2026-12-11)
+The Tic-Tac-Toe gateway wedged twice: after tens of thousands of fast sends, every `esp_now_send` failed
+with "out of memory" until a restart. It matches an open ESP-IDF bug on the ESP32-S3
+([esp-idf issue 18682](https://github.com/espressif/esp-idf/issues/18682)). Details and traffic counts:
+NeuroEvo `doc/gateway-espnow.md`. For BobNet:
+- **Few, small, paced messages.** Project 1 sent about 90 packets a second for 3 minutes every hour, far more
+  than needed. BobNet needs a TICK, events and one report per probe per TICK: keep it to a handful of packets
+  per node per TICK, and send the next packet only after the previous one's send callback (one in flight).
+- **The TICK must get through.** Each TICK carries its number. BobNet repeats it a few times (for example 3 times,
+  1 s apart) and nodes treat the repeats as one (same number). A node that misses a TICK asks for it
+  (its status report carries the last TICK it saw), and a node that hears nothing for a while keeps evolving
+  on its own timer and searches for BobNet again, as the Tic-Tac-Toe nodes do since node 1.5.3.
+- **Self-healing radio.** Count refused sends and try the cures in order: wait, restart ESP-NOW, restart WiFi,
+  restart the board (NeuroEvo gateway 1.6.8, `RadioWatch`), and log which one worked.
+- **No lost state on a restart.** Probes and the fleet map are saved in flash (NVS), so a gateway or node restart
+  costs a TICK at most.
+
 ## Hardware
 | Board | Role | Memory |
 | --- | --- | --- |
@@ -239,7 +256,8 @@ Each step names the old README "Update" it comes from, so nothing from the first
   Needs the two missing inputs: until kajjeb picks them, they stay at 0. (Updates 3, 4, 5)
 - [ ] **c. BobNet radio.** The N16R8 gateway finds probes by broadcast, sets the TICK, sends environment events
   (space anomaly, alien encounter) and collects each probe's position and choice. Starts from the Project 1
-  ESP-NOW protocol (sequence numbers, retries, 250-byte limit). (Updates 2, 3)
+  ESP-NOW protocol (sequence numbers, retries, 250-byte limit), with the Project 1 radio lessons: paced
+  sends, repeated numbered TICKs, nodes that carry on alone, the cure ladder ("Radio lessons" above). (Updates 2, 3)
 - [ ] **d. Probe nodes.** Each of the 5 SuperMinis holds its founder and the probes it replicates into, flying
   in the map BobNet holds and evolving between TICKs. Replication happens inside the node, with drift in the
   fixed-at-birth inputs; measure how many probes fit. (Update 9, self-replication)
