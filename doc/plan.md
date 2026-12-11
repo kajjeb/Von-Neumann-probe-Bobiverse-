@@ -125,6 +125,11 @@ NeuroEvo `doc/gateway-espnow.md`. For BobNet:
   1 s apart) and nodes treat the repeats as one (same number). A node that misses a TICK asks for it
   (its status report carries the last TICK it saw), and a node that hears nothing for a while keeps evolving
   on its own timer and searches for BobNet again, as the Tic-Tac-Toe nodes do since node 1.5.3.
+- **Reply slots** (as microcontroland does): BobNet broadcasts one TICK; each node answers in its own time slot
+  (for example 450 ms + 60 ms x node number + a little random jitter) and repeats its reply a few times, so
+  5 nodes never answer at the same moment.
+- **Staggered start after a power cut:** each node waits 1.5 s plus a random 0 to 3 s before starting its radio,
+  so boards on one supply do not all draw the radio's start-up peak (about 730 mA on an S3) together.
 - **Self-healing radio.** Count refused sends and try the cures in order: wait, restart ESP-NOW, restart WiFi,
   restart the board (NeuroEvo gateway 1.6.8, `RadioWatch`), and log which one worked.
 - **No lost state on a restart.** Probes and the fleet map are saved in flash (NVS), so a gateway or node restart
