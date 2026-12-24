@@ -92,6 +92,8 @@ Lettered like Project 1. Each step names the "Update" of the first README roadma
   resource counts; the site gets a Helpers tab. Design in [doc/plan.md](doc/plan.md), "Helpers". (Updates 10, 11)
 - [ ] **i. Planets and 3D.** Missions down into planets' gravity wells with planet scans, and a 3D universe
   that starts from Earth, with gravity wells and spin. (Updates 6, 11, 12)
+- [ ] **j. Creature brains (untested idea).** Small language models on a PC give a probe or creature a
+  personality. Design in [doc/plan.md](doc/plan.md), "Creature brains".
 
 Ideas that are not steps yet: a tiny on-board language model that writes the journal (see "Ideas and references").
 
@@ -100,16 +102,16 @@ Ideas that are not steps yet: a tiny on-board language model that writes the jou
 - **microcontroland**: N16R8 gateway with S3 nodes, hourly TICK, 9-6-3 brains with personality inputs, a nightly newspaper on GitHub Pages. Notes in NeuroEvo's [doc/microcontroland-notes.md](https://github.com/kajjeb/NeuroEvo/blob/main/doc/microcontroland-notes.md).
 - kajjeb's search: [ESP32-S3 space travel on a 2D plane](https://www.google.com/search?q=+esp32-s3+space+travel+on+a+2d+plane&sca_esv=d28dadea53b59b7e&rlz=1C1ONGR_frCA1199CA1199&biw=2560&bih=1271&sxsrf=AKL5yDjafvuQlDtREKlVj_qMu860uk468Q%3A1795980330010&ei=KnwMa6ILyuXQ8Q-n5vTxBQ&uact=5&oq=+esp32-s3+space+travel+on+a+2d+plane&gs_lp=Egxnd3Mtd2l6LXNlcnAiJCBlc3AzMi1zMyBzcGFjZSB0cmF2ZWwgb24gYSAyZCBwbGFuZTIFEAAY7wUyBRAAGO8FMggQABiABBiiBDIFEAAY7wUyBRAAGO8FSI9VUABYwUhwAHgBkAEAmAF_oAGvC6oBBDEyLjS4AQPIAQD4AQGYAhCgAtELwgIEECEYCpgDAOIDBRIBMSBAkgcEMTIuNKAH1DCyBwQxMi40uAfRC8IHBDEuMTXIBxSACAE&sclient=gws-wiz-serp&mstk=AUtExfCMCB1WEqHVZFQUUg0ydVLZY6CNNWvL03uCLc_JrnDYAhul-ao6S8WZSDh5IlKopl853DaXYGuDaZrIB6Q-soSUzpPGDN6SjvxU7hD0DZxvrAfPmX7m6JU1DDJ6OTtzr-OSUSrSG794J2WRTH-yl79nVXp29-qZ__rdEVlJrUeFXJAIOmhqSZ5yzLfInwX5aECpJGQ9_1c0fPKqbMadmyB1C5msXYBINBAuC893aNdnhZol685HlPHi5RzxMkLn4PXy-WeUwmm624OabbT-FW8gBQR-JIsEI7CxmYNsFLkjTJNaSlnzbGGxg78Lp2ikHtXt1BkcPaZdJuzYhmJiHt_8FoGpAoRDj028te_zFPZKcpC95UA6I0QHrXf9WSzc16CqGs1DHCzCM0D5LneNjf18ZjyLk0Sl6dBmn_89TTwAg11sgk2jrzyyYR5WIVtiNOsqyt-Fk-LeWUyV2LpBFVluxnSqdzQXEXEh12o1GN8TgM2iLk-gR4T3OJHjvOMdrGS6-ddtezRm6TbMdlhpL4OzImh2oDBYINtydVgmtARK1nZJq1kQadpu9XCAYDkZpdG6D0CVnAl3K3p5yPH0ZMhvCHC-&csuir=1&aioh=3&mtid=zHwMa4LyIo3aptQPiaOi0Ac&udm=50#aof=1).
 - **Bobiverse map** (fan-made): [thunfischtoast.github.io/bobiverse-map](https://thunfischtoast.github.io/bobiverse-map/), an interactive 3D map of the stars and systems in the books. Used as a visual reference for the StarMap only: link, no data copied (its data is CC BY-SA, see [doc/plan.md](doc/plan.md)).
-- **Factions**: probes group into factions, and later faction conflicts, as in the books. A future step after i.
+- **Factions**: probes group into factions, and later faction conflicts, as in the books. A future step after the lettered ones.
 - **Events**: a later update where BobNet sends events that shift the probes' changing inputs (details in [doc/plan.md](doc/plan.md)).
 - These are ideas only. Each is decided when its step starts.
 
 ## Firmware versions
-Same scheme as NeuroEvo: `<project>.<step>.<n>`, so Project 2 firmware is `2.<step>.n` (a = 1 ... i = 9):
+Same scheme as NeuroEvo: `<project>.<step>.<n>`, so Project 2 firmware is `2.<step>.n` (a = 1 ... j = 10):
 the simulator on a board is 2.1.n, BobNet's radio 2.3.n, the probe nodes 2.4.n. `n` goes up by one per merged
 change and starts again at 0 on a new step. One line per version in a `CHANGELOG.md` once firmware lands here.
 
-Branch names: `step2a-<topic>` to `step2i-<topic>` after their step, `step2-<topic>` for plan work across steps,
+Branch names: `step2a-<topic>` to `step2j-<topic>` after their step, `step2-<topic>` for plan work across steps,
 `misc-<topic>` for docs and tooling.
 
 ## Build and test

@@ -98,6 +98,15 @@ or lines from the books). Every acronym below is ours.
 - **Helpers tab** on the site, under the Bobiverse menu: the roster, how many of each the fleet runs, their
   workload and their latest one-liners.
 
+## Creature brains (step j, added 2026-12-24, untested)
+An idea seen described online, not tried here.
+- Plain code handles each creature's senses and needs.
+- A small language model (around 0.6B parameters) is the slow thinker.
+- A second model picks one move from a **fixed list**, so it cannot invent actions.
+- The world is **seeded and replayable**, so two runs can be compared, also as a fitness test.
+- The models run on a PC (the description used 4 GB of video memory); they are far too big for an ESP32-S3.
+- Open: which models, how often they think, and how they fit beside the 9-6-3 network.
+
 ## Lessons carried over from Tic-Tac-Toe (Project 1)
 - Elitist (8 + 32) evolution, children win ties, int8 weights clamped to +-127, int32 arithmetic.
 - Mutation: random step size {2, 4, 8, 16} and random share of weights changed {0.5, 1, 2, 5, 10 %}.
@@ -182,7 +191,7 @@ The M5Stack CoreP4X has no working ESP-NOW with official firmware, so it is not 
   9-6-3 brains with personality inputs, biographies with life steps (born, cloned, met aliens fit Bob
   lineages), and a nightly newspaper published to GitHub Pages without a backend.
 - **Factions** (kajjeb, 2026-12-09): probes group into factions, and later faction conflicts, as in the books.
-  A future step after i. Our own sketch, in our own words (source to read: a
+  A future step after the lettered ones. Our own sketch, in our own words (source to read: a
   [fan discussion of Bob factions](https://www.reddit.com/r/bobiverse/comments/1iaqk4a/bob_and_sub_bob_factions/)):
   - **Why factions appear:** copies drift a little each generation, so after a few generations two lines
     can disagree on what the fleet is for. A faction is a group of probes whose personalities lean the same way.
@@ -243,14 +252,14 @@ The M5Stack CoreP4X has no working ESP-NOW with official firmware, so it is not 
   and trade to clone, a 3D view starting from Earth.
 
 ## Branches and versions
-- Branches: `step2a-<topic>` to `step2i-<topic>` after the step they belong to (for example `step2a-simulator`),
+- Branches: `step2a-<topic>` to `step2j-<topic>` after the step they belong to (for example `step2a-simulator`),
   `step2-<topic>` for plan work across steps, `misc-<topic>` for docs and tooling.
 - Firmware versions follow NeuroEvo's scheme `<project>.<step>.<n>`, so Project 2 firmware is `2.<step>.n`:
   the simulator on a board is 2.1.n, BobNet's radio 2.3.n, the probe nodes 2.4.n.
   One line per version in a CHANGELOG.md once firmware lands here.
 
 ## Steps
-Lettered like Project 1 (Tic-Tac-Toe): branch `step2a-<topic>` ... `step2i-<topic>`, firmware `2.<step>.n` (a = 1 ... i = 9).
+Lettered like Project 1 (Tic-Tac-Toe): branch `step2a-<topic>` ... `step2j-<topic>`, firmware `2.<step>.n` (a = 1 ... j = 10).
 Each step names the old README "Update" it comes from, so nothing from the first roadmap is lost.
 
 - [ ] **a. Simulator (PC).** A 2D space travel environment as a hardware-free library with tests that run on the PC:
@@ -283,5 +292,7 @@ Each step names the old README "Update" it comes from, so nothing from the first
   resource counts; the site gets a Helpers tab. Design in "Helpers" below. (Updates 10, 11)
 - [ ] **i. Planets and 3D.** Missions down into planets' gravity wells with planet scans, and a 3D universe
   that starts from Earth, with gravity wells and spin. (Updates 6, 11, 12)
+- [ ] **j. Creature brains (untested idea).** Small language models on a PC as personalities. Design in "Creature
+  brains" above.
 
 Ideas that are not steps yet: a tiny on-board language model that writes the journal (see "Ideas to look at").
