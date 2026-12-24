@@ -189,7 +189,10 @@ The M5Stack CoreP4X has no working ESP-NOW with official firmware, so it is not 
   CC BY-SA bobiverse-map fork is not used, so its licence does not apply here.
   Visual reference for layout and which systems matter in the books: the fan map at
   https://thunfischtoast.github.io/bobiverse-map/ (look only; nothing is copied from it).
-- Journal: after each run the winning or most active probe gets a journal entry with some bravado.
+- **Once a day (kajjeb, 2026-12-24):** the "Bobiverse updates!!!" come out daily, like a newspaper or blog. BobNet
+  writes the words and sends them in JSON files with the day's data; the site only lays them out. The fleet file
+  for the map still goes up every TICK.
+- Journal: the winning or most active probe gets a journal entry with some bravado.
   Start with a sentence bank on the gateway (written in advance, picked by results and mood), as
   microcontroland does; an AI writer can come later.
 - Arrival sound on the gateway when a probe joins: "A Bob is born!" (`data/sounds/arrival_bob.wav`,
