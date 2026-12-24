@@ -98,14 +98,19 @@ or lines from the books). Every acronym below is ours.
 - **Helpers tab** on the site, under the Bobiverse menu: the roster, how many of each the fleet runs, their
   workload and their latest one-liners.
 
-## Creature brains (step j, added 2026-12-24, untested)
-An idea seen described online, not tried here.
-- Plain code handles each creature's senses and needs.
-- A small language model (around 0.6B parameters) is the slow thinker.
-- A second model picks one move from a **fixed list**, so it cannot invent actions.
-- The world is **seeded and replayable**, so two runs can be compared, also as a fitness test.
-- The models run on a PC (the description used 4 GB of video memory); they are far too big for an ESP32-S3.
-- Open: which models, how often they think, and how they fit beside the 9-6-3 network.
+## Creature brains (step j, agreed 2026-12-24, not built)
+Small layers above the 9-6-3 network, which still decides to explore, travel or replicate. Built in this order:
+1. **Mood in code, on each probe.** One score per probe, as the Tic-Tac-Toe gateway keeps per player
+   (NeuroEvo `doc/gateway-journal.md`): events raise or lower it and it fades. It nudges the changing inputs
+   such as fear and curiosity, so it affects what the probe does.
+2. **Journal on BobNet, from prewritten sentences** picked by the mood and the event.
+3. **Then the tiny on-board model writes the entries** ("Tiny LLM on the ESP32-S3" below), once retrained on
+   probe journal entries. Retraining for this is untested.
+
+- A language model on a PC stays optional. The probes carry on without it.
+- SuperMini probes are too small for the tiny model, so only BobNet (N16R8) can run it.
+- Open: what raises and lowers a probe's mood, how strongly it nudges each input, and whether the tiny model
+  fits in flash beside BobNet's own firmware.
 
 ## Lessons carried over from Tic-Tac-Toe (Project 1)
 - Elitist (8 + 32) evolution, children win ties, int8 weights clamped to +-127, int32 arithmetic.
@@ -182,11 +187,11 @@ The M5Stack CoreP4X has no working ESP-NOW with official firmware, so it is not 
   to be made with the same Piper voice tool as Project 1's clip, NeuroEvo `doc/gateway-sound.md`).
 
 ## Ideas to look at (not decided)
-- **Tiny LLM on the ESP32-S3:** a 28.9M-parameter language model runs at about 9.5 tokens/s on an S3
-  with 8 MB PSRAM (the N16R8 class), using 4-bit weights, embeddings left in flash and an SRAM/PSRAM
-  split. Probes (or BobNet) could write their own journal entries.
-  [Write-up](https://www.hackster.io/marinmandarinegirl/i-trained-my-own-30m-parameter-ai-to-run-on-an-esp32-898629).
-  Custom inference code with an unchecked licence: a learning reference, not a dependency.
+- **Tiny LLM on the ESP32-S3:** a 28.9M-parameter language model,
+  [slvDev/esp32-ai](https://github.com/slvDev/esp32-ai) (MIT licence), runs on an S3 with 8 MB PSRAM and 16 MB
+  flash (the N16R8 class), using 4-bit weights, embeddings left in flash and an SRAM/PSRAM split. The author has
+  run it on an N16R8 at about 10 tokens per second, including a copy they trained themselves. The model file is
+  about 14.9 MB, which leaves little of the 16 MB for BobNet's own firmware: to check first. Planned for step j.
 - **microcontroland** (forks of branbriere's repos): an N16R8 gateway with S3 nodes, hourly TICK,
   9-6-3 brains with personality inputs, biographies with life steps (born, cloned, met aliens fit Bob
   lineages), and a nightly newspaper published to GitHub Pages without a backend.
@@ -292,7 +297,5 @@ Each step names the old README "Update" it comes from, so nothing from the first
   resource counts; the site gets a Helpers tab. Design in "Helpers" below. (Updates 10, 11)
 - [ ] **i. Planets and 3D.** Missions down into planets' gravity wells with planet scans, and a 3D universe
   that starts from Earth, with gravity wells and spin. (Updates 6, 11, 12)
-- [ ] **j. Creature brains (untested idea).** Small language models on a PC as personalities. Design in "Creature
-  brains" above.
-
-Ideas that are not steps yet: a tiny on-board language model that writes the journal (see "Ideas to look at").
+- [ ] **j. Creature brains.** A mood score on each probe, then a journal on BobNet written from prewritten
+  sentences and later by the tiny on-board model. Design in "Creature brains" above.
