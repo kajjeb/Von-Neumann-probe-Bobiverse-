@@ -107,6 +107,9 @@ Small layers above the 9-6-3 network, which still decides to explore, travel or 
 3. **Then the tiny on-board model writes the entries** ("Tiny LLM on the ESP32-S3" below), once retrained on
    probe journal entries. Retraining for this is untested.
 
+- **Later, try an evolved mood update:** a tiny network (about 25 weights) takes what just happened and the
+  current mood and gives the mood change. It evolves with the probe's brain, stays on its node and is scored in
+  the simulator. Build the formula first and keep the network only if it beats it.
 - A language model on a PC stays optional. The probes carry on without it.
 - SuperMini probes are too small for the tiny model, so only BobNet (N16R8) can run it.
 - Open: what raises and lowers a probe's mood, how strongly it nudges each input, and whether the tiny model
