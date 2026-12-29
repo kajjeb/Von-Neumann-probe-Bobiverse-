@@ -1,8 +1,8 @@
 # The probe brain (step b)
 
 `lib/BobBrain` joins the NeuroEvo engine to the simulator: an `Mlp<9, 6, 3>` network (81 weights) sees the 9 inputs
-and its highest output picks explore, travel or replicate. It is evolved on the PC here. The SuperMini part of
-step b (evolve on the board, measure speed and memory, save the champion in flash) is not done yet.
+and its highest output picks explore, travel or replicate. It is evolved on the PC here. `src/probe` evolves it on a
+SuperMini too (step b), measures speed and memory, and keeps the champion in flash.
 
 ## Score
 Each brain lives 64 seeded scenarios and earns points. By default **each probe is scored by its own personality**:
@@ -43,3 +43,15 @@ so this means "copy as soon as you can, otherwise explore". Making that choice w
 then copied far less (1.1 copies, 92 points) and ambition made almost no difference, so the rule stays.
 
 It does not simply stay at Sol, the one star without hazards: it visits 15 stars on average.
+
+## On the SuperMini (board 6374, firmware 2.2.0, 2026-12-28)
+First readings, from the first two generations:
+
+| What | Value |
+|---|---|
+| one generation (32 copies, 64 scenarios each, one core) | about 4.6 s (one reading) |
+| measuring the champion on 200 unseen scenarios | 630 ms |
+| heap free / lowest / largest block | 351420 / 346176 / 294900 bytes |
+| stack free (least seen, main loop) | 5272 bytes |
+
+At that speed, 1500 generations (one try on the PC) take a bit under 2 hours.
