@@ -72,7 +72,7 @@ Project 2 started on 2026-12-28, after Project 1 (Tic-Tac-Toe) was done.
 - [x] 26 real nearby stars for the map, from a public catalogue (PR 1).
 - [x] First BobNet site: 3D star-chart table, fleet, avatars and journal, running on sample data (PR 3).
 - [x] GitHub Pages on (2026-12-09): https://kajjeb.github.io/Von-Neumann-probe-Bobiverse-/
-- [x] Plan: lettered steps a-i (PR 5); nodes, founders and replication on the node (kajjeb, 2026-12-09).
+- [x] Plan: lettered steps a-i (PR 5); nodes, founders and replication on the node (kajjeb, 2026-12-09); one founder, Bob1, since 2026-12-28.
 
 ### Project 2 steps
 Lettered like Project 1. Each step names the "Update" of the first README roadmap it comes from, so nothing is lost.
@@ -158,7 +158,6 @@ Updated 2026-12-28.
 ### Open questions (not decided)
 - How many probes fit on one node (to measure in steps b and d).
 - The StarMap layout (rework in step f; kajjeb to look at options, the fan map can give ideas).
-- The five founders' names (examples so far: Bob, Riker, Bill, Mario).
 
 ## Licence
 MIT, see [LICENSE](LICENSE).
