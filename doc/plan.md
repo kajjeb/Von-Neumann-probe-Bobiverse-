@@ -65,6 +65,9 @@ extra-terrestrial encounter, ore, mood**. Together they give each probe a person
 - **How many probes per node** depends on the size of one probe (network, inputs, state, history) and the
   SuperMini's memory: to measure in steps b and d. microcontroland keeps 20 citizens per board, all created
   at the start; here the population grows by replication.
+- **A full node is full (kajjeb, 2026-12-28).** For now replication simply stops there; no probe is retired or
+  replaced to make room.
+- **Probes do not move between nodes (kajjeb, 2026-12-28).** A probe stays on the node it was born on.
 - The fleet file (`doc/data-format.md`) uses the board's MAC for a probe `id`; with several probes per node it
   will need a node id plus the probe ID (a new `format` number) at step d.
 

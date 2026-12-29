@@ -50,11 +50,6 @@ General ideas only, in our own words. The rules in plan.md stay: no characters, 
   can end the line; raise the mutation or bring in a copy of an older champion.
 - **Ore caches.** A probe leaving a star can leave ore behind for whoever comes next. Brotherhood is
   the natural trait to decide how much.
-- **When a node is full.** Something must give. Options: no more copies; the oldest probe retires to the Elders;
-  or a probe with a long low mood retires by itself. Retired probes keep their Biography page.
-- **Moved or copied.** A probe that moves to another node keeps its ID, name and traits and does not drift; a
-  copy drifts. This needs its network (81 bytes) sent by radio, while the plan says networks stay on their node, so
-  it is kajjeb's decision.
 - **Restored from flash** is a life step in the Biography, with a small dip in mood.
 - **Seeds along the way.** A travelling probe can drop a cheap sleeping station at a star it passes. If something happens
   there later, a copy can start in it at once.
@@ -123,5 +118,5 @@ curiosity helps.
 ## Open questions
 - The Events table in plan.md also pushes ambition, ego, curiosity and brotherhood, which have been fixed at birth
   since 2026-12-28. Should events move only fear and mood, or also nudge the others for a few TICKs?
-- What happens when a node is full?
-- May a probe move to another node, with its network sent by radio?
+
+Decided (kajjeb, 2026-12-28), now in plan.md: a full node makes no more copies, and probes do not move between nodes.
