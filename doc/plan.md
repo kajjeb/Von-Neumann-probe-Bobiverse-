@@ -17,6 +17,11 @@ franchise. Probe names are the one exception (see "Names" below).
 - Some inputs come from the gateway (for example a space anomaly or an alien encounter).
 - BobNet uploads the fleet's positions to a website that shows the travel among real stars.
 
+**BobNet is also the world (kajjeb, 2026-12-28).** The gateway is more than the radio and the screen: it is the
+Bobiverse itself, the world the probes live in. Everything central goes through it. Its whole role is
+there from phase 1: the world, the radio, the hourly TICK, events, the map, the screen, and the site and journal
+uploads. BobNet as the probes' own instant network still arrives in phase 4.
+
 ## The network
 - `Mlp<9, 6, 3>` from the NeuroEvo engine (Mlp = multi-layer perceptron, a small neural network).
   81 int8 weights, so a whole network fits in one ESP-NOW packet (250 bytes max), though weights
@@ -41,7 +46,7 @@ extra-terrestrial encounter, ore, mood**. Together they give each probe a person
 
 ## Nodes, probes and replication (kajjeb, 2026-12-09)
 - **5 SuperMini nodes.** Each board is a node that holds a population of probes, not a single probe.
-- **5 founders.** Each node starts with one original probe, the founder of its line. Names to be picked
+- **5 founders** (changed by the [ten phases](#implementation-plan-ten-phases-kajjeb-2026-12-28): one founder, Bob1). Each node starts with one original probe, the founder of its line. Names to be picked
   (kajjeb's examples: Bob, Riker, Bill, Mario).
 - **IDs.** Every probe gets a sequential ID in its line (`Bob_1`, `Bob_2`, ...). The ID never changes.
 - **Names (kajjeb, 2026-12-09).** At birth or replication a probe picks a name from a list, as the probes in the
@@ -283,26 +288,41 @@ Findings from Project 1 that apply to later steps. None adds a step.
 - **Step f, upload:** the gateway must trust Let's Encrypt's roots (ISRG Root X1 and X2) as well as DigiCert and
   Sectigo, or uploads to GitHub fail (NeuroEvo PR 90, `src/gateway/GithubRoots.h`).
 
-## BobNet site update phases (proposal, 2026-12-28)
-A proposal for the order in which the site could grow. **Nothing here is decided**, and it adds no step.
-Letters are the steps below.
+## Implementation plan: ten phases (kajjeb, 2026-12-28)
+The project is built in these phases, and the BobNet site grows with them. The lettered steps below keep their
+letters, branch names and firmware numbers; the phases set the order they are built in. A step can span several
+phases, so the letters are not the order.
 
-| Phase | Name | What the site gains | Needs |
+### Phases 1 to 4 (kajjeb, 2026-12-28)
+1. **One probe.** Bob1 runs on one SuperMini as the parent, with the starting kit listed as its "tech". The
+   gateway does its whole job from Bob1's first flight: world, radio, hourly TICK, events, map, screen, and site
+   and journal uploads.
+2. **Bill, the tinkerer.** Bob1 gains Bill, who stays in the Epsilon Eridani system, mainly to produce replicants
+   and to advance the science used in probe engineering. Bill develops the phase 2 gains.
+3. **Generation 2.** All five SuperMinis join.
+4. **One network.** Instant transmission, and the beginnings of BobNet as the probes' own network.
+
+This starts the fleet from one founder, Bob1, in place of five founders, one per node (2026-12-09).
+
+### All ten
+| Phase | Name | What the site gains | Steps it needs |
 | --- | --- | --- | --- |
-| 1 | First flights | flight trails, arrival log, stars visited, each probe's starting kit (below) | steps b and f |
-| 2 | The workshop | a tech page that fills in with drive, scanner and printer | tech milestones (not in the plan yet) |
-| 3 | Copies | family tree, drift distance, new biographies | step d |
-| 4 | One network | relays on the map, late news, "gone quiet" marks, fleet meetings | step c |
-| 5 | Helpers and new bodies | Helpers tab, new avatars | step h |
-| 6 | Neighbours | planets, species found, help them or leave them alone | step i, events |
-| 7 | The long threat | danger spreading star by star, evacuation, memorial page | events, step h |
-| 8 | Drifting apart | faction pages, Council votes, a split that cuts the news | factions |
-| 9 | Thinking machines | BobNet writes its own journal, search for a lost probe | step j |
-| 10 | Shortcuts | star-to-star gates, long expeditions, a far-off danger | step g |
+| 1 | First flights | flight trails, arrival log, stars visited, Bob1's starting kit | a (done), b, c (gateway, radio, TICK, events), e (screen, map), f (site and journal uploads) |
+| 2 | The workshop | a tech page that fills in with drive, scanner and printer | d (first copy), tech milestones (new) |
+| 3 | Copies | family tree, drift distance, new biographies | d (five nodes), f |
+| 4 | One network | relays on the map, late news, "gone quiet" marks, fleet meetings | c (instant transmission) |
+| 5 | Helpers and new bodies | Helpers tab, new avatars | h |
+| 6 | Neighbours | planets, species found, help them or leave them alone | i, events |
+| 7 | The long threat | danger spreading star by star, evacuation, memorial page | events, h |
+| 8 | Drifting apart | faction pages, Council votes, a split that cuts the news | factions (after the lettered steps) |
+| 9 | Thinking machines | BobNet writes its own journal, search for a lost probe | j |
+| 10 | Shortcuts | star-to-star gates, long expeditions, a far-off danger | g |
 
-Phases 3 and 4 may swap, since radio (step c) comes before copies (step d).
+**A copy on a new board, before the radio (kajjeb, 2026-12-28).** When the board is flashed, it gets the copy's
+name and fixed-at-birth inputs over USB, and trains its own network there. Networks still never go over ESP-NOW,
+and a probe does not move between nodes.
 
-**Starting kit (phase 1, also a proposal).** What the site would show each probe setting out with:
+**Starting kit (phase 1).** Bob1's "tech":
 - a sublight reactionless drive (about 2 g)
 - a long-range scanner
 - mining drones
@@ -311,8 +331,7 @@ Phases 3 and 4 may swap, since radio (step c) comes before copies (step d).
 - an assistant program
 - the ability to copy itself
 
-**Kits for later phases (proposal).** The tech and abilities the fleet would gain in each phase; where each one
-sits is a first guess.
+**Gains in later phases.** The tech and abilities the fleet gains; where each one sits is a first guess and can move.
 
 | Phase | Gained |
 | --- | --- |
@@ -334,6 +353,7 @@ sits is a first guess.
   One line per version in a CHANGELOG.md once firmware lands here.
 
 ## Steps
+The [ten phases](#implementation-plan-ten-phases-kajjeb-2026-12-28) set the order these are built in.
 Lettered like Project 1 (Tic-Tac-Toe): branch `step2a-<topic>` ... `step2j-<topic>`, firmware `2.<step>.n` (a = 1 ... j = 10).
 Each step names the old README "Update" it comes from, so nothing from the first roadmap is lost.
 
