@@ -1,4 +1,4 @@
-# Builds the SuperMini firmware and runs the PC tests on GitHub for every pull request, so a build
+# Builds the probe and gateway firmware and runs the PC tests on GitHub for every pull request, so a build
 # error shows before anyone flashes a board. It never touches a board.
 name: build
 on:
@@ -25,5 +25,5 @@ jobs:
       - run: pip install platformio
       - run: pio test -e native
         working-directory: bobiverse
-      - run: pio run -e probe
+      - run: pio run -e probe -e gateway
         working-directory: bobiverse

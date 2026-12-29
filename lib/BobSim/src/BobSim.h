@@ -51,6 +51,7 @@ struct Rules {
     int moodHit = -30;        // a hazard hit
     int fearHit = 40;         // a hazard hit, before tolerance
     int fearAlien = 20;       // arriving at an encounter, before tolerance
+    int repairPerTick = 0;    // hull the repair bots mend each TICK (0 in training, on in a live flight)
 };
 constexpr int kFullHull = 100, kMaxOre = 100;   // probes need no fuel
 
@@ -115,11 +116,7 @@ public:
             sys.visited = false;
         }
         systems_[at_].visited = true;
-        for (int i = 0; i < kNumTraits; i++) traits_[i] = (int8_t)(mix(seed, kTraitDice, i) % 128);
-        traits_[kFear] = 0;   // a new probe has had nothing to fear yet
-        fearTolerance_ = (int)(mix(seed, kToleranceDice, 0) % 128);
-        out_.ambition = traits_[kAmbition];
-        out_.curiosity = traits_[kCuriosity];
+        drawTraits(seed);
     }
 
     bool done() const { return !out_.alive || tick_ >= rules_.ticks; }
@@ -133,8 +130,8 @@ public:
         in[kOre] = (int8_t)(ore_ * kInputOn / kMaxOre);
         in[kMood] = (int8_t)(mood_ * kInputOn / 100);
         if (to_ < 0) {
-            in[kAnomaly] = systems_[at_].anomaly ? kInputOn : 0;
-            in[kAlien] = systems_[at_].alien ? kInputOn : 0;
+            in[kAnomaly] = anomalyAt(at_) ? kInputOn : 0;
+            in[kAlien] = alienAt(at_) ? kInputOn : 0;
         }
     }
 
@@ -147,8 +144,32 @@ public:
         else if (to_ < 0) hazardRoll();   // building a copy at a star
         if (busy_ > 0 && --busy_ == 0) finish();
         tick_++;
-        if (out_.alive) out_.ticksAlive = tick_;
+        if (out_.alive) {
+            out_.ticksAlive = tick_;
+            hull_ += rules_.repairPerTick;
+            if (hull_ > kFullHull) hull_ = kFullHull;
+        }
     }
+
+    // Gives this probe its own birth traits. Without it they come from the world's seed, which
+    // would make every probe in one world alike.
+    void setPersonality(uint32_t probeSeed) {
+        drawTraits(probeSeed);
+    }
+
+    // A passing event sent by the gateway (the world), on top of what the star always has. star -1
+    // means none. An encounter appearing where the probe is frightens it, like arriving at one.
+    void setEvent(int star, bool anomaly, bool alien) {
+        const bool alienBefore = to_ < 0 && alienAt(at_);
+        eventStar_ = star;
+        eventAnomaly_ = anomaly;
+        eventAlien_ = alien;
+        if (to_ < 0 && !alienBefore && alienAt(at_)) frighten(rules_.fearAlien);
+    }
+    bool anomalyAt(int s) const { return systems_[s].anomaly || (s == eventStar_ && eventAnomaly_); }
+    bool alienAt(int s) const { return systems_[s].alien || (s == eventStar_ && eventAlien_); }
+    int8_t trait(int i) const { return traits_[i]; }
+    bool building() const { return job_ == Job::kBuild; }
 
     int tick() const { return tick_; }
     int at() const { return to_ < 0 ? at_ : -1; }   // star index, -1 while travelling
@@ -177,6 +198,14 @@ public:
 private:
     enum Dice : uint32_t { kOreDice = 1, kHazardDice, kAnomalyDice, kAlienDice, kTraitDice, kHitDice, kDamageDice, kToleranceDice };
     enum class Job : uint8_t { kNone, kFly, kBuild };
+
+    void drawTraits(uint32_t seed) {
+        for (int i = 0; i < kNumTraits; i++) traits_[i] = (int8_t)(mix(seed, kTraitDice, i) % 128);
+        traits_[kFear] = 0;   // a new probe has had nothing to fear yet
+        fearTolerance_ = (int)(mix(seed, kToleranceDice, 0) % 128);
+        out_.ambition = traits_[kAmbition];
+        out_.curiosity = traits_[kCuriosity];
+    }
 
     void start(Action choice) {
         if (choice == Action::kTravel) {
@@ -232,7 +261,7 @@ private:
                 out_.starsVisited++;
                 feel(rules_.moodNewStar);
             }
-            if (systems_[at_].alien) frighten(rules_.fearAlien);
+            if (alienAt(at_)) frighten(rules_.fearAlien);
         } else if (job_ == Job::kBuild) {
             out_.replicas++;
             feel(rules_.moodCopy);
@@ -269,6 +298,8 @@ private:
     int tick_ = 0;
     int hull_ = kFullHull, ore_ = 0;
     Outcome out_;
+    int eventStar_ = -1;   // where the gateway's current event is, -1 = none
+    bool eventAnomaly_ = false, eventAlien_ = false;
 };
 
 // A policy looks at the inputs and picks an action; `ctx` (context) is whatever data it needs.

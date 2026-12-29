@@ -34,8 +34,9 @@ With more than one board plugged in, always name it (`--upload-port PORT` to fla
 **One command per board: `tools/flash.sh <ID>`.** The ID is the last 4 hex digits of the board's MAC. The script
 builds, uploads, asks you to press RESET, then monitors and logs to `~/dev/Bobiverse-logs/<ID>/`.
 ```
-tools/flash.sh 6374      # SuperMini, first probe node (env probe)
-tools/monitor.sh 6374    # only the monitor, no flashing
+tools/flash.sh ADAC      # BobNet, the N16R8 gateway (env gateway), port marked USB
+tools/flash.sh 6374      # SuperMini, first probe node, Bob1 (env probe)
+tools/monitor.sh ADAC    # only the monitor, no flashing
 ```
 Options: `--env ENV`, `--no-monitor`, `--dry-run`. New boards go in `tools/boards.sh`.
 
@@ -44,6 +45,10 @@ Options: `--env ENV`, `--no-monitor`, `--dry-run`. New boards go in `tools/board
 P=/dev/serial/by-id/usb-Espressif_USB_JTAG_serial_debug_unit_8C:45:98:0D:63:74-if00
 pio run -e probe -t upload --upload-port $P
 pio device monitor -e probe --port $P
+
+G=/dev/serial/by-id/usb-Espressif_USB_JTAG_serial_debug_unit_DC:0A:69:4D:AD:AC-if00
+pio run -e gateway -t upload --upload-port $G
+pio device monitor -e gateway --port $G
 ```
 If a command says "permission denied": `sudo chmod a+rw /dev/ttyACM*`. If an upload cannot connect, hold **BOOT**
 while plugging the board in, upload again, then press RESET.
@@ -55,21 +60,35 @@ pio run -e sim_demo -t exec   # compare simple policies over 1000 scenarios
 pio run -e train -t exec      # evolve a probe brain and measure it (a few minutes)
 ```
 
-## ESP32-S3 SuperMini probe (step b)
-The `probe` firmware (folder `src/probe/`) evolves one probe brain on the board.
+## BobNet, the N16R8 gateway (step c)
+The `gateway` firmware (folder `src/gateway/`) keeps the world's clock and talks to the probes over ESP-NOW
+([doc/radio.md](doc/radio.md)). The screen stays dark until step e.
+
+Commands on the serial monitor, **each followed by Enter**: `s` status, `t` next TICK now, `every N` (seconds
+between TICKs, 3600 = one hour), `alien [star]` and `anomaly [star]` (an event; with no number, where the first
+probe is), `newworld` (every probe starts a new life), `h` help.
+
+Expect `[boot] bobnet 2.3.0, flash 16 MB, PSRAM 8 MB`, then `[probe] joined:` once Bob1 finds it, and
+`[tick]` lines.
+
+**For step c:** flash both boards, keep both monitors open, then type `every 30` on BobNet. Within a minute
+Bob1 should report a move after each TICK. Send back a few lines from each monitor, then type `every 3600`.
+
+## ESP32-S3 SuperMini probe (steps b and c)
+The `probe` firmware (folder `src/probe/`) evolves one probe brain on the board, and flies it in BobNet's world
+while it keeps learning.
 
 Commands on the serial monitor, **each followed by Enter** (the monitor does not show what you type): `s` status,
-`m` measure the champion on 200 unseen scenarios, `k` save now, `erase` (erase the saved champion and restart),
-`h` help. A better champion is saved at most every 15 minutes.
+`m` measure the champion on 200 unseen scenarios, `k` save now, `name X` (up to 8 letters, default `Bob1`),
+`erase` (erase the saved champion and restart; the flight is kept), `h` help. A better champion is saved at most every 15 minutes.
 
-Expect `[boot] probe 2.2.1` with the sizes of a brain, a probe's world and the evolution, `[load]` (whether a champion
-was saved), then `[train]` and `[mem]` every 30 s and every 100 generations.
-
-**For step b, send back** the first lines after boot and a few `[train]` and `[mem]` lines.
+Expect `[boot] probe 2.3.0` with the sizes of a brain, a probe's world and the evolution, `[load]` (whether a champion
+was saved), then `[flight]`, `[radio]`, `[train]` and `[mem]` every 30 s and every 100 generations. Flashing this
+version keeps the champion saved by step b.
 
 ## Before a pull request
 ```
 pio test -e native
-pio run -e probe
+pio run -e probe -e gateway
 ```
 GitHub runs both on every pull request (`.github/workflows/build.yml`).
