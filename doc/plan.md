@@ -17,6 +17,9 @@ franchise. Probe names are the one exception (see "Names" below).
 - Some inputs come from the gateway (for example a space anomaly or an alien encounter).
 - BobNet uploads the fleet's positions to a website that shows the travel among real stars.
 
+**BobNet is also the world (kajjeb, 2026-12-28).** The gateway is more than the radio and the screen: it is the
+Bobiverse itself, the world the probes live in. Everything central goes through it.
+
 ## The network
 - `Mlp<9, 6, 3>` from the NeuroEvo engine (Mlp = multi-layer perceptron, a small neural network).
   81 int8 weights, so a whole network fits in one ESP-NOW packet (250 bytes max), though weights
