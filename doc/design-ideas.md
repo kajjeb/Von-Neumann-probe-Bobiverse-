@@ -115,8 +115,8 @@ Same form as the Events table in plan.md, but only with fear and mood, the input
 **First contact in four parts**, one per visit or TICK: pictures, numbers, logic, a question. Each part can fail, and
 curiosity helps.
 
-## Open questions
-- The Events table in plan.md also pushes ambition, ego, curiosity and brotherhood, which have been fixed at birth
-  since 2026-12-28. Should events move only fear and mood, or also nudge the others for a few TICKs?
-
-Decided (kajjeb, 2026-12-28), now in plan.md: a full node makes no more copies, and probes do not move between nodes.
+## Decided so far
+By kajjeb on 2026-12-28, now in plan.md:
+- Events push only fear and mood.
+- A full node makes no more copies.
+- Probes do not move between nodes.
