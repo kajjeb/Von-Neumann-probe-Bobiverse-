@@ -7,7 +7,7 @@
 // Serial commands, typed the way the Project 1 gateway takes them. One key, no Enter:
 //   s  status: the world and the probes heard from
 //   t  the next TICK now
-//   f  fast TICKs on or off (30 s for testing, or one hour)
+//   f  switches between 30 s and one hour TICKs
 //   a  an alien encounter where the first probe is
 //   n  a space anomaly, same
 //   h  help
@@ -34,6 +34,9 @@
 #endif
 
 using namespace boblink;
+
+// ---- Seconds between TICKs: change this and flash again. 30 while testing; 3600 = one hour. ----
+static constexpr uint32_t kTickSeconds = 30;
 
 static constexpr const char* kKey = "world1";
 static neuroevo::PreferencesStorage storage("bobnet");
@@ -80,7 +83,7 @@ static void status() {
 }
 
 static void help() {
-    Serial.println("keys (no Enter): s status, t TICK now, f fast TICKs, a alien, n anomaly, h help");
+    Serial.println("keys (no Enter): s status, t TICK now, f 30 s or 1 h TICKs, a alien, n anomaly, h help");
     Serial.println("lines (then Enter): :every N, :alien [star], :anomaly [star], :newworld");
 }
 
@@ -168,6 +171,7 @@ void setup() {
         w.seed = esp_random() | 1;   // never 0: a probe takes 0 as "not born"
         Serial.println("[load] no saved world, made a new one");
     }
+    w.intervalS = kTickSeconds;   // the code wins over the saved value; 'f' and ':every' hold until a restart
     net.begin(w, millis());
     save();
     help();

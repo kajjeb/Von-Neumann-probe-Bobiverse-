@@ -64,17 +64,20 @@ pio run -e train -t exec      # evolve a probe brain and measure it (a few minut
 The `gateway` firmware (folder `src/gateway/`) keeps the world's clock and talks to the probes over ESP-NOW
 ([doc/radio.md](doc/radio.md)). The screen stays dark until step e.
 
-Keys on the serial monitor, **no Enter**, as on the Project 1 gateway: `s` status, `t` next TICK now, `f` fast
-TICKs on or off (30 s or one hour), `a` alien encounter and `n` space anomaly where the first probe is, `h` help.
+Keys on the serial monitor, **no Enter**, as on the Project 1 gateway: `s` status, `t` next TICK now, `f` switches
+between 30 s and one-hour TICKs, `a` alien encounter and `n` space anomaly where the first probe is, `h` help.
 
 Lines starting with `:`, then Enter: `:every N` (seconds between TICKs), `:alien [star]`, `:anomaly [star]`,
 `:newworld` (every probe starts a new life).
 
+**TICK length:** `kTickSeconds` near the top of `src/gateway/main.cpp`, 30 while testing (3600 = one hour). Change
+it and flash again. `f` and `:every` change it only until the gateway restarts.
+
 Expect `[boot] bobnet 2.3.1, flash 16 MB, PSRAM 8 MB`, then `[probe] joined:` once Bob1 finds it, and
 `[tick]` lines.
 
-**For step c:** flash both boards, keep both monitors open, then press `f` on BobNet. Within a minute
-Bob1 should report a move after each TICK. Press `f` again to go back to hourly.
+**For step c:** flash both boards, keep both monitors open, Within a minute
+Bob1 should report a move after each TICK.
 
 ## ESP32-S3 SuperMini probe (steps b and c)
 The `probe` firmware (folder `src/probe/`) evolves one probe brain on the board, and flies it in BobNet's world
