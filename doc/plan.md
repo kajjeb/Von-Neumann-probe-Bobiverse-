@@ -23,20 +23,21 @@ franchise. Probe names are the one exception (see "Names" below).
   normally stay on the probe that trained them.
 - Replication fits the evolution loop: a replicating probe produces a mutated copy of its network.
 - There is no "solved opponent" like in Tic-Tac-Toe. Fitness has to come from a **simulation** of the
-  environment (fuel, resources, hazards), run over the same seeded scenarios for every candidate so
+  environment (resources, hazards), run over the same seeded scenarios for every candidate so
   they are compared fairly.
 
 ### Inputs (personality)
-Seven of the nine are named: **ambition, ego, fear, curiosity, probe brotherhood, space anomaly,
-extra-terrestrial encounter**. Together they give each probe a personality that changes its choices.
+All nine are chosen (kajjeb, 2026-12-28): **ambition, ego, fear, curiosity, probe brotherhood, space anomaly,
+extra-terrestrial encounter, ore, mood**. Together they give each probe a personality that changes its choices.
 
-**Open, not decided (kajjeb's call):**
-- The two missing inputs. Candidates seen in microcontroland's citizens (also 9-6-3 int8 brains):
-  charisma, threat, anger, satisfaction.
-- Which inputs are fixed at birth and which change over time. kajjeb's lead: they will probably end up
-  as "natural behaviour". One possible split (from microcontroland): fixed traits such as ego and
-  ambition, changing state such as fear.
-- How many probes fit on one node (see below).
+- **Fixed at birth:** ambition, ego, curiosity and brotherhood.
+- **Changing:** fear and mood. Each probe also has a fixed fear tolerance, not an input, that sets how fast fear rises.
+- **The probe's situation:** space anomaly, extra-terrestrial encounter and ore.
+- Ore is how much building material the probe holds. Probes need no fuel: in a universe where they can copy
+  themselves, it is not a limit.
+- The split follows microcontroland's [rules page](https://www.microcontroland.org/en/regles.html), with mood in
+  place of its satisfaction.
+- **Open:** how many probes fit on one node (see below).
 
 ## Nodes, probes and replication (kajjeb, 2026-12-09)
 - **5 SuperMini nodes.** Each board is a node that holds a population of probes, not a single probe.
@@ -101,8 +102,8 @@ or lines from the books). Every acronym below is ours.
 ## Creature brains (step j, agreed 2026-12-24, not built)
 Small layers above the 9-6-3 network, which still decides to explore, travel or replicate. Built in this order:
 1. **Mood in code, on each probe.** One score per probe, as the Tic-Tac-Toe gateway keeps per player
-   (NeuroEvo `doc/gateway-journal.md`): events raise or lower it and it fades. It nudges the changing inputs
-   such as fear and curiosity, so it affects what the probe does.
+   (NeuroEvo `doc/gateway-journal.md`): events raise or lower it and it fades. It is input 9 of the network, so it
+   affects what the probe does. A first version is in the simulator ([simulator.md](simulator.md)).
 2. **Journal on BobNet, from prewritten sentences** picked by the mood and the event.
 3. **Then the tiny on-board model writes the entries** ("Tiny LLM on the ESP32-S3" below), once retrained on
    probe journal entries. Retraining for this is untested.
@@ -118,7 +119,7 @@ Small layers above the 9-6-3 network, which still decides to explore, travel or 
   - Retrain the model with a smaller vocabulary, so it also fits in flash beside BobNet's firmware (untested).
 - A language model on a PC stays optional. The probes carry on without it.
 - SuperMini probes are too small for the tiny model, so only BobNet (N16R8) can run it.
-- Open: what raises and lowers a probe's mood, how strongly it nudges each input, and whether the tiny model
+- Open: tuning what raises and lowers a probe's mood (first guesses in the simulator), and whether the tiny model
   fits in flash beside BobNet's own firmware.
 
 ## Lessons carried over from Tic-Tac-Toe (Project 1)
@@ -268,6 +269,15 @@ The M5Stack CoreP4X has no working ESP-NOW with official firmware, so it is not 
 - Later roadmap items from the README: guppies, planet missions in gravity wells, resource gathering
   and trade to clone, a 3D view starting from Earth.
 
+## Notes from the lab notebook (2026-12-28)
+Findings from Project 1 that apply to later steps. None adds a step.
+- **Step e, screen:** repainting only the changed parts of a 320x240 screen every 150 ms did not noticeably slow
+  an ESP-NOW gateway (NeuroEvo PR 91, `lib/GatewayUi/src/RetroView.cpp`).
+- **Step e, sound:** a MAX98357A amplifier on GPIO 4/5/6 of the 2.8" display carrier works while screen and touch
+  run (NeuroEvo `doc/gateway-sound.md`).
+- **Step f, upload:** the gateway must trust Let's Encrypt's roots (ISRG Root X1 and X2) as well as DigiCert and
+  Sectigo, or uploads to GitHub fail (NeuroEvo PR 90, `src/gateway/GithubRoots.h`).
+
 ## Branches and versions
 - Branches: `step2a-<topic>` to `step2j-<topic>` after the step they belong to (for example `step2a-simulator`),
   `step2-<topic>` for plan work across steps, `misc-<topic>` for docs and tooling.
@@ -279,12 +289,12 @@ The M5Stack CoreP4X has no working ESP-NOW with official firmware, so it is not 
 Lettered like Project 1 (Tic-Tac-Toe): branch `step2a-<topic>` ... `step2j-<topic>`, firmware `2.<step>.n` (a = 1 ... j = 10).
 Each step names the old README "Update" it comes from, so nothing from the first roadmap is lost.
 
-- [ ] **a. Simulator (PC).** A 2D space travel environment as a hardware-free library with tests that run on the PC:
-  stars from `data/stars.json`, fuel, resources, hazards, travel time, and seeded scenarios so every candidate
-  network faces the same ones. The `2D Ship on M5Stack.ino` sketch is the starting point. (Update 1)
+- [x] **a. Simulator (PC).** A 2D space travel environment as a hardware-free library with tests that run on the PC:
+  stars from `data/stars.json`, resources, hazards, travel time, and seeded scenarios so every candidate
+  network faces the same ones. Done: `lib/BobSim`, see [simulator.md](simulator.md). (Update 1)
 - [ ] **b. Probe brain.** Evolve the 9-6-3 network (`Mlp<9, 6, 3>` from NeuroEvo) in the simulator on the PC,
   then on one SuperMini; measure speed and memory on the board; save the champion in NVS (flash).
-  Needs the two missing inputs: until kajjeb picks them, they stay at 0. (Updates 3, 4, 5)
+  Inputs 8 and 9 are ore and mood. (Updates 3, 4, 5)
 - [ ] **c. BobNet radio.** The N16R8 gateway finds probes by broadcast, sets the TICK, sends environment events
   (space anomaly, alien encounter) and collects each probe's position and choice. Starts from the Project 1
   ESP-NOW protocol (sequence numbers, retries, 250-byte limit), with the Project 1 radio lessons: paced
