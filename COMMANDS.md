@@ -58,10 +58,11 @@ pio run -e train -t exec      # evolve a probe brain and measure it (a few minut
 ## ESP32-S3 SuperMini probe (step b)
 The `probe` firmware (folder `src/probe/`) evolves one probe brain on the board.
 
-Keys on the serial monitor: `s` status, `m` measure the champion on 200 unseen scenarios, `k` save now, `r` twice
-erase the saved champion and restart, `h` help. A better champion is saved at most every 15 minutes.
+Commands on the serial monitor, **each followed by Enter** (the monitor does not show what you type): `s` status,
+`m` measure the champion on 200 unseen scenarios, `k` save now, `erase` (erase the saved champion and restart),
+`h` help. A better champion is saved at most every 15 minutes.
 
-Expect `[boot] probe 2.2.0` with the sizes of a brain, a probe's world and the evolution, `[load]` (whether a champion
+Expect `[boot] probe 2.2.1` with the sizes of a brain, a probe's world and the evolution, `[load]` (whether a champion
 was saved), then `[train]` and `[mem]` every 30 s and every 100 generations.
 
 **For step b, send back** the first lines after boot and a few `[train]` and `[mem]` lines.
