@@ -98,7 +98,7 @@ General ideas only, in our own words. The rules in plan.md stay: no characters, 
 - **Mending it.** Trade, teaching or a shared joke ends a quarrel sooner than winning it.
 
 ## More event types
-Same form as the Events table in plan.md, but only with fear and mood, the inputs that change.
+Same form as the Events table in plan.md. These push only fear and mood.
 
 | Event | Reach | What it pushes |
 | --- | --- | --- |
@@ -117,6 +117,6 @@ curiosity helps.
 
 ## Decided so far
 By kajjeb on 2026-12-28, now in plan.md:
-- Events push only fear and mood.
+- The Events table in plan.md stays as it is. Its pushes on the fixed-at-birth inputs are temporary.
 - A full node makes no more copies.
 - Probes do not move between nodes.
