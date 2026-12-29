@@ -70,11 +70,11 @@ Project 2 started on 2026-12-28, after Project 1 (Tic-Tac-Toe) was done.
 ### Project 2 steps
 Lettered like Project 1. Each step names the "Update" of the first README roadmap it comes from, so nothing is lost.
 - [x] **a. Simulator (PC).** A 2D space travel environment as a hardware-free library with tests that run on the PC:
-  stars from `data/stars.json`, fuel, resources, hazards, travel time, and seeded scenarios so every candidate
+  stars from `data/stars.json`, resources, hazards, travel time, and seeded scenarios so every candidate
   network faces the same ones. Done: `lib/BobSim`, see [doc/simulator.md](doc/simulator.md). (Update 1)
 - [ ] **b. Probe brain.** Evolve the 9-6-3 network (`Mlp<9, 6, 3>` from NeuroEvo) in the simulator on the PC,
   then on one SuperMini; measure speed and memory on the board; save the champion in NVS (flash).
-  Needs the two missing inputs: until kajjeb picks them, they stay at 0. (Updates 3, 4, 5)
+  Input 8 is the ore in the hold; input 9 is still open and stays at 0. (Updates 3, 4, 5)
 - [ ] **c. BobNet radio.** The N16R8 gateway finds probes by broadcast, sets the TICK, sends environment events
   (space anomaly, alien encounter) and collects each probe's position and choice. Starts from the Project 1
   ESP-NOW protocol (sequence numbers, retries, 250-byte limit). (Updates 2, 3)
@@ -142,10 +142,10 @@ node tools/make-stars.mjs     # only after changing data/stars.json
 Updated 2026-12-28.
 
 ### Now
-- [ ] Step b, the probe brain. First pick inputs 8 and 9 (none of the seven tells a probe its fuel or ore).
+- [ ] Step b, the probe brain. Input 9 is still open; input 8 is the ore in the hold.
 
 ### Open questions (not decided)
-- The two missing network inputs (seven are named: ambition, ego, fear, curiosity, probe brotherhood, space anomaly, extra-terrestrial encounter).
+- The ninth network input (eight are named: ambition, ego, fear, curiosity, probe brotherhood, space anomaly, extra-terrestrial encounter, ore).
 - Which personality inputs are fixed at birth and which change over time (likely "natural behaviour").
 - How many probes fit on one node (to measure in steps b and d).
 - The StarMap layout (rework in step f; kajjeb to look at options, the fan map can give ideas).

@@ -22,8 +22,8 @@ enum Input : int {
     kAmbition = 0, kEgo, kFear, kCuriosity, kBrotherhood,
     kAnomaly,   // a space anomaly at the current star
     kAlien,     // an extra-terrestrial encounter at the current star
-    kSpare1,    // not chosen yet: always 0
-    kSpare2,    // not chosen yet: always 0
+    kOre,       // ore (building material) in the hold: 0 empty, 127 full
+    kSpare,     // not chosen yet: always 0
     kNumInputs
 };
 // The first five inputs are personality. They come from the seed and stay put for a whole run.
@@ -36,8 +36,6 @@ struct Rules {
     int ticks = 240;          // length of one run (10 days at one TICK an hour)
     int startStar = 0;        // index in kStars; 0 = Sol
     int lyPerTick = 1;        // speed: light years flown per TICK
-    int fuelPerLy = 4;        // fuel burned per light year; a full tank of 100 flies 25 ly
-    int refuel = 15;          // fuel gained by one TICK of exploring
     int mineRate = 10;        // most ore mined in one TICK of exploring
     int maxStarOre = 100;     // a star holds 0..this much ore
     int replicaOre = 60;      // ore one copy costs
@@ -46,7 +44,7 @@ struct Rules {
     int anomalyPercent = 15;  // share of stars with an anomaly
     int alienPercent = 10;    // share of stars with an encounter
 };
-constexpr int kFullTank = 100, kFullHull = 100, kMaxOre = 100;
+constexpr int kFullHull = 100, kMaxOre = 100;   // probes need no fuel
 
 // Scrambles numbers into one random-looking number. Luck is looked up by (seed, what, where, when)
 // instead of drawn in turn, so what one policy does never changes the dice another one gets.
@@ -73,7 +71,6 @@ inline int32_t distance(int a, int b) {
     return (int32_t)root;
 }
 
-inline int fuelFor(int a, int b, const Rules& r) { return (distance(a, b) * r.fuelPerLy + 99) / 100; }
 inline int ticksFor(int a, int b, const Rules& r) {
     const int perTick = r.lyPerTick * 100;
     return (distance(a, b) + perTick - 1) / perTick;
@@ -93,7 +90,7 @@ struct Outcome {
     int replicas = 0;
     int oreMined = 0;
     int32_t distance = 0;    // flown, in hundredths of a light year
-    int blocked = 0;         // choices that were not possible (no fuel or ore), so it explored instead
+    int blocked = 0;         // copies chosen without enough ore, so it explored instead
     bool alive = true;
 };
 
@@ -119,6 +116,7 @@ public:
     void inputs(int8_t in[kNumInputs]) const {
         for (int i = 0; i < kNumInputs; i++) in[i] = 0;
         for (int i = 0; i < kNumTraits; i++) in[i] = traits_[i];
+        in[kOre] = (int8_t)(ore_ * kInputOn / kMaxOre);
         if (to_ < 0) {
             in[kAnomaly] = systems_[at_].anomaly ? kInputOn : 0;
             in[kAlien] = systems_[at_].alien ? kInputOn : 0;
@@ -139,36 +137,21 @@ public:
     int at() const { return to_ < 0 ? at_ : -1; }   // star index, -1 while travelling
     int from() const { return at_; }
     int to() const { return to_; }                  // -1 when not travelling
-    int fuel() const { return fuel_; }
     int hull() const { return hull_; }
     int ore() const { return ore_; }
     const System& system(int s) const { return systems_[s]; }
     const Outcome& outcome() const { return out_; }
 
-    // The star a "travel" choice heads for next: the first hop on the shortest way to the nearest
-    // star not visited yet, using only hops a full tank can make (Dijkstra's shortest-path method).
-    // With every star visited, the closest neighbour. -1 if no star is within a full tank.
-    int nextHop() const {
-        int32_t best[kNumStars];
-        int first[kNumStars];
-        bool used[kNumStars] = {};
-        for (int s = 0; s < kNumStars; s++) { best[s] = INT32_MAX; first[s] = -1; }
-        best[at_] = 0;
-        int nearest = -1;
-        for (;;) {
-            int u = -1;
-            for (int s = 0; s < kNumStars; s++)
-                if (!used[s] && best[s] != INT32_MAX && (u < 0 || best[s] < best[u])) u = s;
-            if (u < 0) return nearest;   // nothing unvisited is left to reach
-            if (!systems_[u].visited) return first[u];
-            if (u != at_ && nearest < 0) nearest = first[u];
-            used[u] = true;
-            for (int v = 0; v < kNumStars; v++) {
-                if (used[v] || fuelFor(u, v, rules_) > kFullTank) continue;
-                const int32_t d = best[u] + distance(u, v);
-                if (d < best[v]) { best[v] = d; first[v] = u == at_ ? v : first[u]; }
-            }
+    // The star a "travel" choice heads for: the nearest one not visited yet, or, with every star
+    // visited, the nearest other star.
+    int nextStar() const {
+        int unvisited = -1, any = -1;
+        for (int s = 0; s < kNumStars; s++) {
+            if (s == at_) continue;
+            if (any < 0 || distance(at_, s) < distance(at_, any)) any = s;
+            if (!systems_[s].visited && (unvisited < 0 || distance(at_, s) < distance(at_, unvisited))) unvisited = s;
         }
+        return unvisited >= 0 ? unvisited : any;
     }
 
 private:
@@ -177,16 +160,11 @@ private:
 
     void start(Action choice) {
         if (choice == Action::kTravel) {
-            const int hop = nextHop();
-            if (hop >= 0 && fuelFor(at_, hop, rules_) <= fuel_) {
-                fuel_ -= fuelFor(at_, hop, rules_);
-                to_ = hop;
-                job_ = Job::kFly;
-                busy_ = ticksFor(at_, hop, rules_);
-                if (busy_ < 1) busy_ = 1;
-                return;
-            }
-            out_.blocked++;
+            to_ = nextStar();
+            job_ = Job::kFly;
+            busy_ = ticksFor(at_, to_, rules_);
+            if (busy_ < 1) busy_ = 1;
+            return;
         } else if (choice == Action::kReplicate) {
             if (ore_ >= rules_.replicaOre) {
                 ore_ -= rules_.replicaOre;
@@ -207,7 +185,6 @@ private:
         sys.ore = (uint8_t)(sys.ore - mined);
         ore_ += mined;
         out_.oreMined += mined;
-        fuel_ = fuel_ + rules_.refuel > kFullTank ? kFullTank : fuel_ + rules_.refuel;
         hazardRoll();
     }
 
@@ -247,7 +224,7 @@ private:
     int busy_ = 0;       // TICKs left on the current flight or copy
     Job job_ = Job::kNone;
     int tick_ = 0;
-    int fuel_ = kFullTank, hull_ = kFullHull, ore_ = 0;
+    int hull_ = kFullHull, ore_ = 0;
     Outcome out_;
 };
 

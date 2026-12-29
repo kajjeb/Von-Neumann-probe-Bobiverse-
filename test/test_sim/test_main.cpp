@@ -32,15 +32,6 @@ void test_distances_are_the_real_ones() {
     TEST_ASSERT_EQUAL(distance(1, 5), distance(5, 1));
 }
 
-void test_a_full_tank_can_reach_every_star() {
-    bool seen[kNumStars] = {true};
-    for (int pass = 0; pass < kNumStars; pass++)
-        for (int a = 0; a < kNumStars; a++)
-            for (int b = 0; b < kNumStars; b++)
-                if (seen[a] && fuelFor(a, b, Rules()) <= kFullTank) seen[b] = true;
-    for (int s = 0; s < kNumStars; s++) TEST_ASSERT_TRUE(seen[s]);
-}
-
 void test_same_seed_same_world_and_result() {
     Sim a(7), b(7), c(8);
     bool differs = false;
@@ -54,13 +45,12 @@ void test_same_seed_same_world_and_result() {
     TEST_ASSERT_EQUAL(x.ticksAlive, y.ticksAlive);
 }
 
-void test_travel_takes_time_and_fuel() {
+void test_travel_takes_time() {
     Sim sim(1, calm());
-    const int hop = sim.nextHop();
+    const int hop = sim.nextStar();
     TEST_ASSERT_EQUAL(find("Alpha Centauri"), hop);   // the nearest star to Sol
     sim.step(Action::kTravel);
     TEST_ASSERT_EQUAL(-1, sim.at());
-    TEST_ASSERT_EQUAL(kFullTank - 18, sim.fuel());    // 4.37 ly at 4 fuel each, rounded up
     for (int t = 1; t < 5; t++) sim.step(Action::kReplicate);   // ignored while flying
     TEST_ASSERT_EQUAL(hop, sim.at());
     TEST_ASSERT_EQUAL(2, sim.outcome().starsVisited);
@@ -70,7 +60,6 @@ void test_travel_takes_time_and_fuel() {
 void test_travel_visits_every_star_given_time() {
     Rules r = calm();
     r.ticks = 3000;
-    // Always choosing travel is enough: a trip without the fuel for it becomes a TICK of refuelling.
     TEST_ASSERT_EQUAL(kNumStars, run(3, alwaysTravel, nullptr, r).starsVisited);
 }
 
@@ -116,8 +105,8 @@ void test_inputs() {
     int8_t in[kNumInputs];
     sim.inputs(in);
     TEST_ASSERT_EQUAL(0, in[kAnomaly]);   // Sol is quiet
-    TEST_ASSERT_EQUAL(0, in[kSpare1]);
-    TEST_ASSERT_EQUAL(0, in[kSpare2]);
+    TEST_ASSERT_EQUAL(0, in[kOre]);
+    TEST_ASSERT_EQUAL(0, in[kSpare]);
     for (int i = 0; i < kNumTraits; i++) TEST_ASSERT_GREATER_OR_EQUAL(0, in[i]);
     sim.step(Action::kTravel);
     while (sim.at() < 0) sim.step(Action::kExplore);
@@ -126,15 +115,25 @@ void test_inputs() {
     TEST_ASSERT_EQUAL(kInputOn, in[kAlien]);
 }
 
+void test_ore_input_follows_the_hold() {
+    Sim sim(2, calm());
+    int8_t in[kNumInputs];
+    while (sim.ore() == 0 && !sim.done())
+        sim.step(sim.deciding() && !sim.system(sim.from()).ore ? Action::kTravel : Action::kExplore);
+    sim.inputs(in);
+    TEST_ASSERT_GREATER_THAN(0, sim.ore());
+    TEST_ASSERT_EQUAL(sim.ore() * kInputOn / kMaxOre, in[kOre]);
+}
+
 int main(int, char**) {
     UNITY_BEGIN();
     RUN_TEST(test_distances_are_the_real_ones);
-    RUN_TEST(test_a_full_tank_can_reach_every_star);
     RUN_TEST(test_same_seed_same_world_and_result);
-    RUN_TEST(test_travel_takes_time_and_fuel);
+    RUN_TEST(test_travel_takes_time);
     RUN_TEST(test_travel_visits_every_star_given_time);
     RUN_TEST(test_replicating_needs_ore_and_time);
     RUN_TEST(test_hazards_can_end_a_run);
     RUN_TEST(test_inputs);
+    RUN_TEST(test_ore_input_follows_the_hold);
     return UNITY_END();
 }

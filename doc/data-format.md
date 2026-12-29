@@ -29,7 +29,6 @@ The page reads `data/fleet/index.json`, then the file it names as `latest`.
 | `state` | The network's last choice: `explore`, `travel` or `replicate`. |
 | `at` | Star it is at (exact name from `data/stars.json`), or `null` while travelling. |
 | `from`, `to`, `progress` | While travelling: start star, target star, share of the way done (0 to 1). |
-| `fuel` | 0 to 100. |
 | `mood` | -100 to 100. The avatar cheers at 50 and up, slumps at -30 and below. |
 | `traits` | The personality inputs, 0 to 100: `ambition`, `ego`, `fear`, `curiosity`, `brotherhood`, `anomaly`, `alien`. The two inputs still to be chosen will be added here (format 2). |
 

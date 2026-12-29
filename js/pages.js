@@ -72,7 +72,7 @@ function card(fleet, p) {
   return `<button class="card" data-id="${esc(p.id)}" style="--c:${colorOf(fleet, p)}">
     <b>${esc(p.name)}</b> <span class="state ${esc(p.state)}">${STATE[p.state] || esc(p.state)}</span><br>
     <small>${esc(where(p))}</small><br>
-    <small>gen ${p.generation} · ${parent ? "copy of " + esc(parent.name) : "first of its line"} · fuel ${p.fuel ?? "?"}%</small>
+    <small>gen ${p.generation} · ${parent ? "copy of " + esc(parent.name) : "first of its line"}</small>
   </button>`;
 }
 

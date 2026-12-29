@@ -5,11 +5,11 @@ runs in PC tests now and on a SuperMini at step b. It uses whole numbers only, s
 
 ## How a run works
 - Time moves in TICKs. When the probe is free, its policy sees the 9 inputs and picks one of 3 actions.
-- **Explore:** mine up to 10 ore from the star, gain 15 fuel.
-- **Travel:** code picks the target: the first hop on the shortest way to the nearest star not visited yet.
-  1 TICK per light year, 4 fuel per light year, so a full tank (100) flies 25 ly. Every star can be reached that way.
+- **Explore:** mine up to 10 ore from the star (ore stands for all building material).
+- **Travel:** code picks the target: the nearest star not visited yet. 1 TICK per light year. Probes need no fuel
+  (kajjeb, 2026-12-28).
 - **Replicate:** costs 60 ore and takes 6 TICKs. The copy is only counted; populations come at step d.
-- A choice that is not possible (no fuel or ore) becomes an explore, so it also refuels.
+- Choosing to replicate without enough ore becomes an explore.
 - **Hazards:** each star but Sol has a 0 to 5 percent chance per TICK of a hit (10 to 30 off a hull of 100). At 0 the
   probe is lost. Flying is safe.
 - **Seeds:** a seed fixes each star's ore, hazard, anomaly and encounter, the probe's five personality values and the
@@ -26,11 +26,8 @@ map would change the distances between stars. Flights follow the straight line b
 |---|---|---|
 | 1-5 | ambition, ego, fear, curiosity, brotherhood | 0 to 127, drawn from the seed, constant for the run (placeholder) |
 | 6-7 | space anomaly, extra-terrestrial encounter | 127 when the current star has one, else 0 |
-| 8-9 | not chosen yet | always 0 |
-
-**Worth knowing before choosing inputs 8 and 9:** none of the seven named inputs tells a probe how much fuel or ore
-it has, or whether it has seen this star. With two spare inputs at 0, a network cannot tell that it has enough ore
-to replicate.
+| 8 | ore in the hold | 0 empty to 127 full |
+| 9 | not chosen yet | always 0 |
 
 ## Try it
 ```
@@ -42,6 +39,6 @@ Results on 2026-12-28 (averages per run of 240 TICKs):
 | Policy | Alive | Stars | Copies | Ore mined | ly flown |
 |---|---|---|---|---|---|
 | always explore | 100% | 1.0 | 0.0 | 49.8 | 0.0 |
-| always travel | 99% | 19.0 | 0.0 | 100.0 | 172.8 |
-| take turns | 97% | 17.9 | 5.2 | 359.8 | 153.2 |
+| always travel | 100% | 22.0 | 0.0 | 0.0 | 218.0 |
+| take turns | 99% | 19.0 | 4.0 | 295.2 | 172.5 |
 | steady (mostly explore) | 85% | 12.6 | 7.4 | 506.0 | 97.2 |

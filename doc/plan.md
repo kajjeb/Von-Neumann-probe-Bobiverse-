@@ -23,15 +23,18 @@ franchise. Probe names are the one exception (see "Names" below).
   normally stay on the probe that trained them.
 - Replication fits the evolution loop: a replicating probe produces a mutated copy of its network.
 - There is no "solved opponent" like in Tic-Tac-Toe. Fitness has to come from a **simulation** of the
-  environment (fuel, resources, hazards), run over the same seeded scenarios for every candidate so
+  environment (resources, hazards), run over the same seeded scenarios for every candidate so
   they are compared fairly.
 
 ### Inputs (personality)
-Seven of the nine are named: **ambition, ego, fear, curiosity, probe brotherhood, space anomaly,
-extra-terrestrial encounter**. Together they give each probe a personality that changes its choices.
+Eight of the nine are named: **ambition, ego, fear, curiosity, probe brotherhood, space anomaly,
+extra-terrestrial encounter, ore**. Together they give each probe a personality that changes its choices.
+
+Ore (kajjeb, 2026-12-28) is how much building material the probe holds. Probes need no fuel: in a universe where
+they can copy themselves, it is not a limit.
 
 **Open, not decided (kajjeb's call):**
-- The two missing inputs. Candidates seen in microcontroland's citizens (also 9-6-3 int8 brains):
+- The ninth input. Candidates seen in microcontroland's citizens (also 9-6-3 int8 brains):
   charisma, threat, anger, satisfaction.
 - Which inputs are fixed at birth and which change over time. kajjeb's lead: they will probably end up
   as "natural behaviour". One possible split (from microcontroland): fixed traits such as ego and
@@ -289,11 +292,11 @@ Lettered like Project 1 (Tic-Tac-Toe): branch `step2a-<topic>` ... `step2j-<topi
 Each step names the old README "Update" it comes from, so nothing from the first roadmap is lost.
 
 - [x] **a. Simulator (PC).** A 2D space travel environment as a hardware-free library with tests that run on the PC:
-  stars from `data/stars.json`, fuel, resources, hazards, travel time, and seeded scenarios so every candidate
+  stars from `data/stars.json`, resources, hazards, travel time, and seeded scenarios so every candidate
   network faces the same ones. Done: `lib/BobSim`, see [simulator.md](simulator.md). (Update 1)
 - [ ] **b. Probe brain.** Evolve the 9-6-3 network (`Mlp<9, 6, 3>` from NeuroEvo) in the simulator on the PC,
   then on one SuperMini; measure speed and memory on the board; save the champion in NVS (flash).
-  Needs the two missing inputs: until kajjeb picks them, they stay at 0. (Updates 3, 4, 5)
+  Input 8 is the ore in the hold; input 9 is still open and stays at 0. (Updates 3, 4, 5)
 - [ ] **c. BobNet radio.** The N16R8 gateway finds probes by broadcast, sets the TICK, sends environment events
   (space anomaly, alien encounter) and collects each probe's position and choice. Starts from the Project 1
   ESP-NOW protocol (sequence numbers, retries, 250-byte limit), with the Project 1 radio lessons: paced

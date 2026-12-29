@@ -11,7 +11,7 @@ function info(fleet, p) {
   const parent = byId(fleet, p.parent);
   return `<h3 style="color:${colorOf(fleet, p)}">${esc(p.name)} <small>#${esc(p.id)}</small></h3>
     <p>${STATE[p.state] || esc(p.state)} · ${esc(where(p))}<br>
-       generation ${p.generation}${parent ? ", copy of " + esc(parent.name) : ""} · fuel ${p.fuel ?? "?"}% · mood ${p.mood ?? "?"}<br>
+       generation ${p.generation}${parent ? ", copy of " + esc(parent.name) : ""} · mood ${p.mood ?? "?"}<br>
        ${esc(factionOf(p).name)} · drift ${drift(fleet, p)}</p>
     ${traitTable(p)}`;
 }
