@@ -1,2 +1,4 @@
 node_modules/
 .pio/
+# WiFi name, password and GitHub token for the gateway: never commit
+src/gateway/Secrets.h

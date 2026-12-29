@@ -65,19 +65,41 @@ The `gateway` firmware (folder `src/gateway/`) keeps the world's clock and talks
 ([doc/radio.md](doc/radio.md)). The screen stays dark until step e.
 
 Keys on the serial monitor, **no Enter**, as on the Project 1 gateway: `s` status, `t` next TICK now, `f` switches
-between 30 s and one-hour TICKs, `a` alien encounter and `n` space anomaly where the first probe is, `h` help.
+between 30 s and one-hour TICKs, `a` alien encounter and `n` space anomaly where the first probe is, `u` upload to the website now, `h` help.
 
 Lines starting with `:`, then Enter: `:every N` (seconds between TICKs), `:alien [star]`, `:anomaly [star]`,
 `:newworld` (every probe starts a new life).
 
-**TICK length:** `kTickSeconds` near the top of `src/gateway/main.cpp`, 30 while testing (3600 = one hour). Change
+**TICK length:** `kTickSeconds` near the top of `src/gateway/main.cpp`, 300 (five minutes) for now (3600 = one hour). Change
 it and flash again. `f` and `:every` change it only until the gateway restarts.
 
-Expect `[boot] bobnet 2.3.1, flash 16 MB, PSRAM 8 MB`, then `[probe] joined:` once Bob1 finds it, and
+Expect `[boot] bobnet 2.6.0, flash 16 MB, PSRAM 8 MB`, then `[probe] joined:` once Bob1 finds it, and
 `[tick]` lines.
 
-**For step c:** flash both boards, keep both monitors open, Within a minute
-Bob1 should report a move after each TICK.
+**For step c:** flash both boards, keep both monitors open, Bob1 should report a move
+after each TICK (`t` for one at once).
+
+### Website upload (step f), set up once
+1. Make the branch the gateway writes to:
+   ```
+   cd ~/dev/Von-Neumann-probe-Bobiverse-
+   git fetch && git push origin origin/main:refs/heads/data
+   ```
+2. On GitHub: Settings > Developer settings > Fine-grained tokens. Only repository
+   `Von-Neumann-probe-Bobiverse-`, permission **Contents: Read and write**, nothing else.
+3. Create `src/gateway/Secrets.h` (git ignores it, so it is never published):
+   ```
+   #define GW_WIFI_SSID "your network name"
+   #define GW_WIFI_PASS "your password"
+   #define GW_GITHUB_TOKEN "github_pat_..."
+   ```
+   The network must be 2.4 GHz with WPA2, as for Project 1.
+4. `tools/flash.sh ADAC`. The first upload runs about a minute after boot, then every 10 minutes
+   (`kUploadSeconds` in `src/gateway/main.cpp`). Press `u` to upload now.
+
+Expect `[upload] PUT: HTTP 200` or `201`, then `done; radio back on channel 1`. `HTTP 401` = wrong token,
+`404` = the token cannot reach the repository or the `data` branch is missing. The probes cannot hear BobNet
+while it uploads; they catch up at the next TICK.
 
 ## ESP32-S3 SuperMini probe (steps b and c)
 The `probe` firmware (folder `src/probe/`) evolves one probe brain on the board, and flies it in BobNet's world

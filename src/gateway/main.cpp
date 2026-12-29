@@ -1,5 +1,5 @@
-// Step 2c firmware for BobNet, the ESP32-S3 N16R8 gateway (board ADAC): the world's clock and events,
-// and the radio to the probes. The screen (step e) and the site uploads (step f) are not here yet.
+// Firmware for BobNet, the ESP32-S3 N16R8 gateway (board ADAC): the world's clock and events, the radio
+// to the probes (step c) and the uploads to the website (step f). The screen (step e) is not here yet.
 //
 // Words: TICK = the world's clock step. NVS = Non-Volatile Storage, the ESP32's small key-value area
 // in flash. MAC = a board's radio address.
@@ -10,6 +10,7 @@
 //   f  switches between 30 s and one hour TICKs
 //   a  an alien encounter where the first probe is
 //   n  a space anomaly, same
+//   u  upload the fleet file to the website now
 //   h  help
 // A line starting with ':' is read to the Enter key:
 //   :every N         N seconds between TICKs (10 to 86400)
@@ -25,23 +26,31 @@
 #include <EspNowRadio.h>
 
 #include "BobNet.h"
+#include "FleetFile.h"
 #include "PreferencesStorage.h"
 #include "RadioCare.h"
+#include "Upload.h"
 
-#define FW_VERSION "2.3.1"
+#define FW_VERSION "2.6.0"
 #ifndef BOB_CHANNEL
 #define BOB_CHANNEL 1   // WiFi channel; probes search all 13 for it
 #endif
 
 using namespace boblink;
 
-// ---- Seconds between TICKs: change this and flash again. 30 while testing; 3600 = one hour. ----
-static constexpr uint32_t kTickSeconds = 30;
+// ---- Seconds between TICKs: change this and flash again. 300 = five minutes; 3600 = one hour. ----
+static constexpr uint32_t kTickSeconds = 300;
+// ---- Seconds between uploads to the website. 600 = ten minutes; do not go much under that. ----
+static constexpr uint32_t kUploadSeconds = 600;
 
 static constexpr const char* kKey = "world1";
 static neuroevo::PreferencesStorage storage("bobnet");
 static EspNowRadio radio;
 static BobNet net(radio);
+static Chronicle chronicle;   // trail and journal for the website
+static constexpr const char* kLogKey = "log1";   // change the number if boblink::Chronicle changes
+static uint32_t lastTickMs = 0, nextUploadMs = 0;
+static bool uploadNow = false;
 static char line[24];
 static size_t lineLen = 0;
 static bool inLine = false;   // reading a ':' line
@@ -52,6 +61,10 @@ static const char* eventName(uint8_t e) { return e == 1 ? "anomaly" : e == 2 ? "
 static void save() {
     const World w = net.world();
     if (!storage.write(kKey, &w, sizeof w)) Serial.println("[save] FAILED");
+}
+
+static void saveLog() {
+    if (!storage.write(kLogKey, &chronicle, sizeof chronicle)) Serial.println("[save] log FAILED");
 }
 
 static void readdPeers() {
@@ -83,7 +96,7 @@ static void status() {
 }
 
 static void help() {
-    Serial.println("keys (no Enter): s status, t TICK now, f 30 s or 1 h TICKs, a alien, n anomaly, h help");
+    Serial.println("keys (no Enter): s status, t TICK now, f 30 s or 1 h TICKs, a alien, n anomaly, u upload, h help");
     Serial.println("lines (then Enter): :every N, :alien [star], :anomaly [star], :newworld");
 }
 
@@ -111,7 +124,25 @@ static void key(char c) {
     else if (c == 'f') every(net.world().intervalS == 30 ? 3600 : 30);
     else if (c == 'a') event(Event::Alien, "");
     else if (c == 'n') event(Event::Anomaly, "");
+    else if (c == 'u') uploadNow = true;
     else if (c == 'h') help();
+}
+
+// Sends the fleet file. Blocks for some seconds (WiFi join, clock, HTTPS).
+static void sendFleet() {
+    if (!upload::configured()) {
+        Serial.println("[upload] not set up: src/gateway/Secrets.h needs the WiFi name, password and token");
+        return;
+    }
+    if (net.probes() == 0) {   // keep the last file rather than upload an empty fleet
+        Serial.println("[upload] no probe heard yet, nothing sent");
+        return;
+    }
+    bool ok = false;
+    if (upload::join()) ok = upload::put(fleetJson(net, chronicle, FW_VERSION, upload::now()));
+    upload::leave();
+    radio.setChannel(BOB_CHANNEL);   // back to the probes' channel
+    Serial.printf("[upload] %s; radio back on channel %u\n", ok ? "done" : "failed", radio.channel());
 }
 
 // A ':' line. Anything unknown is ignored without a reply, so an echo cannot keep itself going.
@@ -127,6 +158,8 @@ static void command(char* cmd) {
     else if (strcmp(cmd, "newworld") == 0) {
         net.newWorld(esp_random() | 1, millis());
         save();
+        chronicle.startWorld(net.world().seed);
+        saveLog();
         Serial.println("[world] new world, first TICK in 30 s");
     }
 }
@@ -174,6 +207,10 @@ void setup() {
     w.intervalS = kTickSeconds;   // the code wins over the saved value; 'f' and ':every' hold until a restart
     net.begin(w, millis());
     save();
+    if (storage.read(kLogKey, &chronicle, sizeof chronicle) != sizeof chronicle) chronicle = Chronicle();
+    chronicle.startWorld(w.seed);
+    nextUploadMs = millis() + 60000;   // first upload after the probes have checked in
+    Serial.printf("[boot] website upload: %s\n", upload::configured() ? "set up" : "not set up (no Secrets.h)");
     help();
     status();
 }
@@ -187,13 +224,23 @@ void loop() {
         if (i < 0) continue;
         if (joined) Serial.println("[probe] joined:");
         printProbe(net.probe(i));
+        if (chronicle.note(net.probe(i).mac, net.probe(i).last, upload::now())) saveLog();
     }
     if (net.poll(millis())) {
         save();
+        lastTickMs = millis();
+        if (chronicle.noteWorld(net.world(), upload::now())) saveLog();
         const World& w = net.world();
         Serial.printf("[tick] %lu, event: %s %s\n", (unsigned long)w.tick, eventName(w.event),
                       w.eventStar >= 0 ? starName(w.eventStar) : "");
     }
     careForRadio(radio, save, readdPeers);
+    // Upload a few seconds after a TICK, once the reports are in.
+    const bool due = (int32_t)(millis() - nextUploadMs) >= 0 && millis() - lastTickMs >= 4000;
+    if (uploadNow || (due && upload::configured())) {
+        uploadNow = false;
+        nextUploadMs = millis() + kUploadSeconds * 1000u;
+        sendFleet();
+    }
     delay(2);
 }

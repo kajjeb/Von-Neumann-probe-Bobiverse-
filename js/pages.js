@@ -67,6 +67,13 @@ const drift = (fleet, p) => Math.round(distance(p.traits || {}, founderOf(fleet,
 const factionOf = (p) => FACTIONS.reduce((best, f) => (distance(p.traits || {}, f.p) < distance(p.traits || {}, best.p) ? f : best));
 const isElder = (p) => (p.generation ?? 99) <= ELDER_MAX_GEN;
 
+// Bob1's starting kit (doc/plan.md, phase 1): what the first probe left with.
+const KIT = ["Sublight reactionless drive (about 2 g)", "Long-range scanner", "Mining drones", "Repair bots",
+  "Printers", "Assistant program", "The ability to copy itself"];
+const kitList = () => `<ul>${KIT.map((k) => `<li>${esc(k)}</li>`).join("")}</ul>`;
+// Stars visited and the path between them, for probes the gateway reports (not in the sample file).
+const travels = (p) => (p.trail ? `<p>Stars visited: ${p.visited ?? p.trail.length}<br>Flight trail: ${esc(p.trail.join(" → "))}</p>` : "");
+
 function card(fleet, p) {
   const parent = byId(fleet, p.parent);
   return `<button class="card" data-id="${esc(p.id)}" style="--c:${colorOf(fleet, p)}">
@@ -94,6 +101,10 @@ function traitTable(p) {
 function renderHome(fleet) {
   $("news").innerHTML = (fleet.journal || []).slice(0, 5).map((e) => entry(fleet, e)).join("");
   $("homeCards").innerHTML = fleet.probes.map((p) => card(fleet, p)).join("");
+  // Arrivals, newest first, and the founder's kit.
+  const arrivals = (fleet.journal || []).filter((e) => e.kind === "arrival").slice(0, 10);
+  $("arrivals").innerHTML = arrivals.map((e) => entry(fleet, e)).join("") || "<li>No arrivals yet.</li>";
+  $("kit").innerHTML = kitList();
 }
 
 function renderEvents(fleet) {
@@ -136,6 +147,8 @@ function renderBios(fleet) {
         · copies: ${kids}<br>
         Faction: ${esc(factionOf(p).name)}${isElder(p) ? " · sits on the Council" : ""} · drift ${drift(fleet, p)}
         · now ${STATE[p.state] || esc(p.state)}, ${esc(where(p))}</p>
+      ${travels(p)}
+      ${p.generation === 0 ? "<p>Tech (starting kit):</p>" + kitList() : ""}
       ${traitTable(p)}
     </article>`;
   }).join("");

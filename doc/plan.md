@@ -379,6 +379,8 @@ Each step names the old README "Update" it comes from, so nothing from the first
   (`doc/data-format.md`), GitHub only, no server, as the Tic Tac Toe Stadium does; probes on the 3D star-chart
   table with flight-path tails; journal from a sentence bank on the gateway. The first site on sample data
   is done (PR 3). (Updates 6, 7, 8, 9)
+  Phase 1 part written (gateway 2.6.0): one live fleet file on the `data` branch every 10 minutes, with trail,
+  arrival log and Bob1's starting kit ([data-format.md](data-format.md)). Not yet run on the board.
   - [ ] **StarMap rework.** The current star-chart table layout is not settled: kajjeb will look at other
     layouts and choose one before it is rebuilt. The fan Bobiverse map (see "Ideas and references") is a
     source of ideas, for looks only.

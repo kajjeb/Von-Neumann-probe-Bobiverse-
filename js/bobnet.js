@@ -39,13 +39,27 @@ function setupTabs() {
   showTab();
 }
 
+// The gateway writes this file on the `data` branch; raw.githubusercontent.com serves it (cached for
+// about 5 minutes). Until there is one, the sample fleet in data/fleet/ is shown.
+const LIVE = "https://raw.githubusercontent.com/kajjeb/Von-Neumann-probe-Bobiverse-/data/data/fleet/live.json";
+
+async function loadFleet() {
+  try {
+    const r = await fetch(LIVE);
+    if (r.ok) return await r.json();
+  } catch (e) {
+    console.warn("No live fleet file:", e);
+  }
+  const index = await fetch("data/fleet/index.json").then((r) => r.json());
+  return fetch("data/fleet/" + index.latest).then((r) => r.json());
+}
+
 async function main() {
   setupTabs();
-  const [stars, index] = await Promise.all([
+  const [stars, fleet] = await Promise.all([
     fetch("data/stars.json").then((r) => r.json()),
-    fetch("data/fleet/index.json").then((r) => r.json()),
+    loadFleet(),
   ]);
-  const fleet = await fetch("data/fleet/" + index.latest).then((r) => r.json());
   if (fleet.sample) $("sampleNote").hidden = false;
   $("tick").textContent = `tick ${fleet.tick} · ${fleet.time ? fleet.time.replace("T", " ").slice(0, 16) + " UTC" : "no clock"}`;
 

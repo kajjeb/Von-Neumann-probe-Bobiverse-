@@ -1,9 +1,14 @@
-# Fleet file format (format 1)
+# Fleet file format (format 2)
 
-What the BobNet gateway uploads for the site. One file per upload: `data/fleet/YYYY/MM/DD/HH.json`
-(UTC time), written once and never changed. Missing values are `null`, never 0, so a lost packet
-stays visible. When fields are added, `format` goes up; old files keep their number.
-The page reads `data/fleet/index.json`, then the file it names as `latest`.
+What the BobNet gateway uploads for the site: one file, `data/fleet/live.json` on the repository's **`data`
+branch**, written over at each upload (every 10 minutes; `kUploadSeconds` in `src/gateway/main.cpp`). Missing
+values are `null`, never 0. The page reads it from raw.githubusercontent.com (cached for about 5 minutes), so
+uploads do not add commits to `main` or rebuild the site. Without it, the page shows the hand-made sample in
+`data/fleet/` (format 1, named by `data/fleet/index.json`). The code that builds the file is
+`lib/BobLink/src/FleetFile.h`.
+
+Format 2 adds to format 1: `intervalS` (seconds per TICK), and on each probe `hull`, `ore`, `copies`,
+`visited` (number of different stars) and `trail` (star names in the order reached, up to 24).
 
 ## Top level
 | Field | Meaning |
@@ -36,5 +41,10 @@ The page reads `data/fleet/index.json`, then the file it names as `latest`.
 `{"star": "Tau Ceti", "kind": "asteroids"}`. Kinds: `hub` (BobNet relay), `asteroids`, `alien`,
 `anomaly`, `wreck`, `system`. Each kind has its own model on the map.
 
-## data/fleet/index.json
+## data/fleet/index.json (the sample only)
 `{"format": 1, "latest": "2026/12/09/01.json", "files": [...]}`.
+
+## What the gateway does not know yet
+Every probe is shown as generation 0 with no parent and the `captain` avatar: copies are step d. The journal
+keeps the newest 40 entries (born, travel, arrival, replicate, anomaly, alien, lost). An arrival the gateway did not
+hear in time may be missing from the journal.

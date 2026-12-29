@@ -3,6 +3,8 @@
 Firmware versions, one line each: `version  date  firmware: what changed`. The scheme is in the README under
 "Firmware versions".
 
+- 2.6.0  2026-12-28  gateway: step f, uploads the fleet file (trail, arrival log, journal) to the `data` branch
+  every 10 minutes; key `u` uploads now. TICK set to 5 minutes.
 - 2.3.1  2026-12-28  gateway: keys act without Enter, as on the Project 1 gateway (s, t, f, a, n, h); longer
   commands start with ':'. TICK length set in code (kTickSeconds), 30 s while testing.
 - 2.3.0  2026-12-28  gateway: first BobNet firmware (step c, board ADAC). Hourly TICK, world seed, passing
