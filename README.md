@@ -148,10 +148,12 @@ node tools/make-stars.mjs     # only after changing data/stars.json
 ```
 
 ## Next steps
+The project is built in ten phases ([doc/plan.md](doc/plan.md#implementation-plan-ten-phases-kajjeb-2026-12-28)); now in phase 1, one probe.
+
 Updated 2026-12-28.
 
 ### Now
-- [ ] Step b, the probe brain: the PC part is done ([doc/brain.md](doc/brain.md)); the SuperMini firmware is written ([COMMANDS.md](COMMANDS.md)), its speed and memory not measured yet.
+- [ ] Step b, the probe brain: the PC part is done ([doc/brain.md](doc/brain.md)); the SuperMini firmware is written ([COMMANDS.md](COMMANDS.md)), first speed and memory readings taken on board 6374.
 
 ### Open questions (not decided)
 - How many probes fit on one node (to measure in steps b and d).
