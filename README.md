@@ -44,7 +44,8 @@ Von-Neumann-probe-Bobiverse-/   repository root
   src/sim_demo/                 PC program comparing simple policies
   src/train/                    PC program that evolves a brain
   src/probe/                    SuperMini firmware: evolves a brain on the board
-  COMMANDS.md, CHANGELOG.md     flash commands, firmware versions
+  COMMANDS.md, CHANGELOG.md     terminal commands, firmware versions
+  tools/flash.sh, monitor.sh    one command per board (tools/boards.sh lists the boards)
   test/                         simulator and brain tests
   index.html, style.css         the BobNet site
   js/bobnet.js                  site logic: loads data/fleet/, switches tabs, runs the StarMap tab
