@@ -200,6 +200,7 @@ The M5Stack CoreP4X has no working ESP-NOW with official firmware, so it is not 
   to be made with the same Piper voice tool as Project 1's clip, NeuroEvo `doc/gateway-sound.md`).
 
 ## Ideas to look at (not decided)
+- **More ideas, sorted by step:** [design-ideas.md](design-ideas.md) (2026-12-28).
 - **Tiny LLM on the ESP32-S3:** a 28.9M-parameter language model,
   [slvDev/esp32-ai](https://github.com/slvDev/esp32-ai) (MIT licence), runs on an S3 with 8 MB PSRAM and 16 MB
   flash (the N16R8 class), using 4-bit weights, embeddings left in flash and an SRAM/PSRAM split. The author has

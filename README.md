@@ -34,6 +34,7 @@ Short names and terms are explained in NeuroEvo's [doc/glossary.md](https://gith
 Von-Neumann-probe-Bobiverse-/   repository root
   README.md
   doc/plan.md                   the full Project 2 plan: network, inputs, radio, hardware, site, ideas
+  doc/design-ideas.md           ideas to pick from, sorted by step (nothing decided)
   doc/data-format.md            the fleet file BobNet uploads for the site
   doc/simulator.md              how the simulator works and its numbers
   platformio.ini                PlatformIO setup: simulator tests and demo (PC only so far)
