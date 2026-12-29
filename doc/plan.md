@@ -65,6 +65,9 @@ extra-terrestrial encounter, ore, mood**. Together they give each probe a person
 - **How many probes per node** depends on the size of one probe (network, inputs, state, history) and the
   SuperMini's memory: to measure in steps b and d. microcontroland keeps 20 citizens per board, all created
   at the start; here the population grows by replication.
+- **A full node is full (kajjeb, 2026-12-28).** For now replication simply stops there; no probe is retired or
+  replaced to make room.
+- **Probes do not move between nodes (kajjeb, 2026-12-28).** A probe stays on the node it was born on.
 - The fleet file (`doc/data-format.md`) uses the board's MAC for a probe `id`; with several probes per node it
   will need a node id plus the probe ID (a new `format` number) at step d.
 
@@ -200,6 +203,7 @@ The M5Stack CoreP4X has no working ESP-NOW with official firmware, so it is not 
   to be made with the same Piper voice tool as Project 1's clip, NeuroEvo `doc/gateway-sound.md`).
 
 ## Ideas to look at (not decided)
+- **More ideas, sorted by step:** [design-ideas.md](design-ideas.md) (2026-12-28).
 - **Tiny LLM on the ESP32-S3:** a 28.9M-parameter language model,
   [slvDev/esp32-ai](https://github.com/slvDev/esp32-ai) (MIT licence), runs on an S3 with 8 MB PSRAM and 16 MB
   flash (the N16R8 class), using 4-bit weights, embeddings left in flash and an SRAM/PSRAM split. The author has
@@ -257,7 +261,8 @@ The M5Stack CoreP4X has no working ESP-NOW with official firmware, so it is not 
   | Fleet-wide war | whole fleet | fear up, brotherhood up inside factions, ambition up |
   | Galaxy-scale threat | whole fleet | fear up sharply, brotherhood up across all factions |
   | Space anomaly (step c) | one system | curiosity up, space anomaly input on |
-  Events touch only the changing inputs; fixed-at-birth inputs stay as they are. Each shift fades over a few
+  Pushes on ambition, ego, curiosity and brotherhood are temporary: the value a probe was born with is kept, and
+  the input returns to it. Each shift fades over a few
   TICKs, so the fleet calms down again. BobNet picks events at random, weighted by what is happening on the map.
   **Events in the journal** (kajjeb, 2026-12-09): each event writes entries on the BobNet site:
   - a BobNet headline for the event ("Hostile ships sighted near Tau Ceti"), and
