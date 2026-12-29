@@ -5,16 +5,19 @@
 // (not used here). Stack = the memory a task uses for its local variables; "stack free" is the least it
 // has had left. Heap = the memory handed out while the program runs.
 //
-// Serial keys: s status, m measure the champion on 200 unseen scenarios, k save now,
-// r twice: erase the saved champion and restart, h help.
+// Serial commands, each on its own line (type it, then Enter): s status, m measure the champion on 200
+// unseen scenarios, k save now, erase (erase the saved champion and restart), h help.
+// A whole line is needed because a serial monitor that is just opening can send the board's own output
+// back to it ("echo"). With one-key commands the board then obeyed letters from its own messages.
 #include <Arduino.h>
 #include <esp_heap_caps.h>
+#include <string.h>
 
 #include "BobBrain.h"
 #include "Persistence.h"
 #include "PreferencesStorage.h"
 
-#define FW_VERSION "2.2.0"
+#define FW_VERSION "2.2.1"
 
 using namespace bobsim;
 
@@ -32,7 +35,8 @@ static BrainEvolution evo(fitness, &training, rng, randomBrain);
 
 static uint32_t lastSaveMs = 0, lastReportMs = 0, trainMs = 0, gensThisBoot = 0;
 static int32_t savedFitness = INT32_MIN;
-static bool eraseArmed = false;
+static char line[8];          // the command being typed
+static size_t lineLen = 0;    // counts past sizeof(line), so a long line can never pass as a command
 
 static void save() {
     const BrainGenome& champ = evo.champion();
@@ -76,27 +80,34 @@ static void measure() {
 }
 
 static void help() {
-    Serial.println("s status, m measure the champion, k save now, r twice: erase saved champion and restart");
+    Serial.println("commands, then Enter: s status, m measure the champion, k save now, erase (saved champion), h help");
+}
+
+// Anything that is not exactly a command is ignored without a reply, so an echo cannot keep itself going.
+static void command(const char* cmd) {
+    if (strcmp(cmd, "s") == 0) status();
+    else if (strcmp(cmd, "m") == 0) measure();
+    else if (strcmp(cmd, "k") == 0) save();
+    else if (strcmp(cmd, "h") == 0) help();
+    else if (strcmp(cmd, "erase") == 0) {
+        storage.clear();
+        ESP.restart();
+    }
 }
 
 static void handleSerial() {
     while (Serial.available()) {
         const char c = (char)Serial.read();
-        if (c == 'r') {
-            if (!eraseArmed) {
-                eraseArmed = true;
-                Serial.println("press r again to erase the saved champion");
-                continue;
-            }
-            storage.clear();
-            ESP.restart();
+        if (c != '\r' && c != '\n') {
+            if (lineLen < sizeof(line)) line[lineLen] = c;
+            lineLen++;
+            continue;
         }
-        if (c == '\r' || c == '\n') continue;
-        eraseArmed = false;
-        if (c == 's') status();
-        else if (c == 'm') measure();
-        else if (c == 'k') save();
-        else help();
+        if (lineLen > 0 && lineLen < sizeof(line)) {
+            line[lineLen] = '\0';
+            command(line);
+        }
+        lineLen = 0;
     }
 }
 
