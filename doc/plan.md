@@ -283,6 +283,25 @@ Findings from Project 1 that apply to later steps. None adds a step.
 - **Step f, upload:** the gateway must trust Let's Encrypt's roots (ISRG Root X1 and X2) as well as DigiCert and
   Sectigo, or uploads to GitHub fail (NeuroEvo PR 90, `src/gateway/GithubRoots.h`).
 
+## BobNet site update phases (proposal, 2026-12-28)
+A proposal for the order in which the site could grow. **Nothing here is decided**, and it adds no step.
+Letters are the steps below.
+
+| Phase | Name | What the site gains | Needs |
+| --- | --- | --- | --- |
+| 1 | First flights | flight trails, arrival log, stars visited | steps b and f |
+| 2 | The workshop | a tech page that fills in with drive, scanner and printer | tech milestones (not in the plan yet) |
+| 3 | Copies | family tree, drift distance, new biographies | step d |
+| 4 | One network | relays on the map, late news, "gone quiet" marks, fleet meetings | step c |
+| 5 | Helpers and new bodies | Helpers tab, new avatars | step h |
+| 6 | Neighbours | planets, species found, help them or leave them alone | step i, events |
+| 7 | The long threat | danger spreading star by star, evacuation, memorial page | events, step h |
+| 8 | Drifting apart | faction pages, Council votes, a split that cuts the news | factions |
+| 9 | Thinking machines | BobNet writes its own journal, search for a lost probe | step j |
+| 10 | Shortcuts | star-to-star gates, long expeditions, a far-off danger | step g |
+
+Phases 3 and 4 may swap, since radio (step c) comes before copies (step d).
+
 ## Branches and versions
 - Branches: `step2a-<topic>` to `step2j-<topic>` after the step they belong to (for example `step2a-simulator`),
   `step2-<topic>` for plan work across steps, `misc-<topic>` for docs and tooling.
