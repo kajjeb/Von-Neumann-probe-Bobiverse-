@@ -45,13 +45,25 @@ then copied far less (1.1 copies, 92 points) and ambition made almost no differe
 It does not simply stay at Sol, the one star without hazards: it visits 15 stars on average.
 
 ## On the SuperMini (board 6374, firmware 2.2.0, 2026-12-28)
-First readings, from the first two generations:
+Speed and memory, first readings from the first two generations:
 
 | What | Value |
 |---|---|
-| one generation (32 copies, 64 scenarios each, one core) | about 4.6 s (one reading) |
+| one generation (32 copies, 64 scenarios each, one core) | about 4.6 s |
 | measuring the champion on 200 unseen scenarios | 630 ms |
 | heap free / lowest / largest block | 351420 / 346176 / 294900 bytes |
 | stack free (least seen, main loop) | 5272 bytes |
 
 At that speed, 1500 generations (one try on the PC) take a bit under 2 hours.
+
+How it learned (firmware 2.2.1 for the last two rows, champion measured on 200 unseen scenarios):
+
+| About | Alive | Stars | Copies | Points |
+|---|---|---|---|---|
+| first minutes | 100% | 21.8 | 0.0 | 84.1 |
+| a little later | 99% | 21.5 | 0.1 | 84.4 |
+| 22:24, shortly before generation 340 | 93% | 15.9 | 2.9 | 102.2 |
+
+At generation 340 it scored 113.6 on its own 64 training scenarios (4645 ms per generation). On unseen scenarios it
+is already close to the PC's trained brain (110.7 points, 3.6 copies, measured on 1000 scenarios), so it goes from
+always travelling to copying itself within about half an hour.

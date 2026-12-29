@@ -79,9 +79,9 @@ Lettered like Project 1. Each step names the "Update" of the first README roadma
 - [x] **a. Simulator (PC).** A 2D space travel environment as a hardware-free library with tests that run on the PC:
   stars from `data/stars.json`, resources, hazards, travel time, and seeded scenarios so every candidate
   network faces the same ones. Done: `lib/BobSim`, see [doc/simulator.md](doc/simulator.md). (Update 1)
-- [ ] **b. Probe brain.** Evolve the 9-6-3 network (`Mlp<9, 6, 3>` from NeuroEvo) in the simulator on the PC,
+- [x] **b. Probe brain.** Evolve the 9-6-3 network (`Mlp<9, 6, 3>` from NeuroEvo) in the simulator on the PC,
   then on one SuperMini; measure speed and memory on the board; save the champion in NVS (flash).
-  Inputs 8 and 9 are ore and mood. (Updates 3, 4, 5)
+  Inputs 8 and 9 are ore and mood. Done. (Updates 3, 4, 5)
 - [ ] **c. BobNet radio.** The N16R8 gateway finds probes by broadcast, sets the TICK, sends environment events
   (space anomaly, alien encounter) and collects each probe's position and choice. Starts from the Project 1
   ESP-NOW protocol (sequence numbers, retries, 250-byte limit). (Updates 2, 3)
@@ -153,7 +153,7 @@ The project is built in ten phases ([doc/plan.md](doc/plan.md#implementation-pla
 Updated 2026-12-28.
 
 ### Now
-- [ ] Step b, the probe brain: the PC part is done ([doc/brain.md](doc/brain.md)); the SuperMini firmware is written ([COMMANDS.md](COMMANDS.md)), first speed and memory readings taken on board 6374.
+- [x] Step b, the probe brain: done on the PC and on SuperMini 6374 ([doc/brain.md](doc/brain.md), commands in [COMMANDS.md](COMMANDS.md)).
 
 ### Open questions (not decided)
 - How many probes fit on one node (to measure in steps b and d).
