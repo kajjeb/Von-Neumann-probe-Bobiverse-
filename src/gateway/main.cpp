@@ -4,14 +4,21 @@
 // Words: TICK = the world's clock step. NVS = Non-Volatile Storage, the ESP32's small key-value area
 // in flash. MAC = a board's radio address.
 //
-// Serial commands, each on its own line (type it, then Enter):
-//   s               status: the world and the probes heard from
-//   t               the next TICK now
-//   every N         N seconds between TICKs (10 to 86400; 3600 = one hour)
-//   alien [star]    an encounter at a star (no number: where the first probe is)
-//   anomaly [star]  a space anomaly, same
-//   newworld        a new world from TICK 0: every probe starts a new life
-//   h               help
+// Serial commands, typed the way the Project 1 gateway takes them. One key, no Enter:
+//   s  status: the world and the probes heard from
+//   t  the next TICK now
+//   f  switches between 30 s and one hour TICKs
+//   a  an alien encounter where the first probe is
+//   n  a space anomaly, same
+//   h  help
+// A line starting with ':' is read to the Enter key:
+//   :every N         N seconds between TICKs (10 to 86400)
+//   :alien [star]    an encounter at a star, by number
+//   :anomaly [star]  a space anomaly, same
+//   :newworld        a new world from TICK 0: every probe starts a new life
+//
+// A serial monitor can send the board's own output back to it ("echo"). Echo arrives many characters
+// at once and a key press alone, so characters that arrive together and do not start with ':' are dropped.
 #include <Arduino.h>
 #include <string.h>
 
@@ -21,12 +28,15 @@
 #include "PreferencesStorage.h"
 #include "RadioCare.h"
 
-#define FW_VERSION "2.3.0"
+#define FW_VERSION "2.3.1"
 #ifndef BOB_CHANNEL
 #define BOB_CHANNEL 1   // WiFi channel; probes search all 13 for it
 #endif
 
 using namespace boblink;
+
+// ---- Seconds between TICKs: change this and flash again. 30 while testing; 3600 = one hour. ----
+static constexpr uint32_t kTickSeconds = 30;
 
 static constexpr const char* kKey = "world1";
 static neuroevo::PreferencesStorage storage("bobnet");
@@ -34,6 +44,7 @@ static EspNowRadio radio;
 static BobNet net(radio);
 static char line[24];
 static size_t lineLen = 0;
+static bool inLine = false;   // reading a ':' line
 
 static const char* starName(int s) { return s >= 0 && s < bobsim::kNumStars ? bobsim::kStars[s].name : "-"; }
 static const char* eventName(uint8_t e) { return e == 1 ? "anomaly" : e == 2 ? "alien encounter" : "none"; }
@@ -72,7 +83,8 @@ static void status() {
 }
 
 static void help() {
-    Serial.println("commands, then Enter: s status, t TICK now, every N, alien [star], anomaly [star], newworld, h");
+    Serial.println("keys (no Enter): s status, t TICK now, f 30 s or 1 h TICKs, a alien, n anomaly, h help");
+    Serial.println("lines (then Enter): :every N, :alien [star], :anomaly [star], :newworld");
 }
 
 static void event(Event e, const char* arg) {
@@ -87,41 +99,62 @@ static void event(Event e, const char* arg) {
     Serial.printf("[event] %s at %s, sent with the next TICK (t = now)\n", eventName((uint8_t)e), starName(star));
 }
 
-// Anything that is not a command is ignored without a reply, so an echo cannot keep itself going.
+static void every(uint32_t s) {
+    net.setInterval(s, millis());
+    save();
+    Serial.printf("[world] one TICK every %lu s\n", (unsigned long)s);
+}
+
+static void key(char c) {
+    if (c == 's') status();
+    else if (c == 't') net.tickNow(millis());
+    else if (c == 'f') every(net.world().intervalS == 30 ? 3600 : 30);
+    else if (c == 'a') event(Event::Alien, "");
+    else if (c == 'n') event(Event::Anomaly, "");
+    else if (c == 'h') help();
+}
+
+// A ':' line. Anything unknown is ignored without a reply, so an echo cannot keep itself going.
 static void command(char* cmd) {
     char* arg = strchr(cmd, ' ');
     if (arg) *arg++ = '\0';
     else arg = cmd + strlen(cmd);
-    if (strcmp(cmd, "s") == 0) status();
-    else if (strcmp(cmd, "t") == 0) net.tickNow(millis());
-    else if (strcmp(cmd, "every") == 0) {
+    if (strcmp(cmd, "every") == 0) {
         const long s = atol(arg);
-        if (s < 10 || s > 86400) return;
-        net.setInterval((uint32_t)s, millis());
-        save();
-        Serial.printf("[world] one TICK every %ld s\n", s);
+        if (s >= 10 && s <= 86400) every((uint32_t)s);
     } else if (strcmp(cmd, "alien") == 0) event(Event::Alien, arg);
     else if (strcmp(cmd, "anomaly") == 0) event(Event::Anomaly, arg);
     else if (strcmp(cmd, "newworld") == 0) {
         net.newWorld(esp_random() | 1, millis());
         save();
         Serial.println("[world] new world, first TICK in 30 s");
-    } else if (strcmp(cmd, "h") == 0) help();
+    }
 }
 
 static void handleSerial() {
     while (Serial.available()) {
         const char c = (char)Serial.read();
-        if (c != '\r' && c != '\n') {
-            if (lineLen < sizeof(line)) line[lineLen] = c;
-            lineLen++;
-            continue;
+        const bool enter = c == '\r' || c == '\n';
+        if (inLine) {
+            if (!enter) {
+                if (lineLen < sizeof(line)) line[lineLen] = c;
+                lineLen++;
+                continue;
+            }
+            if (lineLen > 0 && lineLen < sizeof(line)) {
+                line[lineLen] = '\0';
+                command(line);
+            }
+            inLine = false;
+        } else if (c == ':') {
+            inLine = true;
+            lineLen = 0;
+        } else if (!enter) {
+            delay(5);   // let the rest of a burst arrive
+            const int next = Serial.peek();
+            if (next < 0 || next == '\r' || next == '\n') key(c);
+            else while (Serial.available() && Serial.peek() != '\n') Serial.read();   // echo or paste: drop it
         }
-        if (lineLen > 0 && lineLen < sizeof(line)) {
-            line[lineLen] = '\0';
-            command(line);
-        }
-        lineLen = 0;
     }
 }
 
@@ -138,6 +171,7 @@ void setup() {
         w.seed = esp_random() | 1;   // never 0: a probe takes 0 as "not born"
         Serial.println("[load] no saved world, made a new one");
     }
+    w.intervalS = kTickSeconds;   // the code wins over the saved value; 'f' and ':every' hold until a restart
     net.begin(w, millis());
     save();
     help();
