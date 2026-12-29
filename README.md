@@ -153,7 +153,7 @@ The project is built in ten phases ([doc/plan.md](doc/plan.md#implementation-pla
 Updated 2026-12-28.
 
 ### Now
-- [ ] Step b, the probe brain: the PC part is done ([doc/brain.md](doc/brain.md)); the SuperMini firmware is written ([COMMANDS.md](COMMANDS.md)), first speed and memory readings taken on board 6374.
+- [x] Step b, the probe brain: done on the PC and on SuperMini 6374 ([doc/brain.md](doc/brain.md), commands in [COMMANDS.md](COMMANDS.md)).
 
 ### Open questions (not decided)
 - How many probes fit on one node (to measure in steps b and d).
