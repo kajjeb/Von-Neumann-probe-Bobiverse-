@@ -18,7 +18,8 @@ franchise. Probe names are the one exception (see "Names" below).
 - BobNet uploads the fleet's positions to a website that shows the travel among real stars.
 
 **BobNet is also the world (kajjeb, 2026-12-28).** The gateway is more than the radio and the screen: it is the
-Bobiverse itself, the world the probes live in. Everything central goes through it.
+Bobiverse itself, the world the probes live in. Everything central goes through it. It is there from phase 1, so
+its radio is built early; BobNet as the probes' own instant network still arrives in phase 4.
 
 ## The network
 - `Mlp<9, 6, 3>` from the NeuroEvo engine (Mlp = multi-layer perceptron, a small neural network).
@@ -289,24 +290,25 @@ Findings from Project 1 that apply to later steps. None adds a step.
 ## Implementation plan: ten phases (kajjeb, 2026-12-28)
 The project is built in these phases, and the BobNet site grows with them. The lettered steps below keep their
 letters, branch names and firmware numbers; the phases set the order they are built in. A step can span several
-phases, so the letters are not the order (radio, step c, comes after the first copies, step d).
+phases, so the letters are not the order.
 
 ### Phases 1 to 4 (kajjeb, 2026-12-28)
-1. **One probe.** Bob1 runs on one SuperMini as the parent, with the starting kit listed as its "tech".
+1. **One probe.** Bob1 runs on one SuperMini as the parent, with the starting kit listed as its "tech". The
+   gateway holds the world from Bob1's first flight.
 2. **Bill, the tinkerer.** Bob1 gains Bill, who stays in the Epsilon Eridani system, mainly to produce replicants
    and to advance the science used in probe engineering. Bill develops the phase 2 gains.
 3. **Generation 2.** All five SuperMinis join.
-4. **One network.** Instant transmission, and the beginnings of BobNet.
+4. **One network.** Instant transmission, and the beginnings of BobNet as the probes' own network.
 
 This starts the fleet from one founder, Bob1, in place of five founders, one per node (2026-12-09).
 
 ### All ten
 | Phase | Name | What the site gains | Steps it needs |
 | --- | --- | --- | --- |
-| 1 | First flights | flight trails, arrival log, stars visited, Bob1's starting kit | a (done), b, f |
+| 1 | First flights | flight trails, arrival log, stars visited, Bob1's starting kit | a (done), b, c (gateway and radio), f |
 | 2 | The workshop | a tech page that fills in with drive, scanner and printer | d (first copy), tech milestones (new) |
 | 3 | Copies | family tree, drift distance, new biographies | d (five nodes), f |
-| 4 | One network | relays on the map, late news, "gone quiet" marks, fleet meetings | c, e |
+| 4 | One network | relays on the map, late news, "gone quiet" marks, fleet meetings | c (instant transmission), e |
 | 5 | Helpers and new bodies | Helpers tab, new avatars | h |
 | 6 | Neighbours | planets, species found, help them or leave them alone | i, events |
 | 7 | The long threat | danger spreading star by star, evacuation, memorial page | events, h |
@@ -317,9 +319,6 @@ This starts the fleet from one founder, Bob1, in place of five founders, one per
 **A copy on a new board, before the radio (kajjeb, 2026-12-28).** When the board is flashed, it gets the copy's
 name and fixed-at-birth inputs over USB, and trains its own network there. Networks still never go over ESP-NOW,
 and a probe does not move between nodes.
-
-**Open:**
-- How the site gets its data before BobNet exists (phases 1 to 3).
 
 **Starting kit (phase 1).** Bob1's "tech":
 - a sublight reactionless drive (about 2 g)
