@@ -35,6 +35,11 @@ Von-Neumann-probe-Bobiverse-/   repository root
   README.md
   doc/plan.md                   the full Project 2 plan: network, inputs, radio, hardware, site, ideas
   doc/data-format.md            the fleet file BobNet uploads for the site
+  doc/simulator.md              how the simulator works and its numbers
+  platformio.ini                PlatformIO setup: simulator tests and demo (PC only so far)
+  lib/BobSim/                   the simulator, no Arduino code
+  src/sim_demo/                 PC program comparing simple policies
+  test/test_sim/                simulator tests
   index.html, style.css         the BobNet site
   js/bobnet.js                  site logic: loads data/fleet/, switches tabs, runs the StarMap tab
   js/pages.js                   the text pages (home, Events, History, Biographies, Factions, Council)
@@ -45,13 +50,14 @@ Von-Neumann-probe-Bobiverse-/   repository root
   assets/meshy/                 Meshy prompts (sections A-F, copy-paste text)
   assets/models/                23 web-ready 3D models (GLB)
   assets/previews/              preview images
+  tools/make-stars.mjs          rebuilds lib/BobSim/src/Stars.h from data/stars.json
   tools/reduce.mjs              shrinks Meshy models for the web (see assets/README.md)
   tools/preview/                three.js preview pages for the signs and the star-chart table
-  2D Ship on M5Stack.ino        the first 2D ship test (starting point for step a)
+  2D Ship on M5Stack.ino        the first 2D ship test
 ```
 
 ## Status
-Project 2 starts for real after Project 1 (Tic-Tac-Toe) is done.
+Project 2 started on 2026-12-28, after Project 1 (Tic-Tac-Toe) was done.
 
 ### Ready so far (done)
 - [x] Plan with everything decided and still open: [doc/plan.md](doc/plan.md) (PR 1).
@@ -63,9 +69,9 @@ Project 2 starts for real after Project 1 (Tic-Tac-Toe) is done.
 
 ### Project 2 steps
 Lettered like Project 1. Each step names the "Update" of the first README roadmap it comes from, so nothing is lost.
-- [ ] **a. Simulator (PC).** A 2D space travel environment as a hardware-free library with tests that run on the PC:
+- [x] **a. Simulator (PC).** A 2D space travel environment as a hardware-free library with tests that run on the PC:
   stars from `data/stars.json`, fuel, resources, hazards, travel time, and seeded scenarios so every candidate
-  network faces the same ones. The `2D Ship on M5Stack.ino` sketch is the starting point. (Update 1)
+  network faces the same ones. Done: `lib/BobSim`, see [doc/simulator.md](doc/simulator.md). (Update 1)
 - [ ] **b. Probe brain.** Evolve the 9-6-3 network (`Mlp<9, 6, 3>` from NeuroEvo) in the simulator on the PC,
   then on one SuperMini; measure speed and memory on the board; save the champion in NVS (flash).
   Needs the two missing inputs: until kajjeb picks them, they stay at 0. (Updates 3, 4, 5)
@@ -123,13 +129,20 @@ Only after changing `js/bobnet3d.js`:
 npm install                  # once
 npm run build                # rebuilds js/bobnet3d.bundle.js (three.js and esbuild, both MIT)
 ```
-Bump the `?v=` numbers in `index.html` when css or js change. Firmware build and test commands come with step a.
+Bump the `?v=` numbers in `index.html` when css or js change.
+
+The simulator (needs PlatformIO):
+```
+pio test -e native            # tests
+pio run -e sim_demo -t exec   # compare simple policies over 1000 scenarios
+node tools/make-stars.mjs     # only after changing data/stars.json
+```
 
 ## Next steps
-Updated 2026-12-09.
+Updated 2026-12-28.
 
 ### Now
-- [ ] Step a, the simulator, once Project 1 is done.
+- [ ] Step b, the probe brain. First pick inputs 8 and 9 (none of the seven tells a probe its fuel or ore).
 
 ### Open questions (not decided)
 - The two missing network inputs (seven are named: ambition, ego, fear, curiosity, probe brotherhood, space anomaly, extra-terrestrial encounter).

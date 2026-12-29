@@ -268,6 +268,15 @@ The M5Stack CoreP4X has no working ESP-NOW with official firmware, so it is not 
 - Later roadmap items from the README: guppies, planet missions in gravity wells, resource gathering
   and trade to clone, a 3D view starting from Earth.
 
+## Notes from the lab notebook (2026-12-28)
+Findings from Project 1 that apply to later steps. None adds a step.
+- **Step e, screen:** repainting only the changed parts of a 320x240 screen every 150 ms did not noticeably slow
+  an ESP-NOW gateway (NeuroEvo PR 91, `lib/GatewayUi/src/RetroView.cpp`).
+- **Step e, sound:** a MAX98357A amplifier on GPIO 4/5/6 of the 2.8" display carrier works while screen and touch
+  run (NeuroEvo `doc/gateway-sound.md`).
+- **Step f, upload:** the gateway must trust Let's Encrypt's roots (ISRG Root X1 and X2) as well as DigiCert and
+  Sectigo, or uploads to GitHub fail (NeuroEvo PR 90, `src/gateway/GithubRoots.h`).
+
 ## Branches and versions
 - Branches: `step2a-<topic>` to `step2j-<topic>` after the step they belong to (for example `step2a-simulator`),
   `step2-<topic>` for plan work across steps, `misc-<topic>` for docs and tooling.
@@ -279,9 +288,9 @@ The M5Stack CoreP4X has no working ESP-NOW with official firmware, so it is not 
 Lettered like Project 1 (Tic-Tac-Toe): branch `step2a-<topic>` ... `step2j-<topic>`, firmware `2.<step>.n` (a = 1 ... j = 10).
 Each step names the old README "Update" it comes from, so nothing from the first roadmap is lost.
 
-- [ ] **a. Simulator (PC).** A 2D space travel environment as a hardware-free library with tests that run on the PC:
+- [x] **a. Simulator (PC).** A 2D space travel environment as a hardware-free library with tests that run on the PC:
   stars from `data/stars.json`, fuel, resources, hazards, travel time, and seeded scenarios so every candidate
-  network faces the same ones. The `2D Ship on M5Stack.ino` sketch is the starting point. (Update 1)
+  network faces the same ones. Done: `lib/BobSim`, see [simulator.md](simulator.md). (Update 1)
 - [ ] **b. Probe brain.** Evolve the 9-6-3 network (`Mlp<9, 6, 3>` from NeuroEvo) in the simulator on the PC,
   then on one SuperMini; measure speed and memory on the board; save the champion in NVS (flash).
   Needs the two missing inputs: until kajjeb picks them, they stay at 0. (Updates 3, 4, 5)
