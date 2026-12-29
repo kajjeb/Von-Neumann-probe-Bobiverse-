@@ -100,6 +100,7 @@ struct Outcome {
     int32_t distance = 0;    // flown, in hundredths of a light year
     int blocked = 0;         // copies chosen without enough ore, so it explored instead
     bool alive = true;
+    int8_t ambition = 0, curiosity = 0;   // the probe's own, so a score can depend on them
 };
 
 class Sim {
@@ -117,6 +118,8 @@ public:
         for (int i = 0; i < kNumTraits; i++) traits_[i] = (int8_t)(mix(seed, kTraitDice, i) % 128);
         traits_[kFear] = 0;   // a new probe has had nothing to fear yet
         fearTolerance_ = (int)(mix(seed, kToleranceDice, 0) % 128);
+        out_.ambition = traits_[kAmbition];
+        out_.curiosity = traits_[kCuriosity];
     }
 
     bool done() const { return !out_.alive || tick_ >= rules_.ticks; }

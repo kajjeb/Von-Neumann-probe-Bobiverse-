@@ -1,0 +1,45 @@
+# The probe brain (step b)
+
+`lib/BobBrain` joins the NeuroEvo engine to the simulator: an `Mlp<9, 6, 3>` network (81 weights) sees the 9 inputs
+and its highest output picks explore, travel or replicate. It is evolved on the PC here. The SuperMini part of
+step b (evolve on the board, measure speed and memory, save the champion in flash) is not done yet.
+
+## Score
+Each brain lives 64 seeded scenarios and earns points. By default **each probe is scored by its own personality**:
+
+| What | Points |
+|---|---|
+| a copy finished | 2 to 20, more with ambition |
+| a new star visited | 1 to 6, more with curiosity |
+| every 10 TICKs alive | 1 |
+
+Since the brain sees ambition and curiosity, it can learn to act on them. With one score for all probes it has
+no reason to, and in tests ambitious and unambitious probes then behaved the same. Ego and brotherhood earn
+nothing yet, as nothing in the simulator involves other probes.
+
+## Training
+Elitist evolution (8 parents, 32 copies). After 100 generations without progress the copies are changed with bigger
+steps until something improves. Without that, runs often settled early on a brain that hardly ever copied itself.
+The program tries three random starts of 1500 generations and keeps the best.
+
+```
+pio run -e train -t exec
+```
+The program also takes `generations tries score`, where score is `personality`, `balanced` (copy 10, star 3),
+`copies` (20, 1) or `explore` (3, 5).
+
+## Result (2026-12-28, 1000 scenarios not used in training)
+
+| Policy | Alive | Stars | Copies | Points | Copies, low / high ambition | Chose explore / travel / replicate |
+|---|---|---|---|---|---|---|
+| evolved brain | 94% | 15.3 | 3.6 | 110.7 | 2.8 / 4.5 | 1% / 16% / 81% |
+| hand rule | 69% | 6.9 | 3.9 | 80.7 | 3.9 / 4.0 | 93% / 3% / 2% |
+| always travel | 100% | 22.0 | 0.0 | 86.1 | 0.0 / 0.0 | 0% / 100% / 0% |
+
+The hand rule is: copy when there is ore enough, move on when the mood is flat, else explore.
+
+**What the winner really does:** it almost always chooses "replicate". A copy it cannot pay for becomes an explore,
+so this means "copy as soon as you can, otherwise explore". Making that choice waste the TICK was tried: the brain
+then copied far less (1.1 copies, 92 points) and ambition made almost no difference, so the rule stays.
+
+It does not simply stay at Sol, the one star without hazards: it visits 15 stars on average.

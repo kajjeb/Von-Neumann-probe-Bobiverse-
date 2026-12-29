@@ -1,0 +1,5 @@
+{
+  "name": "BobBrain",
+  "version": "0.1.0",
+  "description": "A probe's 9-6-3 network and how it is scored in BobSim. No Arduino code."
+}
