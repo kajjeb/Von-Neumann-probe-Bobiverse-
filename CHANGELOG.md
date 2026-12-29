@@ -3,6 +3,8 @@
 Firmware versions, one line each: `version  date  firmware: what changed`. The scheme is in the README under
 "Firmware versions".
 
+- 2.3.1  2026-12-28  gateway: keys act without Enter, as on the Project 1 gateway (s, t, f, a, n, h); longer
+  commands start with ':'.
 - 2.3.0  2026-12-28  gateway: first BobNet firmware (step c, board ADAC). Hourly TICK, world seed, passing
   events, probe list; radio with paced sends and the cure ladder.
 - 2.3.0  2026-12-28  probe: step c. Finds BobNet, flies one move per TICK steered by its champion brain,
