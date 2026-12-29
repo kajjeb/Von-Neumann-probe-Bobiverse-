@@ -4,6 +4,7 @@
 # The MAC gives the Deck's fixed port name, so it survives replugging (ttyACMx numbers do not).
 BOARDS="
 6374 8C:45:98:0D:63:74 probe SuperMini, first probe node
+ADAC DC:0A:69:4D:AD:AC gateway N16R8, BobNet the gateway (port marked USB)
 "
 
 # board_lookup ID -> sets BOARD_MAC, BOARD_ENV; returns 1 if unknown. Case does not matter.

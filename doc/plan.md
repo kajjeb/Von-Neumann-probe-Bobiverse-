@@ -367,7 +367,8 @@ Each step names the old README "Update" it comes from, so nothing from the first
 - [ ] **c. BobNet radio.** The N16R8 gateway finds probes by broadcast, sets the TICK, sends environment events
   (space anomaly, alien encounter) and collects each probe's position and choice. Starts from the Project 1
   ESP-NOW protocol (sequence numbers, retries, 250-byte limit), with the Project 1 radio lessons: paced
-  sends, repeated numbered TICKs, nodes that carry on alone, the cure ladder ("Radio lessons" above). (Updates 2, 3)
+  sends, repeated numbered TICKs, nodes that carry on alone, the cure ladder ("Radio lessons" above).
+  Written ([radio.md](radio.md), firmware 2.3.0); not yet run on the boards. (Updates 2, 3)
 - [ ] **d. Probe nodes.** Each of the 5 SuperMinis holds its founder and the probes it replicates into, flying
   in the map BobNet holds and evolving between TICKs. Replication happens inside the node, with drift in the
   fixed-at-birth inputs; measure how many probes fit. (Update 9, self-replication)

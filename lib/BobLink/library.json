@@ -1,0 +1,5 @@
+{
+  "name": "BobLink",
+  "version": "0.1.0",
+  "description": "BobNet radio messages, the gateway's side and the probe's side. No Arduino code, except RadioCare.h."
+}

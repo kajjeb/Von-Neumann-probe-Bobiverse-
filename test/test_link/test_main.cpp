@@ -1,0 +1,165 @@
+// PC tests for the BobNet radio and the live flight: pio test -e native
+#include <unity.h>
+
+#include <vector>
+
+#include "BobNet.h"
+#include "Life.h"
+#include "ProbeLink.h"
+
+using namespace boblink;
+
+void setUp() {}
+void tearDown() {}
+
+// A radio that keeps what it is given, so a test can deliver (or lose) it.
+struct FakeRadio : Radio {
+    std::vector<tttlink::Frame> sent;
+    bool send(const Mac& to, const uint8_t* buf, size_t len) override {
+        tttlink::Frame f;
+        if (!f.set(to, buf, len)) return false;
+        sent.push_back(f);
+        return true;
+    }
+};
+
+static const Mac kGw = {{1, 1, 1, 1, 1, 1}}, kProbe = {{2, 2, 2, 2, 2, 2}};
+
+static bobsim::Action travel(const int8_t*, void*) { return bobsim::Action::kTravel; }
+
+static bobsim::Action explore(const int8_t*, void*) { return bobsim::Action::kExplore; }
+
+static Tick makeTick(uint32_t n, uint32_t seed = 7) {
+    Tick t = {};
+    stamp(t, Type::Tick, 0);
+    t.tick = n;
+    t.worldSeed = seed;
+    t.intervalS = 3600;
+    t.eventStar = -1;
+    return t;
+}
+
+void test_life_is_born_then_catches_up() {
+    Life a, b;
+    TEST_ASSERT_EQUAL(0, a.advance(makeTick(5), 3, travel, nullptr));
+    TEST_ASSERT_TRUE(a.born());
+    b.advance(makeTick(5), 3, travel, nullptr);
+    for (uint32_t n = 6; n <= 25; n++) a.advance(makeTick(n), 3, travel, nullptr);
+    TEST_ASSERT_EQUAL(20, b.advance(makeTick(25), 3, travel, nullptr));   // missed 19 TICKs
+    TEST_ASSERT_EQUAL(a.sim.from(), b.sim.from());
+    TEST_ASSERT_EQUAL(a.sim.tick(), b.sim.tick());
+    TEST_ASSERT_TRUE(a.sim.outcome().starsVisited > 1);
+    TEST_ASSERT_EQUAL(0, a.advance(makeTick(25), 3, travel, nullptr));   // a repeat does nothing
+    TEST_ASSERT_EQUAL(0, a.advance(makeTick(1, 8), 3, travel, nullptr));   // new world, new life
+    TEST_ASSERT_EQUAL(0, a.sim.tick());
+}
+
+void test_long_flight_survives_and_traits_are_the_probes_own() {
+    Life a, b;
+    a.advance(makeTick(1), 11, travel, nullptr);
+    b.advance(makeTick(1), 12, travel, nullptr);
+    TEST_ASSERT_TRUE(a.sim.trait(bobsim::kAmbition) != b.sim.trait(bobsim::kAmbition) ||
+                     a.sim.trait(bobsim::kEgo) != b.sim.trait(bobsim::kEgo));
+    for (uint32_t n = 2; n < 3000; n++) a.advance(makeTick(n), 11, travel, nullptr);
+    TEST_ASSERT_TRUE(a.sim.outcome().alive);
+}
+
+void test_event_reaches_the_inputs() {
+    Life a;
+    a.advance(makeTick(1), 3, explore, nullptr);
+    Tick t = makeTick(2);
+    t.event = (uint8_t)Event::Alien;
+    t.eventStar = 0;
+    t.eventLeft = 3;
+    int8_t in[bobsim::kNumInputs];
+    TEST_ASSERT_EQUAL(1, a.advance(t, 3, explore, nullptr));   // still at Sol
+    a.sim.inputs(in);
+    TEST_ASSERT_EQUAL(bobsim::kInputOn, in[bobsim::kAlien]);
+    TEST_ASSERT_TRUE(a.sim.fear() > 0);
+}
+
+// Gateway and probe talking through fake radios; lose = drop everything on the air.
+struct Pair {
+    FakeRadio gwRadio, probeRadio;
+    BobNet net{gwRadio};
+    ProbeLink link{probeRadio};
+    Life life;
+    uint32_t now = 0;
+    bool lose = false;
+
+    void run(uint32_t ms) {
+        for (const uint32_t end = now + ms; now < end; now += 10) {
+            link.poll(now);
+            link.takeChannelStep();
+            link.sendSearch();
+            net.poll(now);
+            for (size_t i = 0; i < probeRadio.sent.size(); i++) {
+                const tttlink::Frame f = probeRadio.sent[i];
+                if (!lose) net.onReceive(kProbe, f.data, f.len, now, nullptr);
+            }
+            probeRadio.sent.clear();
+            for (size_t i = 0; i < gwRadio.sent.size(); i++) {
+                const tttlink::Frame f = gwRadio.sent[i];
+                Tick t;
+                if (lose || !link.onReceive(kGw, f.data, f.len, now, t)) continue;
+                const bool born = life.born();
+                if (life.advance(t, 3, travel, nullptr) || !born) {
+                    Report r = {};
+                    life.fill(r);
+                    link.setReport(r);
+                    link.report(now, 0);
+                }
+            }
+            gwRadio.sent.clear();
+        }
+    }
+};
+
+void test_probe_joins_and_follows_ticks() {
+    Pair p;
+    World w;
+    w.seed = 99;
+    w.intervalS = 10;
+    p.net.begin(w, 0);
+    p.run(1000);
+    TEST_ASSERT_TRUE(p.link.connected());
+    TEST_ASSERT_EQUAL(1, p.net.probes());
+    p.run(BobNet::kFirstTickMs + 35000);   // TICK 1 at 30 s, then one every 10 s
+    TEST_ASSERT_EQUAL(4, p.net.world().tick);
+    TEST_ASSERT_EQUAL(4, p.life.lastTick);
+    TEST_ASSERT_EQUAL(4, p.net.probe(0).last.lastTick);
+    TEST_ASSERT_FALSE(p.link.reporting());
+
+    p.lose = true;
+    p.run(60000);   // silence for more than two TICKs and 30 s
+    TEST_ASSERT_FALSE(p.link.connected());
+    p.lose = false;
+    p.run(30000);
+    TEST_ASSERT_TRUE(p.link.connected());
+    TEST_ASSERT_EQUAL(p.net.world().tick, p.life.lastTick);   // caught up
+}
+
+void test_a_commanded_event_starts_with_the_next_tick() {
+    FakeRadio r;
+    BobNet net(r);
+    World w;
+    w.seed = 5;
+    net.begin(w, 0);
+    net.startEvent(Event::Anomaly, 6);
+    net.tickNow(1);
+    TEST_ASSERT_TRUE(net.poll(1));
+    TEST_ASSERT_EQUAL((int)Event::Anomaly, net.world().event);
+    TEST_ASSERT_EQUAL(6, net.world().eventStar);
+    TEST_ASSERT_EQUAL(BobNet::kEventTicks, net.world().eventLeft);
+}
+
+int main(int, char**) {
+    UNITY_BEGIN();
+    RUN_TEST(test_life_is_born_then_catches_up);
+    RUN_TEST(test_long_flight_survives_and_traits_are_the_probes_own);
+    RUN_TEST(test_event_reaches_the_inputs);
+    RUN_TEST(test_probe_joins_and_follows_ticks);
+    RUN_TEST(test_a_commanded_event_starts_with_the_next_tick);
+    UNITY_END();
+    return 0;
+}

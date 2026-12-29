@@ -38,15 +38,18 @@ Von-Neumann-probe-Bobiverse-/   repository root
   doc/data-format.md            the fleet file BobNet uploads for the site
   doc/simulator.md              how the simulator works and its numbers
   doc/brain.md                  the probe brain: score, training, results
+  doc/radio.md                  BobNet radio: the two messages, TICK, search, events
   platformio.ini                PlatformIO setup: simulator tests and demo (PC only so far)
   lib/BobSim/                   the simulator, no Arduino code
   lib/BobBrain/                 the probe's 9-6-3 network and its score
   src/sim_demo/                 PC program comparing simple policies
   src/train/                    PC program that evolves a brain
-  src/probe/                    SuperMini firmware: evolves a brain on the board
+  lib/BobLink/                  radio messages, BobNet's side and the probe's side, the live flight
+  src/probe/                    SuperMini firmware: evolves a brain, flies in BobNet's world
+  src/gateway/                  N16R8 firmware: BobNet, the world's clock, events and radio
   COMMANDS.md, CHANGELOG.md     terminal commands, firmware versions
   tools/flash.sh, monitor.sh    one command per board (tools/boards.sh lists the boards)
-  test/                         simulator and brain tests
+  test/                         simulator, brain and radio tests
   index.html, style.css         the BobNet site
   js/bobnet.js                  site logic: loads data/fleet/, switches tabs, runs the StarMap tab
   js/pages.js                   the text pages (home, Events, History, Biographies, Factions, Council)
