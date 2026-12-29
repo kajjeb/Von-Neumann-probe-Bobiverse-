@@ -37,10 +37,13 @@ Von-Neumann-probe-Bobiverse-/   repository root
   doc/design-ideas.md           ideas to pick from, sorted by step (nothing decided)
   doc/data-format.md            the fleet file BobNet uploads for the site
   doc/simulator.md              how the simulator works and its numbers
+  doc/brain.md                  the probe brain: score, training, results
   platformio.ini                PlatformIO setup: simulator tests and demo (PC only so far)
   lib/BobSim/                   the simulator, no Arduino code
+  lib/BobBrain/                 the probe's 9-6-3 network and its score
   src/sim_demo/                 PC program comparing simple policies
-  test/test_sim/                simulator tests
+  src/train/                    PC program that evolves a brain
+  test/                         simulator and brain tests
   index.html, style.css         the BobNet site
   js/bobnet.js                  site logic: loads data/fleet/, switches tabs, runs the StarMap tab
   js/pages.js                   the text pages (home, Events, History, Biographies, Factions, Council)
@@ -132,10 +135,12 @@ npm run build                # rebuilds js/bobnet3d.bundle.js (three.js and esbu
 ```
 Bump the `?v=` numbers in `index.html` when css or js change.
 
-The simulator (needs PlatformIO):
+The simulator and brain (need PlatformIO, and [NeuroEvo](https://github.com/kajjeb/NeuroEvo) cloned next to this
+repository as `NeuroEvo/`):
 ```
 pio test -e native            # tests
 pio run -e sim_demo -t exec   # compare simple policies over 1000 scenarios
+pio run -e train -t exec      # evolve a probe brain and measure it (a few minutes)
 node tools/make-stars.mjs     # only after changing data/stars.json
 ```
 
@@ -143,7 +148,7 @@ node tools/make-stars.mjs     # only after changing data/stars.json
 Updated 2026-12-28.
 
 ### Now
-- [ ] Step b, the probe brain: evolve the 9-6-3 network in the simulator.
+- [ ] Step b, the probe brain: the PC part is done ([doc/brain.md](doc/brain.md)); next, evolve it on a SuperMini.
 
 ### Open questions (not decided)
 - How many probes fit on one node (to measure in steps b and d).

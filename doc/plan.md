@@ -299,7 +299,8 @@ Each step names the old README "Update" it comes from, so nothing from the first
   network faces the same ones. Done: `lib/BobSim`, see [simulator.md](simulator.md). (Update 1)
 - [ ] **b. Probe brain.** Evolve the 9-6-3 network (`Mlp<9, 6, 3>` from NeuroEvo) in the simulator on the PC,
   then on one SuperMini; measure speed and memory on the board; save the champion in NVS (flash).
-  Inputs 8 and 9 are ore and mood. (Updates 3, 4, 5)
+  Inputs 8 and 9 are ore and mood.
+  The PC part is done ([brain.md](brain.md)); the SuperMini part is not. (Updates 3, 4, 5)
 - [ ] **c. BobNet radio.** The N16R8 gateway finds probes by broadcast, sets the TICK, sends environment events
   (space anomaly, alien encounter) and collects each probe's position and choice. Starts from the Project 1
   ESP-NOW protocol (sequence numbers, retries, 250-byte limit), with the Project 1 radio lessons: paced
