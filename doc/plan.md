@@ -27,19 +27,17 @@ franchise. Probe names are the one exception (see "Names" below).
   they are compared fairly.
 
 ### Inputs (personality)
-Eight of the nine are named: **ambition, ego, fear, curiosity, probe brotherhood, space anomaly,
-extra-terrestrial encounter, ore**. Together they give each probe a personality that changes its choices.
+All nine are chosen (kajjeb, 2026-12-28): **ambition, ego, fear, curiosity, probe brotherhood, space anomaly,
+extra-terrestrial encounter, ore, mood**. Together they give each probe a personality that changes its choices.
 
-Ore (kajjeb, 2026-12-28) is how much building material the probe holds. Probes need no fuel: in a universe where
-they can copy themselves, it is not a limit.
-
-**Open, not decided (kajjeb's call):**
-- The ninth input. Candidates seen in microcontroland's citizens (also 9-6-3 int8 brains):
-  charisma, threat, anger, satisfaction.
-- Which inputs are fixed at birth and which change over time. kajjeb's lead: they will probably end up
-  as "natural behaviour". One possible split (from microcontroland): fixed traits such as ego and
-  ambition, changing state such as fear.
-- How many probes fit on one node (see below).
+- **Fixed at birth:** ambition, ego, curiosity and brotherhood.
+- **Changing:** fear and mood. Each probe also has a fixed fear tolerance, not an input, that sets how fast fear rises.
+- **The probe's situation:** space anomaly, extra-terrestrial encounter and ore.
+- Ore is how much building material the probe holds. Probes need no fuel: in a universe where they can copy
+  themselves, it is not a limit.
+- The split follows microcontroland's [rules page](https://www.microcontroland.org/en/regles.html), with mood in
+  place of its satisfaction.
+- **Open:** how many probes fit on one node (see below).
 
 ## Nodes, probes and replication (kajjeb, 2026-12-09)
 - **5 SuperMini nodes.** Each board is a node that holds a population of probes, not a single probe.
@@ -104,8 +102,8 @@ or lines from the books). Every acronym below is ours.
 ## Creature brains (step j, agreed 2026-12-24, not built)
 Small layers above the 9-6-3 network, which still decides to explore, travel or replicate. Built in this order:
 1. **Mood in code, on each probe.** One score per probe, as the Tic-Tac-Toe gateway keeps per player
-   (NeuroEvo `doc/gateway-journal.md`): events raise or lower it and it fades. It nudges the changing inputs
-   such as fear and curiosity, so it affects what the probe does.
+   (NeuroEvo `doc/gateway-journal.md`): events raise or lower it and it fades. It is input 9 of the network, so it
+   affects what the probe does. A first version is in the simulator ([simulator.md](simulator.md)).
 2. **Journal on BobNet, from prewritten sentences** picked by the mood and the event.
 3. **Then the tiny on-board model writes the entries** ("Tiny LLM on the ESP32-S3" below), once retrained on
    probe journal entries. Retraining for this is untested.
@@ -121,7 +119,7 @@ Small layers above the 9-6-3 network, which still decides to explore, travel or 
   - Retrain the model with a smaller vocabulary, so it also fits in flash beside BobNet's firmware (untested).
 - A language model on a PC stays optional. The probes carry on without it.
 - SuperMini probes are too small for the tiny model, so only BobNet (N16R8) can run it.
-- Open: what raises and lowers a probe's mood, how strongly it nudges each input, and whether the tiny model
+- Open: tuning what raises and lowers a probe's mood (first guesses in the simulator), and whether the tiny model
   fits in flash beside BobNet's own firmware.
 
 ## Lessons carried over from Tic-Tac-Toe (Project 1)
@@ -296,7 +294,7 @@ Each step names the old README "Update" it comes from, so nothing from the first
   network faces the same ones. Done: `lib/BobSim`, see [simulator.md](simulator.md). (Update 1)
 - [ ] **b. Probe brain.** Evolve the 9-6-3 network (`Mlp<9, 6, 3>` from NeuroEvo) in the simulator on the PC,
   then on one SuperMini; measure speed and memory on the board; save the champion in NVS (flash).
-  Input 8 is the ore in the hold; input 9 is still open and stays at 0. (Updates 3, 4, 5)
+  Inputs 8 and 9 are ore and mood. (Updates 3, 4, 5)
 - [ ] **c. BobNet radio.** The N16R8 gateway finds probes by broadcast, sets the TICK, sends environment events
   (space anomaly, alien encounter) and collects each probe's position and choice. Starts from the Project 1
   ESP-NOW protocol (sequence numbers, retries, 250-byte limit), with the Project 1 radio lessons: paced

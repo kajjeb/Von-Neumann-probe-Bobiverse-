@@ -24,10 +24,15 @@ map would change the distances between stars. Flights follow the straight line b
 ## Inputs
 | # | Input | In the simulator |
 |---|---|---|
-| 1-5 | ambition, ego, fear, curiosity, brotherhood | 0 to 127, drawn from the seed, constant for the run (placeholder) |
+| 1, 2, 4, 5 | ambition, ego, curiosity, brotherhood | 0 to 127, fixed at birth (drawn from the seed) |
+| 3 | fear | 0 to 127, starts at 0: hits and encounters raise it, then it fades |
 | 6-7 | space anomaly, extra-terrestrial encounter | 127 when the current star has one, else 0 |
 | 8 | ore in the hold | 0 empty to 127 full |
-| 9 | not chosen yet | always 0 |
+| 9 | mood | -127 to 127, starts at 0: new stars, ore and copies raise it, hits lower it, then it fades |
+
+**Mood and fear (first guesses, kajjeb to tune):** both lose 1/16 of their value each TICK. Mood (-100 to 100):
+new star +20, copy finished +40, ore mined +2, hit -30. Fear (0 to 127): hit +40, arriving at an encounter +20,
+times a fixed fear tolerance of the probe (about 0.5 to 1.5), which is not an input.
 
 ## Try it
 ```

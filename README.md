@@ -74,7 +74,7 @@ Lettered like Project 1. Each step names the "Update" of the first README roadma
   network faces the same ones. Done: `lib/BobSim`, see [doc/simulator.md](doc/simulator.md). (Update 1)
 - [ ] **b. Probe brain.** Evolve the 9-6-3 network (`Mlp<9, 6, 3>` from NeuroEvo) in the simulator on the PC,
   then on one SuperMini; measure speed and memory on the board; save the champion in NVS (flash).
-  Input 8 is the ore in the hold; input 9 is still open and stays at 0. (Updates 3, 4, 5)
+  Inputs 8 and 9 are ore and mood. (Updates 3, 4, 5)
 - [ ] **c. BobNet radio.** The N16R8 gateway finds probes by broadcast, sets the TICK, sends environment events
   (space anomaly, alien encounter) and collects each probe's position and choice. Starts from the Project 1
   ESP-NOW protocol (sequence numbers, retries, 250-byte limit). (Updates 2, 3)
@@ -98,7 +98,7 @@ Lettered like Project 1. Each step names the "Update" of the first README roadma
   resource counts; the site gets a Helpers tab. Design in [doc/plan.md](doc/plan.md), "Helpers". (Updates 10, 11)
 - [ ] **i. Planets and 3D.** Missions down into planets' gravity wells with planet scans, and a 3D universe
   that starts from Earth, with gravity wells and spin. (Updates 6, 11, 12)
-- [ ] **j. Creature brains.** A mood score on each probe nudges its changing inputs; BobNet writes the journal
+- [ ] **j. Creature brains.** A mood score on each probe feeds its network; BobNet writes the journal
   from prewritten sentences first, then with a tiny model on the board. Design in [doc/plan.md](doc/plan.md),
   "Creature brains".
 
@@ -142,11 +142,9 @@ node tools/make-stars.mjs     # only after changing data/stars.json
 Updated 2026-12-28.
 
 ### Now
-- [ ] Step b, the probe brain. Input 9 is still open; input 8 is the ore in the hold.
+- [ ] Step b, the probe brain: evolve the 9-6-3 network in the simulator.
 
 ### Open questions (not decided)
-- The ninth network input (eight are named: ambition, ego, fear, curiosity, probe brotherhood, space anomaly, extra-terrestrial encounter, ore).
-- Which personality inputs are fixed at birth and which change over time (likely "natural behaviour").
 - How many probes fit on one node (to measure in steps b and d).
 - The StarMap layout (rework in step f; kajjeb to look at options, the fan map can give ideas).
 - The five founders' names (examples so far: Bob, Riker, Bill, Mario).

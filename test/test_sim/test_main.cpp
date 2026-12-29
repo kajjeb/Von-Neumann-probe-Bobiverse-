@@ -106,7 +106,8 @@ void test_inputs() {
     sim.inputs(in);
     TEST_ASSERT_EQUAL(0, in[kAnomaly]);   // Sol is quiet
     TEST_ASSERT_EQUAL(0, in[kOre]);
-    TEST_ASSERT_EQUAL(0, in[kSpare]);
+    TEST_ASSERT_EQUAL(0, in[kMood]);
+    TEST_ASSERT_EQUAL(0, in[kFear]);
     for (int i = 0; i < kNumTraits; i++) TEST_ASSERT_GREATER_OR_EQUAL(0, in[i]);
     sim.step(Action::kTravel);
     while (sim.at() < 0) sim.step(Action::kExplore);
@@ -125,6 +126,36 @@ void test_ore_input_follows_the_hold() {
     TEST_ASSERT_EQUAL(sim.ore() * kInputOn / kMaxOre, in[kOre]);
 }
 
+void test_mood_and_fear_move_and_fade() {
+    Sim sim(1, calm());
+    sim.step(Action::kTravel);
+    while (sim.at() < 0) sim.step(Action::kExplore);
+    TEST_ASSERT_GREATER_THAN(0, sim.mood());   // a new star
+    Rules r;
+    r.maxHazard = 100;
+    r.startStar = 1;
+    int8_t in[kNumInputs];
+    for (uint32_t seed = 1; seed <= 20; seed++) {
+        Sim hurt(seed, r);
+        const int8_t ambition = (hurt.inputs(in), in[kAmbition]);
+        while (hurt.hull() == kFullHull && !hurt.done()) hurt.step(Action::kExplore);
+        if (hurt.done()) continue;
+        hurt.inputs(in);
+        TEST_ASSERT_GREATER_THAN(0, in[kFear]);
+        TEST_ASSERT_LESS_THAN(0, in[kMood]);
+        TEST_ASSERT_EQUAL(ambition, in[kAmbition]);   // fixed at birth
+    }
+    Rules quiet = calm();
+    quiet.alienPercent = 100;
+    Sim scared(3, quiet);
+    scared.step(Action::kTravel);
+    while (scared.at() < 0) scared.step(Action::kExplore);
+    const int before = scared.fear();
+    TEST_ASSERT_GREATER_THAN(0, before);
+    for (int t = 0; t < 100; t++) scared.step(Action::kExplore);
+    TEST_ASSERT_EQUAL(0, scared.fear());
+}
+
 int main(int, char**) {
     UNITY_BEGIN();
     RUN_TEST(test_distances_are_the_real_ones);
@@ -135,5 +166,6 @@ int main(int, char**) {
     RUN_TEST(test_hazards_can_end_a_run);
     RUN_TEST(test_inputs);
     RUN_TEST(test_ore_input_follows_the_hold);
+    RUN_TEST(test_mood_and_fear_move_and_fade);
     return UNITY_END();
 }
