@@ -33,3 +33,10 @@ Networks (weights) are never sent. BobNet's firmware and Project 1's ignore each
 - **Repair bots** (from Bob1's starting kit) mend 1 hull a TICK in the live flight, so it does not end just
   because hits add up. Training is unchanged.
 - **Copies are only counted.** Real copies are step d.
+
+## On the boards (2026-12-28)
+BobNet (ADAC, firmware 2.3.1) and Bob1 (SuperMini 6374, 2.3.0), one TICK every 30 s:
+- Bob1 found BobNet on channel 1 and reported after every TICK; no send was refused.
+- He flew from Sol to Alpha Centauri in 5 TICKs, then on to Barnard's Star.
+- An alien encounter at Barnard's Star raised his fear to 14 when he arrived.
+- Not tested yet: losing BobNet and catching up, and more than one probe.
