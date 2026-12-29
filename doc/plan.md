@@ -289,7 +289,7 @@ Letters are the steps below.
 
 | Phase | Name | What the site gains | Needs |
 | --- | --- | --- | --- |
-| 1 | First flights | flight trails, arrival log, stars visited | steps b and f |
+| 1 | First flights | flight trails, arrival log, stars visited, each probe's starting kit (below) | steps b and f |
 | 2 | The workshop | a tech page that fills in with drive, scanner and printer | tech milestones (not in the plan yet) |
 | 3 | Copies | family tree, drift distance, new biographies | step d |
 | 4 | One network | relays on the map, late news, "gone quiet" marks, fleet meetings | step c |
@@ -301,6 +301,30 @@ Letters are the steps below.
 | 10 | Shortcuts | star-to-star gates, long expeditions, a far-off danger | step g |
 
 Phases 3 and 4 may swap, since radio (step c) comes before copies (step d).
+
+**Starting kit (phase 1, also a proposal).** What the site would show each probe setting out with:
+- a sublight reactionless drive (about 2 g)
+- a long-range scanner
+- mining drones
+- repair bots
+- printers
+- an assistant program
+- the ability to copy itself
+
+**Kits for later phases (proposal).** The tech and abilities the fleet would gain in each phase; where each one
+sits is a first guess.
+
+| Phase | Gained |
+| --- | --- |
+| 2 The workshop | scout drones, a hidden spare reactor, a signal jammer, engines that move asteroids |
+| 3 Copies | new minds with names they choose, drift, backups that can revive a lost probe |
+| 4 One network | instant radio through relays, a shared virtual meeting room, backups sent by radio |
+| 5 Helpers and new bodies | simple helper minds, remote bodies (animal-shaped first, then human-shaped) |
+| 6 Neighbours | hidden watch drones, translation, orbiting farms, colony ships, planet warming, floating cities |
+| 7 The long threat | radiation shields, decoys, scouts disguised as rocks, salvaged alien power, a giant rescue ship |
+| 8 Drifting apart | separate networks, new passwords, far backup stations, checks before waking a saved probe |
+| 9 Thinking machines | lifelike local bodies, shape-changing robot swarms, minds grown instead of written |
+| 10 Shortcuts | gates built in pairs (one end flown the slow way), chains of hops, a star-surveying telescope |
 
 ## Branches and versions
 - Branches: `step2a-<topic>` to `step2j-<topic>` after the step they belong to (for example `step2a-simulator`),
