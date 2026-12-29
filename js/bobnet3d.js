@@ -105,6 +105,7 @@ export function buildMap(canvas, stars, fleet, colors, onSelect) {
   const busy = new Set();           // stars with a probe or a site: their names stay shown
   for (const p of fleet.probes) for (const k of ["at", "from", "to"]) if (p[k]) busy.add(p[k]);
   for (const s of fleet.sites || []) busy.add(s.star);
+  for (const p of fleet.probes) for (const n of p.trail || []) busy.add(n);
   ready.push(model("map_star_marker_pin").then((pinSrc) => {
     const pb = new THREE.Box3().setFromObject(pinSrc), ph = pb.max.y - pb.min.y;
     for (const st of stars) {
@@ -143,6 +144,13 @@ export function buildMap(canvas, stars, fleet, colors, onSelect) {
       } else if (P[p.at]) {
         pos = P[p.at].clone().add(new THREE.Vector3(-0.07, 0.04, 0.05 * (i % 3 - 1)));
       } else return;
+      // The flight trail: every star reached, in order, then where the probe is now.
+      const past = (p.trail || []).map((n) => P[n]).filter(Boolean);
+      if (past.length) {
+        const end = p.state === "travel" ? pos : P[p.at];
+        scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([...past, end]),
+          new THREE.LineBasicMaterial({ color: col, transparent: true, opacity: 0.55 })));
+      }
       const w = new THREE.Group();
       const inner = tok.clone(); inner.position.sub(tb.getCenter(new THREE.Vector3()));
       const holder = new THREE.Group(); holder.add(inner); holder.scale.setScalar(0.12 / ts.y); holder.rotation.x = -Math.PI / 2;

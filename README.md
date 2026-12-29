@@ -44,9 +44,9 @@ Von-Neumann-probe-Bobiverse-/   repository root
   lib/BobBrain/                 the probe's 9-6-3 network and its score
   src/sim_demo/                 PC program comparing simple policies
   src/train/                    PC program that evolves a brain
-  lib/BobLink/                  radio messages, BobNet's side and the probe's side, the live flight
+  lib/BobLink/                  radio messages, BobNet's and the probe's side, the live flight, the website file
   src/probe/                    SuperMini firmware: evolves a brain, flies in BobNet's world
-  src/gateway/                  N16R8 firmware: BobNet, the world's clock, events and radio
+  src/gateway/                  N16R8 firmware: BobNet, the world's clock, events, radio and uploads
   COMMANDS.md, CHANGELOG.md     terminal commands, firmware versions
   tools/flash.sh, monitor.sh    one command per board (tools/boards.sh lists the boards)
   test/                         simulator, brain and radio tests
@@ -56,7 +56,7 @@ Von-Neumann-probe-Bobiverse-/   repository root
   js/bobnet3d.js                3D star-chart table (three.js); bundled into js/bobnet3d.bundle.js
   data/stars.json               26 real nearby stars (RA, Dec, distance) from a public catalogue
   data/names.json               names probes pick from at birth (bare names + source tag)
-  data/fleet/                   sample fleet files (index.json + one file per upload)
+  data/fleet/                   sample fleet file (the live one is on the `data` branch)
   assets/meshy/                 Meshy prompts (sections A-F, copy-paste text)
   assets/models/                23 web-ready 3D models (GLB)
   assets/previews/              preview images

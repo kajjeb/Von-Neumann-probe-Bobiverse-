@@ -4,6 +4,7 @@
 #include <vector>
 
 #include "BobNet.h"
+#include "FleetFile.h"
 #include "Life.h"
 #include "ProbeLink.h"
 
@@ -106,6 +107,7 @@ struct Pair {
                 if (life.advance(t, 3, travel, nullptr) || !born) {
                     Report r = {};
                     life.fill(r);
+                    memcpy(r.name, "Bob1", 4);
                     link.setReport(r);
                     link.report(now, 0);
                 }
@@ -153,6 +155,35 @@ void test_a_commanded_event_starts_with_the_next_tick() {
     TEST_ASSERT_EQUAL(BobNet::kEventTicks, net.world().eventLeft);
 }
 
+// The website file records the flight: departure, arrival and the stars passed through.
+void test_fleet_file_records_the_flight() {
+    static Chronicle log;
+    log.startWorld(99);
+    Pair p;
+    World w;
+    w.seed = 99;
+    w.intervalS = 10;
+    p.net.begin(w, 0);
+    for (int i = 0; i < 40; i++) {
+        p.run(5000);
+        if (p.net.probes()) log.note(p.net.probe(0).mac, p.net.probe(0).last, 1800000000u + i);
+    }
+    const Track* t = log.find(kProbe);
+    TEST_ASSERT_NOT_NULL(t);
+    TEST_ASSERT_TRUE(t->trailLen > 1);
+    TEST_ASSERT_EQUAL(0, t->trail[0]);
+    const std::string json = fleetJson(p.net, log, "2.6.0", 1800000000u);
+    TEST_ASSERT_TRUE(json.find("\"kind\":\"arrival\"") != std::string::npos);
+    TEST_ASSERT_TRUE(json.find("\"trail\":[\"Sol\",") != std::string::npos);
+    FILE* f = fopen("/tmp/fleet-test.json", "w");
+    if (f) {
+        fputs(json.c_str(), f);
+        fclose(f);
+    }
+    log.startWorld(100);
+    TEST_ASSERT_EQUAL(0, log.entryCount);
+}
+
 int main(int, char**) {
     UNITY_BEGIN();
     RUN_TEST(test_life_is_born_then_catches_up);
@@ -160,6 +191,7 @@ int main(int, char**) {
     RUN_TEST(test_event_reaches_the_inputs);
     RUN_TEST(test_probe_joins_and_follows_ticks);
     RUN_TEST(test_a_commanded_event_starts_with_the_next_tick);
+    RUN_TEST(test_fleet_file_records_the_flight);
     UNITY_END();
     return 0;
 }
