@@ -38,8 +38,8 @@
 
 using namespace boblink;
 
-// ---- Seconds between TICKs: change this and flash again. 30 while testing; 3600 = one hour. ----
-static constexpr uint32_t kTickSeconds = 30;
+// ---- Seconds between TICKs: change this and flash again. 300 = five minutes; 3600 = one hour. ----
+static constexpr uint32_t kTickSeconds = 300;
 // ---- Seconds between uploads to the website. 600 = ten minutes; do not go much under that. ----
 static constexpr uint32_t kUploadSeconds = 600;
 

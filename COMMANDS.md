@@ -70,14 +70,14 @@ between 30 s and one-hour TICKs, `a` alien encounter and `n` space anomaly where
 Lines starting with `:`, then Enter: `:every N` (seconds between TICKs), `:alien [star]`, `:anomaly [star]`,
 `:newworld` (every probe starts a new life).
 
-**TICK length:** `kTickSeconds` near the top of `src/gateway/main.cpp`, 30 while testing (3600 = one hour). Change
+**TICK length:** `kTickSeconds` near the top of `src/gateway/main.cpp`, 300 (five minutes) for now (3600 = one hour). Change
 it and flash again. `f` and `:every` change it only until the gateway restarts.
 
 Expect `[boot] bobnet 2.6.0, flash 16 MB, PSRAM 8 MB`, then `[probe] joined:` once Bob1 finds it, and
 `[tick]` lines.
 
-**For step c:** flash both boards, keep both monitors open, Within a minute
-Bob1 should report a move after each TICK.
+**For step c:** flash both boards, keep both monitors open, Bob1 should report a move
+after each TICK (`t` for one at once).
 
 ### Website upload (step f), set up once
 1. Make the branch the gateway writes to:
