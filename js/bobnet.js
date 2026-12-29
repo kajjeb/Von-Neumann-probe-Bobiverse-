@@ -45,7 +45,8 @@ const LIVE = "https://raw.githubusercontent.com/kajjeb/Von-Neumann-probe-Bobiver
 
 async function loadFleet() {
   try {
-    const r = await fetch(LIVE);
+    // no-store: the browser must not reuse its own copy, which can be minutes old.
+    const r = await fetch(LIVE, { cache: "no-store" });
     if (r.ok) return await r.json();
   } catch (e) {
     console.warn("No live fleet file:", e);
