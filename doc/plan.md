@@ -311,9 +311,11 @@ This starts the fleet from one founder, Bob1, in place of five founders, one per
 | 9 | Thinking machines | BobNet writes its own journal, search for a lost probe | j |
 | 10 | Shortcuts | star-to-star gates, long expeditions, a far-off danger | g |
 
+**A copy on a new board, before the radio (kajjeb, 2026-12-28).** When the board is flashed, it gets the copy's
+name and fixed-at-birth inputs over USB, and trains its own network there. Networks still never go over ESP-NOW,
+and a probe does not move between nodes.
+
 **Open:**
-- How a copy gets onto another board before the radio exists (phases 2 and 3). Networks still never go over
-  ESP-NOW, and a probe does not move between nodes.
 - How the site gets its data before BobNet exists (phases 1 to 3).
 
 **Starting kit (phase 1).** Bob1's "tech":
