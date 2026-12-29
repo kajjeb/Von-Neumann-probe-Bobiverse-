@@ -43,6 +43,8 @@ Von-Neumann-probe-Bobiverse-/   repository root
   lib/BobBrain/                 the probe's 9-6-3 network and its score
   src/sim_demo/                 PC program comparing simple policies
   src/train/                    PC program that evolves a brain
+  src/probe/                    SuperMini firmware: evolves a brain on the board
+  COMMANDS.md, CHANGELOG.md     flash commands, firmware versions
   test/                         simulator and brain tests
   index.html, style.css         the BobNet site
   js/bobnet.js                  site logic: loads data/fleet/, switches tabs, runs the StarMap tab
@@ -148,7 +150,7 @@ node tools/make-stars.mjs     # only after changing data/stars.json
 Updated 2026-12-28.
 
 ### Now
-- [ ] Step b, the probe brain: the PC part is done ([doc/brain.md](doc/brain.md)); next, evolve it on a SuperMini.
+- [ ] Step b, the probe brain: the PC part is done ([doc/brain.md](doc/brain.md)); the SuperMini firmware is written ([COMMANDS.md](COMMANDS.md)), its speed and memory not measured yet.
 
 ### Open questions (not decided)
 - How many probes fit on one node (to measure in steps b and d).

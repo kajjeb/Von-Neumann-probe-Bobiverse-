@@ -1,0 +1,29 @@
+# Builds the SuperMini firmware and runs the PC tests on GitHub for every pull request, so a build
+# error shows before anyone flashes a board. It never touches a board.
+name: build
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      # platformio.ini expects the engine next to this repository, as NeuroEvo/.
+      - uses: actions/checkout@v4
+        with:
+          path: bobiverse
+      - uses: actions/checkout@v4
+        with:
+          repository: kajjeb/NeuroEvo
+          path: NeuroEvo
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install platformio
+      - run: pio test -e native
+        working-directory: bobiverse
+      - run: pio run -e probe
+        working-directory: bobiverse
