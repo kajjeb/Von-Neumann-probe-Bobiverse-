@@ -122,7 +122,7 @@ function buildStarMap(root, stars, fleet, onProbe) {
     for (const [x, y, r, a] of dust) dot(x * w, y * h, r, `rgba(200,215,255,${a})`, 0);
 
     // Distance rings in the plane through the Sun.
-    for (const ly of [10, 20, 30]) {
+    for (const ly of [10, 20, 30, 40]) {
       const ring = Array.from({ length: 121 }, (_, i) => project([ly * Math.cos(i / 120 * 6.2832), ly * Math.sin(i / 120 * 6.2832), 0]));
       path(ring, "#4a78b8", 1, [], 0.35);
       const [x, y] = project([ly * Math.cos(-1.2), ly * Math.sin(-1.2), 0]);

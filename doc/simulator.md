@@ -1,6 +1,6 @@
 # The simulator (step a)
 
-`lib/BobSim` plays one probe living among the 26 real stars of `data/stars.json`. It has no Arduino code, so it
+`lib/BobSim` plays one probe living among the 56 real stars of `data/stars.json`. It has no Arduino code, so it
 runs in PC tests now and on a SuperMini at step b. It uses whole numbers only, so PC and board give the same results.
 
 ## How a run works
@@ -40,7 +40,7 @@ BobNet reports something at an old one.
 
 A star's **potential** (0 to 100) is in `data/stars.json`, which also says how it is scored: sun-like and orange
 stars, belts of dust and rubble, planets and metals count for it. A potential of 65 or more puts it on the survey
-list: today Epsilon Eridani, Tau Ceti and 82 Eridani. Alpha Centauri scores 60: it loses points as a close double
+list: today Epsilon Eridani, 61 Virginis, Tau Ceti and 82 Eridani. Alpha Centauri scores 60: it loses points as a close double
 star. The weights are first guesses, at the top of `lib/BobSim/src/BobSim.h`.
 
 ## Inputs

@@ -54,6 +54,14 @@ changed, so these numbers do not compare with the table above. Retrained the sam
 | hand rule | 74% | 6.5 | 3.9 | 79.0 | 3.8 / 3.9 | 93% / 3% / 2% |
 | always travel | 100% | 20.9 | 0.0 | 82.7 | 0.0 / 0.0 | 0% / 100% / 0% |
 
+With 56 stars instead of 26 (same day), retrained the same way:
+
+| Policy | Alive | Stars | Copies | Points | Copies, low / high ambition | Chose explore / travel / replicate |
+|---|---|---|---|---|---|---|
+| evolved brain | 95% | 16.5 | 2.7 | 106.1 | 2.1 / 3.4 | 11% / 18% / 69% |
+| hand rule | 71% | 6.9 | 3.9 | 79.9 | 3.9 / 3.9 | 93% / 4% / 2% |
+| always travel | 100% | 24.2 | 0.0 | 92.6 | 0.0 / 0.0 | 0% / 100% / 0% |
+
 ## On the SuperMini (board 6374, firmware 2.2.0, 2026-12-28)
 Speed and memory, first readings from the first two generations:
 
