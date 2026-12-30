@@ -52,7 +52,7 @@ static neuroevo::PreferencesStorage storage("bobnet");
 static EspNowRadio radio;
 static BobNet net(radio);
 static Chronicle chronicle;   // trail and journal for the website
-static constexpr const char* kLogKey = "log1";   // change the number if boblink::Chronicle changes
+static constexpr const char* kLogKey = "log2";   // change the number if boblink::Chronicle changes
 static uint32_t lastTickMs = 0, nextUploadMs = 0, lastDrawMs = 0;
 static bobmap::StarMap starMap;
 static bool redraw = true;   // the screen is out of date

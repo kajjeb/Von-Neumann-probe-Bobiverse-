@@ -389,7 +389,7 @@ private:
     }
 
     // Probe names first, then the stars that matter, so they win the free spots. The other stars are
-    // named only when zoomed in: all 26 names at once do not fit on this screen.
+    // named only when zoomed in: all the names at once do not fit on this screen.
     void names(Canvas& c, const Scene& sc) {
         for (int i = 0; i < sc.count; i++) label(c, sc.probes[i].name, spot_[i].x, spot_[i].y, kProbeColours[i]);
         StarSet important = sc.visited | sc.anomaly | sc.alien;

@@ -193,7 +193,7 @@ The M5Stack CoreP4X has no working ESP-NOW with official firmware, so it is not 
 - Its own GitHub Pages site, separate from the Tic Tac Toe Stadium (kajjeb chose two repos, two sites).
 - Look: the "intranet café" idea (late-1990s cybercafé, green text, guestbook) moved here from Project 1,
   combined with a 3D star-chart table (see `assets/`).
-- Map on **real star positions**: `data/stars.json` lists 26 real stars within about 34 light years,
+- Map on **real star positions**: `data/stars.json` lists 56 real stars within about 41 light years,
   from public catalogue values (right ascension, declination, distance). Our own list: the
   CC BY-SA bobiverse-map fork is not used, so its licence does not apply here.
   Visual reference for layout and which systems matter in the books: the fan map at

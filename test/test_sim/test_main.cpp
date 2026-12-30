@@ -48,10 +48,9 @@ void test_same_seed_same_world_and_result() {
 void test_travel_takes_time() {
     Sim sim(1, calm());
     const int hop = sim.nextStar();
-    TEST_ASSERT_EQUAL(find("Alpha Centauri"), hop);   // the nearest star to Sol
     sim.step(Action::kTravel);
     TEST_ASSERT_EQUAL(-1, sim.at());
-    for (int t = 1; t < 5; t++) sim.step(Action::kReplicate);   // ignored while flying
+    for (int t = 1; t < ticksFor(0, hop, calm()); t++) sim.step(Action::kReplicate);   // ignored while flying
     TEST_ASSERT_EQUAL(hop, sim.at());
     TEST_ASSERT_EQUAL(2, sim.outcome().starsVisited);
     TEST_ASSERT_EQUAL(0, sim.outcome().blocked);
@@ -156,6 +155,80 @@ void test_mood_and_fear_move_and_fade() {
     TEST_ASSERT_EQUAL(0, scared.fear());
 }
 
+// The first hop from Sol of 200 different probes in one world: how many stars get picked, and how
+// far the hop is on average for the probes a test keeps.
+template <class Keep>
+static int32_t meanFirstHop(Keep keep) {
+    int64_t total = 0;
+    int n = 0;
+    for (uint32_t probe = 1; probe <= 200; probe++) {
+        Sim sim(7, calm());
+        sim.setPersonality(probe);
+        if (!keep(sim)) continue;
+        total += distance(0, sim.nextStar());
+        n++;
+    }
+    TEST_ASSERT_GREATER_THAN(0, n);
+    return (int32_t)(total / n);
+}
+
+void test_inputs_shape_the_destination() {
+    bool picked[kNumStars] = {};
+    int different = 0;
+    for (uint32_t probe = 1; probe <= 200; probe++) {
+        Sim sim(7, calm());
+        sim.setPersonality(probe);
+        const int to = sim.nextStar();
+        TEST_ASSERT_NOT_EQUAL(0, to);
+        if (!picked[to]) different++;
+        picked[to] = true;
+    }
+    TEST_ASSERT_GREATER_THAN(1, different);   // not all probes head the same way
+    // Ego goes further out than brotherhood.
+    const int32_t proud = meanFirstHop([](const Sim& s) { return s.trait(kEgo) - s.trait(kBrotherhood) > 64; });
+    const int32_t loyal = meanFirstHop([](const Sim& s) { return s.trait(kBrotherhood) - s.trait(kEgo) > 64; });
+    TEST_ASSERT_GREATER_THAN(loyal, proud);
+}
+
+void test_survey_is_the_potential_until_visited() {
+    Sim sim(9, calm());
+    for (int s = 1; s < kNumStars; s++) TEST_ASSERT_EQUAL(kStars[s].potential, sim.surveyOre(s));
+    const int to = sim.nextStar();
+    sim.step(Action::kTravel);
+    while (sim.at() < 0) sim.step(Action::kExplore);
+    TEST_ASSERT_EQUAL(sim.system(to).ore, sim.surveyOre(to));
+}
+
+// Epsilon Eridani, not the nearer Alpha Centauri, is the usual first flight from Sol.
+void test_most_probes_head_for_the_survey_list() {
+    int picks[kNumStars] = {}, best = 0;
+    for (uint32_t probe = 1; probe <= 200; probe++) {
+        Sim sim(7, calm());
+        sim.setPersonality(probe);
+        picks[sim.nextStar()]++;
+    }
+    for (int s = 0; s < kNumStars; s++)
+        if (picks[s] > picks[best]) best = s;
+    TEST_ASSERT_EQUAL_STRING("Epsilon Eridani", kStars[best].name);
+}
+
+void test_a_reported_event_draws_the_curious() {
+    int drawn = 0, curious = 0;
+    for (uint32_t probe = 1; probe <= 200; probe++) {
+        Sim sim(7, calm());
+        sim.setPersonality(probe);
+        if (sim.trait(kCuriosity) < 100) continue;
+        curious++;
+        const int usual = sim.nextStar();
+        const int before = sim.appeal(usual);
+        sim.setEvent(usual, true, false);
+        TEST_ASSERT_GREATER_THAN(before, sim.appeal(usual));
+        drawn++;
+    }
+    TEST_ASSERT_GREATER_THAN(0, curious);
+    TEST_ASSERT_EQUAL(curious, drawn);
+}
+
 int main(int, char**) {
     UNITY_BEGIN();
     RUN_TEST(test_distances_are_the_real_ones);
@@ -167,5 +240,9 @@ int main(int, char**) {
     RUN_TEST(test_inputs);
     RUN_TEST(test_ore_input_follows_the_hold);
     RUN_TEST(test_mood_and_fear_move_and_fade);
+    RUN_TEST(test_inputs_shape_the_destination);
+    RUN_TEST(test_survey_is_the_potential_until_visited);
+    RUN_TEST(test_most_probes_head_for_the_survey_list);
+    RUN_TEST(test_a_reported_event_draws_the_curious);
     return UNITY_END();
 }

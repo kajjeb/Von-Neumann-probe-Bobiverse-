@@ -1,17 +1,18 @@
 # The simulator (step a)
 
-`lib/BobSim` plays one probe living among the 26 real stars of `data/stars.json`. It has no Arduino code, so it
+`lib/BobSim` plays one probe living among the 56 real stars of `data/stars.json`. It has no Arduino code, so it
 runs in PC tests now and on a SuperMini at step b. It uses whole numbers only, so PC and board give the same results.
 
 ## How a run works
 - Time moves in TICKs. When the probe is free, its policy sees the 9 inputs and picks one of 3 actions.
 - **Explore:** mine up to 10 ore from the star (ore stands for all building material).
-- **Travel:** code picks the target: the nearest star not visited yet. 1 TICK per light year. Probes need no fuel
-  (kajjeb, 2026-12-28).
+- **Travel:** code picks the target from the probe's inputs (see "Where a probe goes"). 1 TICK per light year.
+  Probes need no fuel (kajjeb, 2026-12-28).
 - **Replicate:** costs 60 ore and takes 6 TICKs. The copy is only counted; populations come at step d.
 - Choosing to replicate without enough ore becomes an explore.
 - **Hazards:** each star but Sol has a 0 to 5 percent chance per TICK of a hit (10 to 30 off a hull of 100). At 0 the
   probe is lost. Flying is safe.
+- **Ore:** a star holds 0 to 100, half from its real-life potential and half luck.
 - **Seeds:** a seed fixes each star's ore, hazard, anomaly and encounter, the probe's five personality values and the
   luck at each star and TICK. Every policy tried on the same seed meets the same world and the same dice.
 
@@ -20,6 +21,27 @@ a run returns TICKs alive, stars visited, copies, ore and distance, and step b t
 
 The steering and thrust of `2D Ship on M5Stack.ino` are not carried over: the network does not steer, and a flat
 map would change the distances between stars. Flights follow the straight line between two stars in 3D.
+
+## Where a probe goes
+The brain only says "travel". Code then gives every star a score and the probe flies to the best one (kajjeb chose
+this over a second network, 2026-12-29). Only stars not visited yet count, unless the probe is frightened or low, or
+BobNet reports something at an old one.
+
+| What | Effect |
+|---|---|
+| every light year of flight | against the star |
+| a star not visited yet | for it, more with curiosity |
+| on the **survey list** | a head start, so the closest promising star usually wins |
+| expected ore | for it, more with ambition and with an empty hold |
+| ego / brotherhood | far from Sol / close to Sol |
+| fear | towards stars known to be safe, away from encounters |
+| mood | high: farther; low: back to familiar places |
+| an anomaly or encounter BobNet reports | draws the curious; an encounter repels the fearful |
+
+A star's **potential** (0 to 100) is in `data/stars.json`, which also says how it is scored: sun-like and orange
+stars, belts of dust and rubble, planets and metals count for it. A potential of 65 or more puts it on the survey
+list: today Epsilon Eridani, 61 Virginis, Tau Ceti and 82 Eridani. Alpha Centauri scores 60: it loses points as a close double
+star. The weights are first guesses, at the top of `lib/BobSim/src/BobSim.h`.
 
 ## Inputs
 | # | Input | In the simulator |

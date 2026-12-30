@@ -56,7 +56,7 @@ Von-Neumann-probe-Bobiverse-/   repository root
   js/pages.js                   the text pages (home, Events, History, Biographies, Factions, Council)
   js/starmap.js                 the StarMap: stars, probes, trails and replay on a 2D canvas
   js/bobnet3d.js                header sign, avatars and gateway face (three.js); bundled into js/bobnet3d.bundle.js
-  data/stars.json               26 real nearby stars (RA, Dec, distance) from a public catalogue
+  data/stars.json               56 real stars (position, data, potential) from public sources
   data/names.json               names probes pick from at birth (bare names + source tag)
   data/fleet/                   sample fleet file (the live one is on the `data` branch)
   assets/meshy/                 Meshy prompts (sections A-F, copy-paste text)
@@ -74,7 +74,7 @@ Project 2 started on 2026-12-28, after Project 1 (Tic-Tac-Toe) was done.
 ### Ready so far (done)
 - [x] Plan with everything decided and still open: [doc/plan.md](doc/plan.md) (PR 1).
 - [x] Meshy prompts and 23 web-ready 3D models: BobNet signs and relays, star-chart table, map pins and scenery, probes in four states, four probe avatars (PRs 1 and 2).
-- [x] 26 real nearby stars for the map, from a public catalogue (PR 1).
+- [x] 26 real nearby stars for the map, from a public catalogue (PR 1); 56 since 2026-12-29.
 - [x] First BobNet site: 3D star-chart table, fleet, avatars and journal, running on sample data (PR 3).
 - [x] GitHub Pages on (2026-12-09): https://kajjeb.github.io/Von-Neumann-probe-Bobiverse-/
 - [x] Plan: lettered steps a-i (PR 5); nodes, founders and replication on the node (kajjeb, 2026-12-09); one founder, Bob1, since 2026-12-28.
