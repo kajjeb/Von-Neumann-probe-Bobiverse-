@@ -45,11 +45,12 @@ Von-Neumann-probe-Bobiverse-/   repository root
   src/sim_demo/                 PC program comparing simple policies
   src/train/                    PC program that evolves a brain
   lib/BobLink/                  radio messages, BobNet's and the probe's side, the live flight, the website file
+  lib/BobMap/                   the star map on BobNet's screen, no Arduino code
   src/probe/                    SuperMini firmware: evolves a brain, flies in BobNet's world
-  src/gateway/                  N16R8 firmware: BobNet, the world's clock, events, radio and uploads
+  src/gateway/                  N16R8 firmware: BobNet, the world's clock, events, radio, screen and uploads
   COMMANDS.md, CHANGELOG.md     terminal commands, firmware versions
   tools/flash.sh, monitor.sh    one command per board (tools/boards.sh lists the boards)
-  test/                         simulator, brain and radio tests
+  test/                         simulator, brain, radio and map tests
   index.html, style.css         the BobNet site
   js/bobnet.js                  site logic: loads data/fleet/, switches tabs, runs the StarMap tab
   js/pages.js                   the text pages (home, Events, History, Biographies, Factions, Council)
@@ -94,6 +95,7 @@ Lettered like Project 1. Each step names the "Update" of the first README roadma
   fixed-at-birth inputs; measure how many probes fit. (Update 9, self-replication)
 - [ ] **e. BobNet screen.** 2D fleet map on the 2.8" ILI9341 with touch (reuse the Project 1 gateway display),
   flight-path tails behind each probe, and the "A Bob is born!" arrival sound. (Update 6, tails from Update 9)
+  Map written (gateway 2.6.2, `lib/BobMap`), not yet tried on the board; the sound is still to do.
 - [ ] **f. BobNet site live.** GitHub Pages is on (2026-12-09); tabs for BobNet, StarMap, Events, Bobiverse
   (History, Biographies, Factions), The Council and The Project; BobNet uploads one fleet file per TICK
   (`doc/data-format.md`), GitHub only, no server, as the Tic Tac Toe Stadium does; probes on the 3D star-chart

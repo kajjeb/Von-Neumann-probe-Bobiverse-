@@ -1,5 +1,8 @@
 // Firmware for BobNet, the ESP32-S3 N16R8 gateway (board ADAC): the world's clock and events, the radio
-// to the probes (step c) and the uploads to the website (step f). The screen (step e) is not here yet.
+// to the probes (step c), the star map on the screen (step e) and the uploads to the website (step f).
+//
+// Screen: tap a star or probe to see it and centre on it, tap empty space to go back to Sol, drag to
+// turn, - and + zoom. Hold a finger on it at power-up to calibrate the touch again.
 //
 // Words: TICK = the world's clock step. NVS = Non-Volatile Storage, the ESP32's small key-value area
 // in flash. MAC = a board's radio address.
@@ -29,9 +32,10 @@
 #include "FleetFile.h"
 #include "PreferencesStorage.h"
 #include "RadioCare.h"
+#include "Screen.h"
 #include "Upload.h"
 
-#define FW_VERSION "2.6.1"
+#define FW_VERSION "2.6.2"
 #ifndef BOB_CHANNEL
 #define BOB_CHANNEL 1   // WiFi channel; probes search all 13 for it
 #endif
@@ -49,7 +53,9 @@ static EspNowRadio radio;
 static BobNet net(radio);
 static Chronicle chronicle;   // trail and journal for the website
 static constexpr const char* kLogKey = "log2";   // change the number if boblink::Chronicle changes
-static uint32_t lastTickMs = 0, nextUploadMs = 0;
+static uint32_t lastTickMs = 0, nextUploadMs = 0, lastDrawMs = 0;
+static bobmap::StarMap starMap;
+static bool redraw = true;   // the screen is out of date
 static bool uploadNow = false;
 static char line[24];
 static size_t lineLen = 0;
@@ -65,6 +71,15 @@ static void save() {
 
 static void saveLog() {
     if (!storage.write(kLogKey, &chronicle, sizeof chronicle)) Serial.println("[save] log FAILED");
+}
+
+// The screen, at once. `status` replaces the probe count in the header.
+static void drawScreen(const char* status = nullptr) {
+    char buf[24];
+    snprintf(buf, sizeof buf, "%d probe%s  ch %u", net.probes(), net.probes() == 1 ? "" : "s", radio.channel());
+    screen::draw(starMap, bobmap::makeScene(net, chronicle, millis()), status ? status : buf);
+    lastDrawMs = millis();
+    redraw = false;
 }
 
 static void readdPeers() {
@@ -138,6 +153,7 @@ static void sendFleet() {
         Serial.println("[upload] no probe heard yet, nothing sent");
         return;
     }
+    drawScreen("uploading...");   // the screen holds still until the upload is over
     bool ok = false;
     if (upload::join()) ok = upload::put(fleetJson(net, chronicle, FW_VERSION, upload::now()));
     upload::leave();
@@ -198,6 +214,7 @@ void setup() {
                   (unsigned)(ESP.getFlashChipSize() / (1024 * 1024)), (unsigned)(ESP.getPsramSize() / (1024 * 1024)));
     if (!radio.begin(BOB_CHANNEL)) Serial.println("[radio] ESP-NOW did not start");
     radio.setPaced(true);
+    screen::begin();
     World w;
     if (storage.read(kKey, &w, sizeof w) != sizeof w) {
         w = World();
@@ -224,9 +241,11 @@ void loop() {
         if (i < 0) continue;
         if (joined) Serial.println("[probe] joined:");
         printProbe(net.probe(i));
+        redraw = true;
         if (chronicle.note(net.probe(i).mac, net.probe(i).last, upload::now())) saveLog();
     }
     if (net.poll(millis())) {
+        redraw = true;
         save();
         lastTickMs = millis();
         if (chronicle.noteWorld(net.world(), upload::now())) saveLog();
@@ -242,5 +261,9 @@ void loop() {
         nextUploadMs = millis() + kUploadSeconds * 1000u;
         sendFleet();
     }
+    if (screen::handleTouch(starMap)) redraw = true;
+    // Touch and news redraw at most ten times a second; otherwise once a second, for the countdown.
+    const uint32_t age = millis() - lastDrawMs;
+    if (age >= 1000 || (redraw && age >= 100)) drawScreen();
     delay(2);
 }

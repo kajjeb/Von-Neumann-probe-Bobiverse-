@@ -3,6 +3,8 @@
 Firmware versions, one line each: `version  date  firmware: what changed`. The scheme is in the README under
 "Firmware versions".
 
+- 2.6.2  2026-12-29  gateway: step e, the star map on the 2.8" screen: stars, probes and trails; tap, drag and
+  zoom.
 - 2.6.1  2026-12-29  gateway: 56 stars. The website log starts again.
 - 2.3.2  2026-12-29  probe: 56 real stars instead of 26. The saved flight starts again; the champion is kept.
 - 2.3.1  2026-12-29  probe: the next star is picked from the inputs and a survey list built on real star data,
