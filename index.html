@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BobNet</title>
-<!-- "?v=6": bump this number whenever css or js change, so browsers fetch the new files. -->
-<link rel="stylesheet" href="style.css?v=6">
+<!-- "?v=7": bump this number whenever css or js change, so browsers fetch the new files. -->
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <header>
@@ -51,9 +51,20 @@
   <section class="tab" id="tab-starmap">
     <div class="mapgrid">
       <div class="map">
-        <canvas id="map" aria-label="Star chart of real stars within 34 light years of the Sun, with the fleet's probes"></canvas>
-        <p id="mapNote" hidden>This browser can't draw 3D (WebGL), so only the lists run.</p>
-        <p class="hint">Drag to turn the table, scroll to zoom, click a probe token.</p>
+        <div class="stage">
+          <canvas id="map" aria-label="Map of real stars within 34 light years of the Sun, with the fleet's probes and their flight trails"></canvas>
+          <div class="hud" id="mapHead">
+            <b>BOBNET STAR MAP</b>
+            <label>Follow <select id="follow"></select></label>
+          </div>
+          <div class="hud" id="starInfo" hidden></div>
+          <div class="hud" id="replay">
+            <button type="button" id="play" aria-label="Replay the flight">▶</button>
+            <input type="range" id="stop" min="0" max="0" value="0" aria-label="Flight stop">
+            <span id="stopText"></span>
+          </div>
+        </div>
+        <p class="hint">Drag to turn, scroll or pinch to zoom, tap a star or a probe.</p>
       </div>
       <aside id="probe" aria-live="polite">
         <canvas id="avatar" aria-label="The selected probe's avatar"></canvas>
@@ -152,8 +163,9 @@
   <p id="sampleNote" hidden>Showing a sample fleet until the gateway sends real data.</p>
 </footer>
 
-<script src="js/bobnet3d.bundle.js?v=6"></script>
-<script src="js/pages.js?v=6"></script>
-<script src="js/bobnet.js?v=6"></script>
+<script src="js/bobnet3d.bundle.js?v=7"></script>
+<script src="js/pages.js?v=7"></script>
+<script src="js/starmap.js?v=7"></script>
+<script src="js/bobnet.js?v=7"></script>
 </body>
 </html>
