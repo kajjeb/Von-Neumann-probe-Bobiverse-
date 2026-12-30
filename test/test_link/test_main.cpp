@@ -1,6 +1,7 @@
 // PC tests for the BobNet radio and the live flight: pio test -e native
 #include <unity.h>
 
+#include <new>
 #include <vector>
 
 #include "BobNet.h"
@@ -139,6 +140,56 @@ void test_probe_joins_and_follows_ticks() {
     p.run(30000);
     TEST_ASSERT_TRUE(p.link.connected());
     TEST_ASSERT_EQUAL(p.net.world().tick, p.life.lastTick);   // caught up
+}
+
+// BobNet is switched off and on: the world waits where it was saved, and the probe finds it again.
+void test_gateway_restart_resumes_the_world() {
+    Pair p;
+    World w;
+    w.seed = 99;
+    w.intervalS = 30;
+    p.net.begin(w, 0);
+    p.run(BobNet::kFirstTickMs + 65000);
+    const World saved = p.net.world();
+    TEST_ASSERT_EQUAL(3, p.life.lastTick);
+
+    p.lose = true;
+    p.run(120000);   // off for longer than two TICKs and 30 s
+    TEST_ASSERT_FALSE(p.link.connected());
+    TEST_ASSERT_EQUAL(3, p.life.lastTick);   // no TICKs heard, so no flying
+
+    new (&p.net) BobNet(p.gwRadio);   // back on: an empty probe list, the world from flash
+    p.net.begin(saved, p.now);
+    p.lose = false;
+    p.run(20000);   // found again before the first new TICK
+    TEST_ASSERT_TRUE(p.link.connected());
+    TEST_ASSERT_EQUAL(1, p.net.probes());
+    TEST_ASSERT_EQUAL(1, p.net.probe(0).id.num);
+    TEST_ASSERT_EQUAL(3, p.life.lastTick);
+    p.run(15000);
+    TEST_ASSERT_EQUAL(4, p.life.lastTick);
+}
+
+// A probe is switched off while the world runs on: it lives the missed TICKs from its saved flight.
+void test_probe_restart_catches_up() {
+    Pair p;
+    World w;
+    w.seed = 99;
+    w.intervalS = 30;
+    p.net.begin(w, 0);
+    p.run(BobNet::kFirstTickMs + 5000);
+    const Life saved = p.life;
+
+    p.lose = true;
+    p.run(180000);   // six TICKs go by
+    new (&p.link) ProbeLink(p.probeRadio);   // boot: nothing but the saved flight
+    p.life = saved;
+    p.lose = false;
+    p.run(20000);
+    TEST_ASSERT_TRUE(p.link.connected());
+    TEST_ASSERT_EQUAL(p.net.world().tick, p.life.lastTick);
+    TEST_ASSERT_EQUAL(p.life.lastTick, p.life.sim.tick());   // born at TICK 0, none skipped
+    TEST_ASSERT_EQUAL(p.life.lastTick, p.net.probe(0).last.lastTick);
 }
 
 // BobNet numbers each new board once, the probe learns its ID, and the site file uses it.
@@ -308,6 +359,8 @@ int main(int, char**) {
     RUN_TEST(test_long_flight_survives_and_traits_are_the_probes_own);
     RUN_TEST(test_event_reaches_the_inputs);
     RUN_TEST(test_probe_joins_and_follows_ticks);
+    RUN_TEST(test_gateway_restart_resumes_the_world);
+    RUN_TEST(test_probe_restart_catches_up);
     RUN_TEST(test_a_commanded_event_starts_with_the_next_tick);
     RUN_TEST(test_fleet_file_records_the_flight);
     RUN_TEST(test_probe_gets_an_id_and_keeps_it);
