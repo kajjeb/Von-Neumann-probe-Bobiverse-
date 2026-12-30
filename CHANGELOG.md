@@ -3,6 +3,8 @@
 Firmware versions, one line each: `version  date  firmware: what changed`. The scheme is in the README under
 "Firmware versions".
 
+- 2.6.3  2026-12-29  gateway: step e, celebrates "A Bob is born!" (fanfare, cheers, confetti on screen) for a new
+  probe and for a finished copy; keys `b` (try it) and `m` (mute).
 - 2.6.2  2026-12-29  gateway: step e, the star map on the 2.8" screen: stars, probes and trails; tap, drag and
   zoom.
 - 2.6.1  2026-12-29  gateway: 56 stars. The website log starts again.
