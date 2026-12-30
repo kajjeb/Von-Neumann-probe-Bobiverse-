@@ -10,6 +10,8 @@
 #include <string>
 
 #include "BobNet.h"
+#include "DailyNews.h"
+#include "Words.h"
 
 namespace boblink {
 
@@ -20,11 +22,14 @@ enum class Kind : uint8_t { Born = 0, Departure, Arrival, Copy, Anomaly, Alien, 
 
 struct Entry {
     uint32_t time;     // UTC seconds since 1970, 0 = the gateway had no clock yet
-    uint8_t kind;      // Kind
+    uint8_t kind;      // Kind in the low 4 bits, Tone above (kept in one byte so saved logs still load)
     int8_t star;       // index in bobsim::kStars
     char name[8];      // the probe, empty for a world event
     uint8_t mac[2];    // last two bytes of its address
 };
+
+inline Kind kindOf(const Entry& e) { return (Kind)(e.kind & 0x0F); }
+inline int toneIn(const Entry& e) { return (e.kind >> 4) % 3; }
 
 static_assert(bobsim::kNumStars <= 64, "Track::visited has one bit per star");
 
@@ -58,7 +63,7 @@ struct Chronicle {
         return nullptr;
     }
 
-    void add(Kind kind, int star, const char* name, const uint8_t* mac, uint32_t time) {
+    void add(Kind kind, int star, const char* name, const uint8_t* mac, uint32_t time, Tone tone = Tone::Steady) {
         if (entryCount == kEntries) {
             memmove(entries, entries + 1, sizeof(Entry) * (kEntries - 1));
             entryCount--;
@@ -66,7 +71,7 @@ struct Chronicle {
         Entry& e = entries[entryCount++];
         e = Entry();
         e.time = time;
-        e.kind = (uint8_t)kind;
+        e.kind = (uint8_t)((uint8_t)kind | ((uint8_t)tone << 4));
         e.star = (int8_t)star;
         if (name) memcpy(e.name, name, sizeof e.name);
         if (mac) memcpy(e.mac, mac, 2);
@@ -85,6 +90,7 @@ struct Chronicle {
         if (r.lastTick == 0 && r.at != 0) return false;   // nothing lived yet
         const uint8_t* id = mac.b + 4;
         bool changed = false;
+        const Tone tone = toneOf(r.mood);
         const bool fresh = isBirth(mac, r);
         Track* t = const_cast<Track*>(find(mac));
         if (!t) {
@@ -97,25 +103,25 @@ struct Chronicle {
             t->copies = r.copies;
             t->visited = 1;   // every probe starts at Sol
             t->trail[t->trailLen++] = 0;
-            if (fresh) add(Kind::Born, 0, r.name, id, time);
+            if (fresh) add(Kind::Born, 0, r.name, id, time, tone);
             changed = true;
         }
         if (r.at >= 0 && r.at < bobsim::kNumStars) {
             t->to = -1;
             if (t->trail[t->trailLen - 1] != r.at) {
                 reach(*t, r.at);
-                add(Kind::Arrival, r.at, r.name, id, time);
+                add(Kind::Arrival, r.at, r.name, id, time, tone);
                 changed = true;
             }
         } else if (r.to >= 0 && r.to < bobsim::kNumStars && r.from >= 0 && r.from < bobsim::kNumStars && r.to != t->to) {
             if (t->trail[t->trailLen - 1] != r.from) reach(*t, r.from);   // an arrival we missed
             t->to = r.to;
             t->departTick = r.lastTick;
-            add(Kind::Departure, r.to, r.name, id, time);
+            add(Kind::Departure, r.to, r.name, id, time, tone);
             changed = true;
         }
         if (r.copies > t->copies) {
-            add(Kind::Copy, r.at >= 0 ? r.at : r.from, r.name, id, time);
+            add(Kind::Copy, r.at >= 0 ? r.at : r.from, r.name, id, time, tone);
             changed = true;
         }
         t->copies = r.copies;
@@ -192,16 +198,20 @@ inline std::string entryText(const Entry& e) {
     char name[sizeof e.name + 1] = {};
     memcpy(name, e.name, sizeof e.name);
     const std::string who = name, where = e.star >= 0 && e.star < bobsim::kNumStars ? bobsim::kStars[e.star].name : "?";
-    switch ((Kind)e.kind) {
-        case Kind::Born: return who + " wakes up at " + where + ".";
-        case Kind::Departure: return who + " set course for " + where + ".";
-        case Kind::Arrival: return who + " arrived at " + where + ".";
-        case Kind::Copy: return who + " finished building a copy at " + where + ".";
-        case Kind::Anomaly: return "A space anomaly appeared at " + where + ".";
-        case Kind::Alien: return "Something not of our making was sighted at " + where + ".";
-        case Kind::Lost: return who + " was lost.";
+    // Which of the variants: fixed by the entry itself, so a line does not change between uploads.
+    const uint32_t v = bobsim::mix(e.time, (uint32_t)(e.mac[0] << 8 | e.mac[1]), (uint32_t)(uint8_t)e.star, e.kind) % words::kLines;
+    const int tone = toneIn(e);
+    const char* line = nullptr;
+    switch (kindOf(e)) {
+        case Kind::Born: line = words::kBorn[tone][v]; break;
+        case Kind::Departure: line = words::kDeparture[tone][v]; break;
+        case Kind::Arrival: line = words::kArrival[tone][v]; break;
+        case Kind::Copy: line = words::kCopy[tone][v]; break;
+        case Kind::Anomaly: line = words::kAnomaly[v]; break;
+        case Kind::Alien: line = words::kAlien[v]; break;
+        case Kind::Lost: line = words::kLost[v]; break;
     }
-    return "";
+    return line ? fill(line, who, "", where) : "";
 }
 
 inline const char* kindName(uint8_t k) {
@@ -247,8 +257,34 @@ inline std::string probeJson(const Probe& p, const Chronicle& c, const bobsim::S
     return out + "]}";
 }
 
+// "2026-12-30" from 20261230.
+inline std::string dateText(uint32_t date) {
+    char buf[16];
+    snprintf(buf, sizeof buf, "%04u-%02u-%02u", (unsigned)(date / 10000), (unsigned)(date / 100 % 100), (unsigned)(date % 100));
+    return buf;
+}
+
+// The daily editions, newest first.
+inline std::string editionsJson(const Newsroom& n) {
+    std::string out = "[";
+    for (int i = n.editionCount - 1; i >= 0; i--) {
+        const Edition& e = n.editions[i];
+        const Story s = storyOf(e);
+        char id[kIdText];
+        idText(e.id, id);
+        out += "{\"date\":\"" + dateText(e.date) + "\",\"probe\":" + quoted(id) +
+               ",\"tone\":\"" + toneName((Tone)e.tone) + "\",\"headline\":" + quoted(s.headline.c_str(), 120) +
+               ",\"log\":" + quoted(s.log.c_str(), 600) +
+               ",\"others\":" + (s.others.empty() ? std::string("null") : quoted(s.others.c_str(), 400)) +
+               ",\"world\":" + (s.world.empty() ? std::string("null") : quoted(s.world.c_str(), 200)) + "}";
+        if (i) out += ",";
+    }
+    return out + "]";
+}
+
 // The whole file. Only probes heard from since the gateway started are listed.
-inline std::string fleetJson(const BobNet& net, const Chronicle& c, const char* firmware, uint32_t now) {
+inline std::string fleetJson(const BobNet& net, const Chronicle& c, const char* firmware, uint32_t now,
+                             const Newsroom* news = nullptr) {
     const World& w = net.world();
     const bobsim::Sim stars(w.seed);   // the same stars the probes fly among
     std::string out = "{\"format\":2,\"firmware\":" + quoted(firmware) + ",\"tick\":" + std::to_string(w.tick) +
@@ -269,10 +305,10 @@ inline std::string fleetJson(const BobNet& net, const Chronicle& c, const char* 
     for (int i = c.entryCount - 1; i >= 0; i--) {   // newest first
         const Entry& e = c.entries[i];
         out += "{\"time\":" + isoTime(e.time) + ",\"probe\":" + (e.name[0] ? probeKey(w, e.mac) : std::string("null")) +
-               ",\"kind\":\"" + kindName(e.kind) + "\",\"en\":" + quoted(entryText(e).c_str(), 120) + "}";
+               ",\"kind\":\"" + kindName((uint8_t)kindOf(e)) + "\",\"en\":" + quoted(entryText(e).c_str(), 160) + "}";
         if (i) out += ",";
     }
-    return out + "],\"notes\":[]}";
+    return out + "],\"editions\":" + (news ? editionsJson(*news) : std::string("[]")) + ",\"notes\":[]}";
 }
 
 }  // namespace boblink
