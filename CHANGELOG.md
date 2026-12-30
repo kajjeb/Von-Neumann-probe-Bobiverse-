@@ -3,7 +3,7 @@
 Firmware versions, one line each: `version  date  firmware: what changed`. The scheme is in the README under
 "Firmware versions".
 
-- 2.6.1  2026-12-29  gateway: step e, the star map on the 2.8" screen: stars, probes and trails; tap, drag and
+- 2.6.2  2026-12-29  gateway: step e, the star map on the 2.8" screen: stars, probes and trails; tap, drag and
   zoom.
 - 2.6.0  2026-12-28  gateway: step f, uploads the fleet file (trail, arrival log, journal) to the `data` branch
   every 10 minutes; key `u` uploads now. TICK set to 5 minutes.

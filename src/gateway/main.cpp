@@ -35,7 +35,7 @@
 #include "Screen.h"
 #include "Upload.h"
 
-#define FW_VERSION "2.6.1"
+#define FW_VERSION "2.6.2"
 #ifndef BOB_CHANNEL
 #define BOB_CHANNEL 1   // WiFi channel; probes search all 13 for it
 #endif

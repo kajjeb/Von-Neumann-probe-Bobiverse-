@@ -43,7 +43,8 @@ constexpr uint16_t kProbeColours[boblink::kMaxProbes] = {
 
 // The spectral class of each star in bobsim::kStars, same order (data/stars.json "type", first letter).
 // A star added to the list but not here is still drawn, in white and with no class shown.
-constexpr char kClasses[] = "GGMMMAKKFMKGKAGGGGAAFFKGFK";
+constexpr char kClasses[] = "GGMMMAKKFMKGKAGGGGAAFFKGFK"   // the first 26
+                            "MMMMKKKKKMKGKKKGFGGGGGGGGKGKKM";   // 30 more, added by PR 36
 inline char starClass(int s) { return s < (int)sizeof(kClasses) - 1 ? kClasses[s] : '?'; }
 using StarSet = std::bitset<bobsim::kNumStars>;   // one yes/no per star, however many there are
 
