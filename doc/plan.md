@@ -357,6 +357,35 @@ and a probe does not move between nodes.
 | 9 Thinking machines | lifelike local bodies, shape-changing robot swarms, minds grown instead of written |
 | 10 Shortcuts | gates built in pairs (one end flown the slow way), chains of hops, a star-surveying telescope |
 
+### World time and draft timeline (2026-12-29)
+- **Pace (kajjeb):** the aim for the real run is one day of real time for one year in the fleet's world. One TICK
+  is one day, so one TICK is one year. TICKs stay short while testing.
+- **Ship speed:** stays at 1 light year per TICK. Nothing flies faster than light, so better drives would change
+  little on this scale.
+- **Start day:** not picked. kajjeb will start it when ready.
+
+A draft, where the gaps between phases are a guess at the time needed to build each one. Day 0 is the start of
+the real run, and the year is 2133 plus the day.
+
+| Phase | Name | Day | Year |
+| --- | --- | --- | --- |
+| 1 | First flights | 0 | 2133 |
+| 2 | The workshop | 12 | 2145 |
+| 3 | Copies | 20 | 2153 |
+| 4 | One network | 30 | 2163 |
+| 5 | Helpers and new bodies | 45 | 2178 |
+| 6 | Neighbours | 60 | 2193 |
+| 7 | The long threat | 80 | 2213 |
+| 8 | Drifting apart | 100 | 2233 |
+| 9 | Thinking machines | 115 | 2248 |
+| 10 | Shortcuts | 130 to 143 | 2263 to 2276 |
+
+Needed before a run with one TICK a day:
+- The TICK must follow the real clock. Today a gateway restart starts the countdown again, so a power cut could
+  cost most of a day.
+- Phase 2 needs the first probe at Epsilon Eridani. Today its inputs pick the destination, so its first flight
+  would have to be fixed.
+
 ## Branches and versions
 - Branches: `step2a-<topic>` to `step2j-<topic>` after the step they belong to (for example `step2a-simulator`),
   `step2-<topic>` for plan work across steps, `misc-<topic>` for docs and tooling.
@@ -384,7 +413,7 @@ Each step names the old README "Update" it comes from, so nothing from the first
 - [ ] **d. Probe nodes.** Each of the 5 SuperMinis holds its founder and the probes it replicates into, flying
   in the map BobNet holds and evolving between TICKs. Replication happens inside the node, with drift in the
   fixed-at-birth inputs; measure how many probes fit. (Update 9, self-replication)
-- [ ] **e. BobNet screen.** 2D fleet map on the 2.8" ILI9341 with touch (reuse the Project 1 gateway display),
+- [x] **e. BobNet screen.** 2D fleet map on the 2.8" ILI9341 with touch (reuse the Project 1 gateway display),
   flight-path tails behind each probe, and the "A Bob is born!" arrival sound. (Update 6, tails from Update 9)
 - [ ] **f. BobNet site live.** GitHub Pages is on (2026-12-09); tabs for BobNet, StarMap, Events, Bobiverse
   (History, Biographies, Factions), The Council and The Project; BobNet uploads one fleet file per TICK
