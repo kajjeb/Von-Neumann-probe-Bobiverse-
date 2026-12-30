@@ -29,6 +29,7 @@ public:
     virtual void disc(int x, int y, int r, uint16_t c) = 0;     // filled circle
     virtual void circle(int x, int y, int r, uint16_t c) = 0;   // outline
     virtual void text(int x, int y, uint16_t c, const char* s) = 0;   // 6x8 pixels per character
+    virtual void bigText(int x, int y, uint16_t c, const char* s) { text(x, y, c, s); }   // 12x16
 };
 
 constexpr uint16_t rgb(int r, int g, int b) {
@@ -412,6 +413,41 @@ private:
     Box used_[kMaxBoxes] = {};                  // screen areas taken, so names don't collide
     int boxes_ = 0;
 };
+
+// The party when a Bob is born: fireworks, falling confetti and a banner, drawn over the map.
+// frame counts up about ten times a second.
+inline void celebrate(Canvas& c, const char* name, int frame) {
+    // Three fireworks, one after another: a ring of sparks that grows and fades.
+    for (int k = 0; k < 6; k++) {
+        const int age = frame - k * 7;
+        if (age < 0 || age > 12) continue;
+        const int x = 45 + (k * 97) % 235, y = 40 + (k * 53) % 45 + (k % 2) * 115;
+        const uint16_t colour = fade(kProbeColours[k % boblink::kMaxProbes], 100 - age * 6);
+        const float r = 6 + age * 3.5f;
+        for (int i = 0; i < 12; i++) {
+            const float a = i * 6.2831853f / 12;
+            c.line(x + (int)(cosf(a) * r * 0.6f), y + (int)(sinf(a) * r * 0.6f), x + (int)(cosf(a) * r),
+                   y + (int)(sinf(a) * r), colour);
+        }
+    }
+    // Confetti: each piece has its own column, speed and colour, and sways as it falls.
+    for (int i = 0; i < 70; i++) {
+        const uint32_t seed = (uint32_t)(i + 1) * 2654435761u;
+        const int speed = 4 + (seed >> 8) % 7;
+        const int y = kTop + (int)(((seed >> 16) % 220 + frame * speed) % 220);
+        const int x = (int)(seed % (kWidth - 12)) + 6 + (int)(sinf((frame + i) * 0.5f) * 4);
+        const bool flat = ((frame + i) / 2) % 2;   // it tumbles
+        c.fill(x, y, flat ? 5 : 2, flat ? 2 : 5, kProbeColours[i % boblink::kMaxProbes]);
+    }
+    const uint16_t edge = kProbeColours[(frame / 2) % boblink::kMaxProbes];   // the frame changes colour
+    c.fill(36, 90, 248, 62, edge);
+    c.fill(39, 93, 242, 56, kPanel);
+    const char* title = "A BOB IS BORN!";
+    c.bigText(kWidth / 2 - (int)strlen(title) * 6, 102, kText, title);
+    char line[32];
+    snprintf(line, sizeof line, "Welcome, %s!", name);
+    c.text(kWidth / 2 - (int)strlen(line) * 3, 132, kProbeColours[1], line);
+}
 
 // Turns the touch chip's samples into taps and drags.
 class Gesture {

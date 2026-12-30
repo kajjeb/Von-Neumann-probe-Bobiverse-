@@ -136,6 +136,12 @@ public:
         g->setCursor(x, y);
         g->print(s);
     }
+    void bigText(int x, int y, uint16_t c, const char* s) override {
+        g->setTextSize(2);
+        g->setTextColor(c);
+        g->setCursor(x, y);
+        g->print(s);
+    }
 };
 
 static Lcd lcd;
@@ -238,9 +244,12 @@ inline void begin() {
     if (!buffered) Serial.println("[screen] no memory for the picture buffer, drawing directly");
 }
 
-inline void draw(bobmap::StarMap& map, const bobmap::Scene& scene, const char* status) {
+// party: the name of a newborn Bob to celebrate over the map, or null.
+inline void draw(bobmap::StarMap& map, const bobmap::Scene& scene, const char* status, const char* party = nullptr,
+                 int frame = 0) {
     lcd.startWrite();
     map.draw(canvas, scene, status);
+    if (party) bobmap::celebrate(canvas, party, frame);
     if (buffered) sprite.pushSprite(0, 0);
     lcd.endWrite();
 }

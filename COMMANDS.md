@@ -71,13 +71,13 @@ Upside down: change `kRotation` in `src/gateway/Screen.h` from 1 to 3. The scree
 during each upload.
 
 **Sound:** a MAX98357A amplifier on GPIO 4 (BCLK), 5 (LRC), 6 (DIN), powered from 5V, wired as for Project 1
-(NeuroEvo `doc/gateway-sound.md`). BobNet says "A Bob is born!" when a new probe starts its life and when a probe
-finishes a copy. Test it with `b`; `:newworld` makes every probe be born again. The clip is
-`data/sounds/arrival_bob.wav` (16-bit WAV, mono): replace it and flash to change it. Voice: Piper
-`en_US-ljspeech-high` (public domain).
+(NeuroEvo `doc/gateway-sound.md`). When a new probe starts its life, or a probe finishes a copy, BobNet plays a fanfare,
+"A Bob is born!" and cheers, and the screen throws confetti and fireworks for five seconds. Test it with `b`; `:newworld` makes every probe be born again. The clip is
+`data/sounds/arrival_bob.wav` (16-bit WAV, mono): replace it and flash to change it. It is made by
+`tools/make-born-sound.py` from a Piper `en_US-ljspeech-high` voice (public domain).
 
 Keys on the serial monitor, **no Enter**, as on the Project 1 gateway: `s` status, `t` next TICK now, `f` switches
-between 30 s and one-hour TICKs, `a` alien encounter and `n` space anomaly where the first probe is, `u` upload to the website now, `b` plays "A Bob is born!", `m` sound on or off, `h` help.
+between 30 s and one-hour TICKs, `a` alien encounter and `n` space anomaly where the first probe is, `u` upload to the website now, `b` celebrates a birth (sound and screen), `m` sound on or off, `h` help.
 
 Lines starting with `:`, then Enter: `:every N` (seconds between TICKs), `:alien [star]`, `:anomaly [star]`,
 `:newworld` (every probe starts a new life).

@@ -14,7 +14,7 @@
 //   a  an alien encounter where the first probe is
 //   n  a space anomaly, same
 //   u  upload the fleet file to the website now
-//   b  plays "A Bob is born!" now (speaker test)
+//   b  celebrates "A Bob is born!" now (speaker and screen test)
 //   m  sound on or off
 //   h  help
 // A line starting with ':' is read to the Enter key:
@@ -59,6 +59,10 @@ static constexpr const char* kLogKey = "log2";   // change the number if boblink
 static uint32_t lastTickMs = 0, nextUploadMs = 0, lastDrawMs = 0;
 static bobmap::StarMap starMap;
 static bool redraw = true;   // the screen is out of date
+static constexpr uint32_t kPartyMs = 5000;   // how long the screen celebrates a birth
+static uint32_t partyStartMs = 0;
+static bool party = false;
+static char partyName[9] = {};
 static bool uploadNow = false;
 static char line[24];
 static size_t lineLen = 0;
@@ -80,9 +84,18 @@ static void saveLog() {
 static void drawScreen(const char* status = nullptr) {
     char buf[24];
     snprintf(buf, sizeof buf, "%d probe%s  ch %u", net.probes(), net.probes() == 1 ? "" : "s", radio.channel());
-    screen::draw(starMap, bobmap::makeScene(net, chronicle, millis()), status ? status : buf);
+    screen::draw(starMap, bobmap::makeScene(net, chronicle, millis()), status ? status : buf,
+                 party ? partyName : nullptr, (int)((millis() - partyStartMs) / 100));
     lastDrawMs = millis();
     redraw = false;
+}
+
+// "A Bob is born!": the sound and the party on the screen.
+static void welcome(const char* name, size_t len) {
+    snprintf(partyName, sizeof partyName, "%.*s", (int)len, name);
+    partyStartMs = millis();
+    party = redraw = true;
+    sound::play();
 }
 
 static void readdPeers() {
@@ -143,7 +156,7 @@ static void key(char c) {
     else if (c == 'a') event(Event::Alien, "");
     else if (c == 'n') event(Event::Anomaly, "");
     else if (c == 'u') uploadNow = true;
-    else if (c == 'b') sound::play();
+    else if (c == 'b') welcome("Bob", 3);
     else if (c == 'm') Serial.printf("[sound] %s\n", sound::toggleMute() ? "off" : "on");
     else if (c == 'h') help();
 }
@@ -250,7 +263,7 @@ void loop() {
         redraw = true;
         if (chronicle.isBirth(net.probe(i).mac, net.probe(i).last)) {   // before note(), which records it
             Serial.println("[probe] a Bob is born!");
-            sound::play();
+            welcome(net.probe(i).last.name, sizeof net.probe(i).last.name);
         }
         if (chronicle.note(net.probe(i).mac, net.probe(i).last, upload::now())) saveLog();
     }
@@ -266,7 +279,7 @@ void loop() {
     careForRadio(radio, save, readdPeers);
     // Upload a few seconds after a TICK, once the reports are in.
     const bool due = (int32_t)(millis() - nextUploadMs) >= 0 && millis() - lastTickMs >= 4000;
-    if (uploadNow || (due && upload::configured())) {
+    if (!party && (uploadNow || (due && upload::configured()))) {   // an upload would freeze the party
         uploadNow = false;
         nextUploadMs = millis() + kUploadSeconds * 1000u;
         sendFleet();
@@ -274,6 +287,10 @@ void loop() {
     if (screen::handleTouch(starMap)) redraw = true;
     // Touch and news redraw at most ten times a second; otherwise once a second, for the countdown.
     const uint32_t age = millis() - lastDrawMs;
-    if (age >= 1000 || (redraw && age >= 100)) drawScreen();
+    if (party && millis() - partyStartMs >= kPartyMs) {
+        party = false;
+        redraw = true;
+    }
+    if (age >= 1000 || ((redraw || party) && age >= 100)) drawScreen();
     delay(2);
 }
