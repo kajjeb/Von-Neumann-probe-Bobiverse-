@@ -93,7 +93,7 @@ Lettered like Project 1. Each step names the "Update" of the first README roadma
 - [ ] **d. Probe nodes.** Each of the 5 SuperMinis holds its founder and the probes it replicates into, flying
   in the map BobNet holds and evolving between TICKs. Replication happens inside the node, with drift in the
   fixed-at-birth inputs; measure how many probes fit. (Update 9, self-replication)
-- [ ] **e. BobNet screen.** 2D fleet map on the 2.8" ILI9341 with touch (reuse the Project 1 gateway display),
+- [x] **e. BobNet screen.** 2D fleet map on the 2.8" ILI9341 with touch (reuse the Project 1 gateway display),
   flight-path tails behind each probe, and the "A Bob is born!" arrival sound. (Update 6, tails from Update 9)
   Map (gateway 2.6.2) works on ADAC; the sound (2.6.3) is not yet tried on the board.
 - [ ] **f. BobNet site live.** GitHub Pages is on (2026-12-09); tabs for BobNet, StarMap, Events, Bobiverse
