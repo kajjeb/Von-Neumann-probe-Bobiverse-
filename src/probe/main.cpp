@@ -121,6 +121,12 @@ static void serviceRadio() {
         const uint32_t was = life.lastTick;
         const uint16_t hadId = life.id.num;
         const uint32_t lived = life.advance(t, probeSeed, brainPolicy, &pilot);
+        // The first probe of a world is always Bob, whatever this board was called before.
+        if (life.id.star == 0 && life.id.num == 1 && (hadId != 1 || newWorld) && strcmp(probeName, "Bob") != 0) {
+            strcpy(probeName, "Bob");
+            lifeStorage.write("name", probeName, sizeof probeName);
+            refreshReport();
+        }
         if (life.id.num != hadId && life.id.num != 0 && !newWorld && lived == 0 && life.lastTick == was) {
             saveLife();   // only the ID is new, nothing to report
             printFlight();

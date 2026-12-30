@@ -71,6 +71,8 @@ extra-terrestrial encounter, ore, mood**. Together they give each probe a person
   2. BobNet issues the copy's ID.
   3. The new probe chooses its own name from the list, according to its inputs.
 
+  The first one, `SOL-1`, is always Bob (kajjeb, 2026-12-29); only later probes choose.
+
   So the name list goes on every node, and BobNet tells the new probe which names are taken. If BobNet is out of
   reach, the copy waits for its ID and name until they reconnect.
 - **Replication stays on the node.** A probe that chooses to replicate makes its copy inside its own node.
