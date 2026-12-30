@@ -3,6 +3,10 @@
 Firmware versions, one line each: `version  date  firmware: what changed`. The scheme is in the README under
 "Firmware versions".
 
+- 2.6.3  2026-12-29  gateway: every probe gets an ID, birth star and number (`SOL-1`), shown on serial, screen
+  and site. A new world starts. Radio protocol 2: flash the probe too.
+- 2.3.3  2026-12-29  probe: learns its ID from BobNet; the first probe is now "Bob". Its flight starts again;
+  the champion is kept.
 - 2.6.2  2026-12-29  gateway: step e, the star map on the 2.8" screen: stars, probes and trails; tap, drag and
   zoom.
 - 2.6.1  2026-12-29  gateway: 56 stars. The website log starts again.

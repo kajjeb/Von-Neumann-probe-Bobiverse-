@@ -16,7 +16,7 @@ const traitBars = (p) => `<dl class="bars">${[...TRAITS, ["mood", "Mood"]].map((
 function info(fleet, p) {
   const parent = byId(fleet, p.parent);
   $("probe").style.setProperty("--c", colorOf(fleet, p));
-  return `<h3 style="color:var(--c)">${esc(p.name)} <small>#${esc(p.id)}</small></h3>
+  return `<h3 style="color:var(--c)">${esc(p.name)} <small>${esc(p.id)}</small></h3>
     <p>${STATE[p.state] || esc(p.state)} · ${esc(where(p))}<br>
        generation ${p.generation}${parent ? ", copy of " + esc(parent.name) : ""}<br>
        ${esc(factionOf(p).name)} · drift ${drift(fleet, p)}</p>

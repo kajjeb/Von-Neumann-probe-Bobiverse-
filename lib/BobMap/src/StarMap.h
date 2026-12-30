@@ -95,6 +95,7 @@ struct Camera {
 // What the map shows of one probe, taken from BobNet's list and the Chronicle.
 struct ProbeView {
     char name[9];
+    char id[boblink::kIdText];   // "SOL-1", empty without one
     Point where;
     int at, to;                // star numbers, -1 = none (to is set while flying)
     const uint8_t* trail;      // stars in the order reached
@@ -133,6 +134,7 @@ inline Scene makeScene(const boblink::BobNet& net, const boblink::Chronicle& log
         const boblink::Track* t = log.find(p.mac);
         ProbeView v = {};
         memcpy(v.name, r.name, sizeof r.name);
+        boblink::idText(p.id, v.id);
         v.at = v.to = -1;
         v.alive = r.alive || r.lastTick == 0;
         v.hull = r.hull;
@@ -371,7 +373,7 @@ private:
             if (!p.alive) snprintf(first, sizeof first, "%s  lost", p.name);
             else if (p.to >= 0) snprintf(first, sizeof first, "%s -> %s", p.name, bobsim::kStars[p.to].name);
             else snprintf(first, sizeof first, "%s at %s", p.name, bobsim::kStars[p.at].name);
-            snprintf(second, sizeof second, "hull %u  ore %u  mood %d", p.hull, p.ore, p.mood);
+            snprintf(second, sizeof second, "%s%shull %u  ore %u  mood %d", p.id, p.id[0] ? "  " : "", p.hull, p.ore, p.mood);
         } else {
             const Point p = starPoint(star_);
             const char cls = starClass(star_);

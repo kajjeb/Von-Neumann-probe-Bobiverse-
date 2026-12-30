@@ -6,7 +6,7 @@ board-to-board radio. The logic is in `lib/BobLink` and is tested on the PC (`te
 ## Two messages
 | Message | From, to | Carries |
 |---|---|---|
-| Tick | BobNet to all (broadcast), or to one probe as its answer | TICK number, world seed, seconds per TICK, the current event and its star |
+| Tick | BobNet to all (broadcast), or to one probe as its answer | TICK number, world seed, seconds per TICK, the current event and its star; in an answer, the probe's ID |
 | Report | probe to BobNet | name, TICK lived, position, last choice, hull, ore, mood, fear, copies, birth traits, generation, firmware |
 
 Networks (weights) are never sent. BobNet's firmware and Project 1's ignore each other's packets.
@@ -17,6 +17,11 @@ Networks (weights) are never sent. BobNet's firmware and Project 1's ignore each
    replicate.
 3. It waits for its own slot (450 ms + 60 ms per place in BobNet's list, plus a little random), then reports.
 4. BobNet answers each Report. Without an answer the probe sends again, up to 5 times.
+
+## IDs
+BobNet gives each new board an ID the first time it hears it: the star's short code and a number (`SOL-1`). It
+saves the list with the world, so a restart keeps the IDs, and `:newworld` starts the numbers again. The ID goes
+back to the probe in every answer. Protocol version 2: BobNet and probes must both be on it.
 
 ## Finding BobNet, and losing it
 - A probe tries WiFi channels 1 to 13 in turn, rests 10 s, and tries again. BobNet is on channel 1.

@@ -26,7 +26,7 @@ Format 2 adds to format 1: `intervalS` (seconds per TICK), and on each probe `hu
 ## A probe
 | Field | Meaning |
 |---|---|
-| `id` | Last 4 hex digits of the board's MAC address, e.g. `1b88`. Stays the same across reboots. |
+| `id` | The probe's ID, e.g. `SOL-1`: birth star code and number. Stays the same for the whole world. |
 | `name` | Display name. |
 | `avatar` | Which holographic body the site shows: `captain`, `scholar`, `worrier` or `showoff`. |
 | `parent` | `id` of the probe it was copied from, or `null` for the first of a line. |

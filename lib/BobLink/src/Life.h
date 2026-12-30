@@ -25,12 +25,15 @@ struct Life {   // plain data, saved to flash as it is
     uint32_t worldSeed = 0;   // 0 = not born yet
     uint32_t lastTick = 0;
     uint8_t choice = kNoChoice;
+    ProbeId id = {0, 0};      // given by BobNet
     bobsim::Sim sim{0, liveRules()};
 
     bool born() const { return worldSeed != 0; }
 
     // Lives up to the gateway's TICK. policy decides, as in the simulator. Returns the TICKs lived.
     uint32_t advance(const Tick& t, uint32_t probeSeed, bobsim::Policy policy, void* ctx) {
+        if (t.worldSeed != worldSeed) id = ProbeId{0, 0};   // IDs belong to one world
+        if (t.reply && t.id.num != 0) id = t.id;
         if (t.worldSeed != worldSeed) {   // first TICK ever, or the gateway made a new world
             worldSeed = t.worldSeed;
             lastTick = t.tick;

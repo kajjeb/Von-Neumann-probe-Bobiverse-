@@ -24,7 +24,7 @@
 #include "ProbeLink.h"
 #include "RadioCare.h"
 
-#define FW_VERSION "2.3.2"
+#define FW_VERSION "2.3.3"
 
 using namespace bobsim;
 
@@ -45,10 +45,10 @@ static boblink::ProbeLink net(radio);
 static boblink::Life life;
 // Its own namespace, so "erase" (the brain) does not end the probe's life.
 static neuroevo::PreferencesStorage lifeStorage("bob_life");
-static constexpr const char* kLifeKey = "life2";   // change the number if boblink::Life changes
+static constexpr const char* kLifeKey = "life3";   // change the number if boblink::Life changes
 static BrainGenome pilot;          // a copy of the champion that steers the live flight
 static uint32_t probeSeed = 1;     // from the MAC: this probe's birth traits
-static char probeName[9] = "Bob1";
+static char probeName[9] = "Bob";
 static uint8_t channel = 1;
 static bool radioUp = false;
 
@@ -76,7 +76,9 @@ static void printFlight() {
         return;
     }
     const Sim& s = life.sim;
-    Serial.printf("[flight] %s, TICK %lu, ", probeName, (unsigned long)life.lastTick);
+    char id[boblink::kIdText];
+    boblink::idText(life.id, id);
+    Serial.printf("[flight] %s %s, TICK %lu, ", probeName, id[0] ? id : "(no ID yet)", (unsigned long)life.lastTick);
     if (s.at() >= 0) Serial.printf("at %s%s", kStars[s.at()].name, s.building() ? ", building a copy" : "");
     else Serial.printf("flying %s -> %s", kStars[s.from()].name, kStars[s.to()].name);
     Serial.printf(", hull %d, ore %d, mood %d, fear %d, copies %d, stars %d\n", s.hull(), s.ore(), s.mood(),
@@ -117,7 +119,12 @@ static void serviceRadio() {
         if (!before) Serial.printf("[radio] found BobNet on channel %u\n", channel);
         const bool newWorld = t.worldSeed != life.worldSeed;
         const uint32_t was = life.lastTick;
+        const uint16_t hadId = life.id.num;
         const uint32_t lived = life.advance(t, probeSeed, brainPolicy, &pilot);
+        if (life.id.num != hadId && life.id.num != 0 && !newWorld && lived == 0 && life.lastTick == was) {
+            saveLife();   // only the ID is new, nothing to report
+            printFlight();
+        }
         if (newWorld || lived > 0 || life.lastTick != was) {
             saveLife();
             printFlight();
@@ -234,7 +241,8 @@ void setup() {
     }
 
     pilot = evo.champion();
-    if (lifeStorage.read("name", probeName, sizeof probeName) != sizeof probeName) strcpy(probeName, "Bob1");
+    if (lifeStorage.read("name", probeName, sizeof probeName) != sizeof probeName || strcmp(probeName, "Bob1") == 0)
+        strcpy(probeName, "Bob");   // "Bob1" was the default before IDs: the number is in the ID now
     if (lifeStorage.read(kLifeKey, &life, sizeof life) != sizeof life) life = boblink::Life();
     const uint64_t mac = ESP.getEfuseMac();
     probeSeed = mix((uint32_t)mac, (uint32_t)(mac >> 32), 0) | 1;
