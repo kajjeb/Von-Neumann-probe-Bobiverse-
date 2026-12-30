@@ -366,7 +366,7 @@ private:
             take(x, y, kButton, kButton);
         }
         if (probe_ < 0 && star_ < 0) return;
-        char first[40], second[40];
+        char first[40], second[48];
         uint16_t colour = kText;
         if (probe_ >= 0) {
             const ProbeView& p = sc.probes[probe_];
