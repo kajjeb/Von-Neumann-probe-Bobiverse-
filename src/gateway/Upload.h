@@ -49,7 +49,8 @@ inline uint32_t now() {
     return t > 1700000000 ? (uint32_t)t : 0;
 }
 
-inline bool join() {
+// `timeZone` (POSIX TZ string) only sets what localtime_r() answers; now() stays UTC.
+inline bool join(const char* timeZone) {
     WiFi.persistent(false);   // do not write the password to flash
     WiFi.mode(WIFI_STA);
     WiFi.begin(GW_WIFI_SSID, GW_WIFI_PASS);
@@ -59,7 +60,7 @@ inline bool join() {
         Serial.printf("[upload] WiFi join failed (status %d): check the name and password, 2.4 GHz only\n", (int)WiFi.status());
         return false;
     }
-    configTime(0, 0, "pool.ntp.org", "time.google.com");
+    configTzTime(timeZone, "pool.ntp.org", "time.google.com");
     t0 = millis();
     while (!now() && millis() - t0 < 10000) delay(100);
     if (!now()) Serial.println("[upload] no time from the internet (NTP)");

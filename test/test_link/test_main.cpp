@@ -249,8 +249,61 @@ void test_a_bob_is_born_once_and_again_for_a_copy() {
     TEST_ASSERT_FALSE(late.isBirth(kProbe, r));
 }
 
+// The daily edition: facts from the reports, one a day, a preview replaced by the evening one.
+void test_daily_edition() {
+    static Newsroom news;
+    news.startWorld(5);
+    Pair p;
+    World w;
+    w.seed = 5;
+    w.intervalS = 10;
+    p.net.begin(w, 0);
+    TEST_ASSERT_FALSE(news.publish(p.net, 20261230, true));   // nobody heard yet
+    for (int i = 0; i < 40; i++) {
+        p.run(5000);
+        if (p.net.probes()) news.note(p.net.probe(0).mac, p.net.probe(0).last);
+    }
+    TEST_ASSERT_FALSE(news.due(20261230, 17, 18));
+    TEST_ASSERT_TRUE(news.due(20261230, 18, 18));
+    TEST_ASSERT_TRUE(news.publish(p.net, 20261230, false));
+    TEST_ASSERT_TRUE(news.publish(p.net, 20261230, true));
+    TEST_ASSERT_EQUAL(1, news.editionCount);
+    TEST_ASSERT_FALSE(news.publish(p.net, 20261230, false));   // no preview over the evening one
+    TEST_ASSERT_FALSE(news.due(20261230, 23, 18));
+    TEST_ASSERT_TRUE(news.editions[0].newStars > 0);
+    const Story s = storyOf(news.editions[0]);
+    TEST_ASSERT_TRUE(s.log.find("Log, SOL-1.") == 0);
+    TEST_ASSERT_TRUE(s.log.find("new star") != std::string::npos);
+    TEST_ASSERT_TRUE(news.publish(p.net, 20261231, true));   // a new day starts from zero
+    TEST_ASSERT_EQUAL(0, news.editions[1].newStars);
+    static Chronicle log;
+    const std::string json = fleetJson(p.net, log, "2.6.5", 0, &news);
+    TEST_ASSERT_TRUE(json.find("\"editions\":[{\"date\":\"2026-12-31\"") != std::string::npos);
+    FILE* f = fopen("/tmp/editions-test.json", "w");
+    if (f) {
+        fputs(json.c_str(), f);
+        fclose(f);
+    }
+    for (int i = 0; i < 20; i++) news.publish(p.net, 20270101 + i, true);
+    TEST_ASSERT_EQUAL(kEditions, news.editionCount);
+}
+
+void test_mood_sets_the_tone() {
+    TEST_ASSERT_TRUE(toneOf(kCockyMood) == Tone::Cocky);
+    TEST_ASSERT_TRUE(toneOf(0) == Tone::Steady);
+    TEST_ASSERT_TRUE(toneOf(bobsim::kRetreatMood - 1) == Tone::Gloomy);
+    Chronicle log;
+    const char name[8] = "Bob";
+    log.add(Kind::Arrival, 6, name, nullptr, 100, Tone::Gloomy);
+    TEST_ASSERT_TRUE(kindOf(log.entries[0]) == Kind::Arrival);
+    TEST_ASSERT_EQUAL((int)Tone::Gloomy, toneIn(log.entries[0]));
+    TEST_ASSERT_TRUE(entryText(log.entries[0]).find("Bob") == 0);
+}
+
 int main(int, char**) {
     UNITY_BEGIN();
+    RUN_TEST(test_daily_edition);
+    RUN_TEST(test_mood_sets_the_tone);
     RUN_TEST(test_life_is_born_then_catches_up);
     RUN_TEST(test_long_flight_survives_and_traits_are_the_probes_own);
     RUN_TEST(test_event_reaches_the_inputs);

@@ -21,6 +21,7 @@ Format 2 adds to format 1: `intervalS` (seconds per TICK), and on each probe `hu
 | `probes` | Every probe the gateway knows (below). |
 | `sites` | Things placed at stars (below). |
 | `journal` | Newest first: `{"time", "probe", "kind", "en"}`. Facts stay in `probes`; the words are here. |
+| `editions` | The daily "Bobiverse updates!!!", newest first, up to 14: `{"date", "probe", "tone", "headline", "log", "others", "world"}`. `tone` is `steady`, `cocky` or `gloomy`; `others` (a line on each other probe) and `world` are `null` when there is nothing to say. |
 | `notes` | Text that explains gaps: restarts, lost WiFi, failed uploads. |
 
 ## A probe
@@ -40,6 +41,11 @@ Format 2 adds to format 1: `intervalS` (seconds per TICK), and on each probe `hu
 ## A site
 `{"star": "Tau Ceti", "kind": "asteroids"}`. Kinds: `hub` (BobNet relay), `asteroids`, `alien`,
 `anomaly`, `wreck`, `system`. Each kind has its own model on the map.
+
+## The daily edition
+From 6 PM Eastern time (`kEditionHour`, `kTimeZone` in `src/gateway/main.cpp`), once a day, about the probe with
+the most copies, new stars and hits since the last edition. The sentences are in `lib/BobLink/src/Words.h`; names
+and numbers come from the probes' reports. A preview made with key `j` is replaced by that evening's edition.
 
 ## data/fleet/index.json (the sample only)
 `{"format": 1, "latest": "2026/12/09/01.json", "files": [...]}`.

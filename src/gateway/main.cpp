@@ -15,6 +15,7 @@
 //   n  a space anomaly, same
 //   u  upload the fleet file to the website now
 //   b  celebrates "A Bob is born!" now (speaker and screen test)
+//   j  writes the daily journal for today so far, and uploads it (the evening edition replaces it)
 //   m  sound on or off
 //   h  help
 // A line starting with ':' is read to the Enter key:
@@ -38,7 +39,7 @@
 #include "Sound.h"
 #include "Upload.h"
 
-#define FW_VERSION "2.6.4"
+#define FW_VERSION "2.6.5"
 #ifndef BOB_CHANNEL
 #define BOB_CHANNEL 1   // WiFi channel; probes search all 13 for it
 #endif
@@ -49,6 +50,10 @@ using namespace boblink;
 static constexpr uint32_t kTickSeconds = 300;
 // ---- Seconds between uploads to the website. 600 = ten minutes; do not go much under that. ----
 static constexpr uint32_t kUploadSeconds = 600;
+// ---- The daily "Bobiverse updates!!!": the hour it comes out (24 h clock) and the time zone ----
+// (POSIX TZ string: this one is Eastern time, with daylight saving).
+static constexpr int kEditionHour = 18;
+static constexpr const char* kTimeZone = "EST5EDT,M3.2.0,M11.1.0";
 
 static constexpr const char* kKey = "world2";   // change the number if boblink::World changes
 static neuroevo::PreferencesStorage storage("bobnet");
@@ -56,6 +61,8 @@ static EspNowRadio radio;
 static BobNet net(radio);
 static Chronicle chronicle;   // trail and journal for the website
 static constexpr const char* kLogKey = "log2";   // change the number if boblink::Chronicle changes
+static Newsroom newsroom;     // the daily journal
+static constexpr const char* kNewsKey = "news1";   // change the number if boblink::Newsroom changes
 static uint32_t lastTickMs = 0, nextUploadMs = 0, lastDrawMs = 0;
 static bobmap::StarMap starMap;
 static bool redraw = true;   // the screen is out of date
@@ -78,6 +85,34 @@ static void save() {
 
 static void saveLog() {
     if (!storage.write(kLogKey, &chronicle, sizeof chronicle)) Serial.println("[save] log FAILED");
+}
+
+static void saveNews() {
+    if (!storage.write(kNewsKey, &newsroom, sizeof newsroom)) Serial.println("[save] journal FAILED");
+}
+
+// Today's date (20261230) and hour in kTimeZone. False until the first upload has set the clock.
+static bool localDate(uint32_t& date, int& hour) {
+    const time_t t = (time_t)upload::now();
+    if (!t) return false;
+    struct tm l;
+    localtime_r(&t, &l);
+    date = (uint32_t)((l.tm_year + 1900) * 10000 + (l.tm_mon + 1) * 100 + l.tm_mday);
+    hour = l.tm_hour;
+    return true;
+}
+
+// Writes an edition and asks for an upload. `close` = the regular evening one.
+static void publish(uint32_t date, bool close) {
+    if (!newsroom.publish(net, date, close)) {
+        if (!close) Serial.println("[journal] nothing to report yet, or today's edition is already out");
+        return;
+    }
+    saveNews();
+    const Story s = storyOf(newsroom.editions[newsroom.editionCount - 1]);
+    Serial.printf("[journal] %s\n  %s\n  %s\n  %s\n", s.headline.c_str(), s.log.c_str(), s.others.c_str(),
+                  s.world.c_str());
+    uploadNow = true;
 }
 
 // The screen, at once. `status` replaces the probe count in the header.
@@ -129,7 +164,7 @@ static void status() {
 }
 
 static void help() {
-    Serial.println("keys (no Enter): s status, t TICK now, f 30 s or 1 h TICKs, a alien, n anomaly, u upload, b born sound, m mute, h help");
+    Serial.println("keys (no Enter): s status, t TICK now, f 30 s or 1 h TICKs, a alien, n anomaly, u upload, b born sound, m mute, h help, j journal");
     Serial.println("lines (then Enter): :every N, :alien [star], :anomaly [star], :newworld");
 }
 
@@ -161,6 +196,12 @@ static void key(char c) {
     else if (c == 'b') welcome("Bob", 3);
     else if (c == 'm') Serial.printf("[sound] %s\n", sound::toggleMute() ? "off" : "on");
     else if (c == 'h') help();
+    else if (c == 'j') {
+        uint32_t date;
+        int hour;
+        if (localDate(date, hour)) publish(date, false);
+        else Serial.println("[journal] no date yet: it comes with the first upload (u)");
+    }
 }
 
 // Sends the fleet file. Blocks for some seconds (WiFi join, clock, HTTPS).
@@ -175,7 +216,7 @@ static void sendFleet() {
     }
     drawScreen("uploading...");   // the screen holds still until the upload is over
     bool ok = false;
-    if (upload::join()) ok = upload::put(fleetJson(net, chronicle, FW_VERSION, upload::now()));
+    if (upload::join(kTimeZone)) ok = upload::put(fleetJson(net, chronicle, FW_VERSION, upload::now(), &newsroom));
     upload::leave();
     radio.setChannel(BOB_CHANNEL);   // back to the probes' channel
     Serial.printf("[upload] %s; radio back on channel %u\n", ok ? "done" : "failed", radio.channel());
@@ -196,6 +237,8 @@ static void command(char* cmd) {
         save();
         chronicle.startWorld(net.world().seed);
         saveLog();
+        newsroom.startWorld(net.world().seed);
+        saveNews();
         Serial.println("[world] new world, first TICK in 30 s");
     }
 }
@@ -247,6 +290,8 @@ void setup() {
     save();
     if (storage.read(kLogKey, &chronicle, sizeof chronicle) != sizeof chronicle) chronicle = Chronicle();
     chronicle.startWorld(w.seed);
+    if (storage.read(kNewsKey, &newsroom, sizeof newsroom) != sizeof newsroom) newsroom = Newsroom();
+    newsroom.startWorld(w.seed);
     nextUploadMs = millis() + 60000;   // first upload after the probes have checked in
     Serial.printf("[boot] website upload: %s\n", upload::configured() ? "set up" : "not set up (no Secrets.h)");
     help();
@@ -269,17 +314,25 @@ void loop() {
             welcome(net.probe(i).last.name, sizeof net.probe(i).last.name);
         }
         if (chronicle.note(net.probe(i).mac, net.probe(i).last, upload::now())) saveLog();
+        if (newsroom.note(net.probe(i).mac, net.probe(i).last)) saveNews();
     }
     if (net.poll(millis())) {
         redraw = true;
         save();
         lastTickMs = millis();
-        if (chronicle.noteWorld(net.world(), upload::now())) saveLog();
         const World& w = net.world();
+        if (chronicle.noteWorld(w, upload::now())) {
+            saveLog();
+            newsroom.noteEvent(w.event, w.eventStar);
+            saveNews();
+        }
         Serial.printf("[tick] %lu, event: %s %s\n", (unsigned long)w.tick, eventName(w.event),
                       w.eventStar >= 0 ? starName(w.eventStar) : "");
     }
     careForRadio(radio, save, readdPeers);
+    uint32_t date;
+    int hour;
+    if (localDate(date, hour) && newsroom.due(date, hour, kEditionHour)) publish(date, true);
     // Upload a few seconds after a TICK, once the reports are in.
     const bool due = (int32_t)(millis() - nextUploadMs) >= 0 && millis() - lastTickMs >= 4000;
     if (!party && (uploadNow || (due && upload::configured()))) {   // an upload would freeze the party

@@ -77,7 +77,7 @@ during each upload.
 `tools/make-born-sound.py` from a Piper `en_US-ljspeech-high` voice (public domain).
 
 Keys on the serial monitor, **no Enter**, as on the Project 1 gateway: `s` status, `t` next TICK now, `f` switches
-between 30 s and one-hour TICKs, `a` alien encounter and `n` space anomaly where the first probe is, `u` upload to the website now, `b` celebrates a birth (sound and screen), `m` sound on or off, `h` help.
+between 30 s and one-hour TICKs, `a` alien encounter and `n` space anomaly where the first probe is, `u` upload to the website now, `b` celebrates a birth (sound and screen), `j` writes today's journal so far and uploads it, `m` sound on or off, `h` help.
 
 Lines starting with `:`, then Enter: `:every N` (seconds between TICKs), `:alien [star]`, `:anomaly [star]`,
 `:newworld` (every probe starts a new life).

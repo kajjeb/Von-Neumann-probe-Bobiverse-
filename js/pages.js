@@ -97,8 +97,24 @@ function traitTable(p) {
     `<tr><td>${n}</td><td class="bar">${bar(p.traits?.[k])}</td><td>${p.traits?.[k] ?? "?"}</td></tr>`).join("")}</table>`;
 }
 
+// The daily "Bobiverse updates!!!": the gateway writes the words, the page only lays them out.
+function edition(x) {
+  return `<article><h3>${esc(x.headline)} <small>${esc(x.date)}</small></h3><p>${esc(x.log)}</p>` +
+    (x.others ? `<p>${esc(x.others)}</p>` : "") +
+    (x.world ? `<p>${esc(x.world)}</p>` : "") + `</article>`;
+}
+function renderDaily(fleet) {
+  const [latest, ...older] = fleet.editions || [];
+  $("daily").hidden = !latest;
+  if (!latest) return;
+  $("edition").innerHTML = edition(latest);
+  $("older").hidden = !older.length;
+  $("olderList").innerHTML = older.map(edition).join("");
+}
+
 // ---- Pages -----------------------------------------------------------------
 function renderHome(fleet) {
+  renderDaily(fleet);
   $("news").innerHTML = (fleet.journal || []).slice(0, 5).map((e) => entry(fleet, e)).join("");
   $("homeCards").innerHTML = fleet.probes.map((p) => card(fleet, p)).join("");
   // Arrivals, newest first, and the founder's kit.

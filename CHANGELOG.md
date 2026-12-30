@@ -3,6 +3,8 @@
 Firmware versions, one line each: `version  date  firmware: what changed`. The scheme is in the README under
 "Firmware versions".
 
+- 2.6.5  2026-12-29  gateway: journal lines vary with the probe's mood; once a day at 6 PM a "Bobiverse
+  updates!!!" edition about the most active probe, shown on the site; key `j` writes one now.
 - 2.6.4  2026-12-29  gateway: every probe gets an ID, birth star and number (`SOL-1`), shown on serial, screen
   and site. A new world starts. Radio protocol 2: flash the probe too.
 - 2.3.3  2026-12-29  probe: learns its ID from BobNet; the first probe is now "Bob". Its flight starts again;
