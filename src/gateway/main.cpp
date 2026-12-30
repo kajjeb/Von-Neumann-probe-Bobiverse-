@@ -31,7 +31,7 @@
 #include "RadioCare.h"
 #include "Upload.h"
 
-#define FW_VERSION "2.6.0"
+#define FW_VERSION "2.6.1"
 #ifndef BOB_CHANNEL
 #define BOB_CHANNEL 1   // WiFi channel; probes search all 13 for it
 #endif
@@ -48,7 +48,7 @@ static neuroevo::PreferencesStorage storage("bobnet");
 static EspNowRadio radio;
 static BobNet net(radio);
 static Chronicle chronicle;   // trail and journal for the website
-static constexpr const char* kLogKey = "log1";   // change the number if boblink::Chronicle changes
+static constexpr const char* kLogKey = "log2";   // change the number if boblink::Chronicle changes
 static uint32_t lastTickMs = 0, nextUploadMs = 0;
 static bool uploadNow = false;
 static char line[24];

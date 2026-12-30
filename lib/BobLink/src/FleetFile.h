@@ -26,9 +26,11 @@ struct Entry {
     uint8_t mac[2];    // last two bytes of its address
 };
 
+static_assert(bobsim::kNumStars <= 64, "Track::visited has one bit per star");
+
 struct Track {   // one probe's history
     uint8_t mac[2];
-    uint32_t visited;            // bit n set = has been at star n
+    uint64_t visited;            // bit n set = has been at star n
     uint8_t trail[kTrailLen];    // stars in the order reached
     uint8_t trailLen;
     int8_t to;                   // where it is flying to, -1 = not flying
@@ -130,7 +132,7 @@ private:
             t.trailLen--;
         }
         t.trail[t.trailLen++] = (uint8_t)star;
-        t.visited |= 1u << star;
+        t.visited |= 1ull << star;
     }
 };
 
@@ -238,7 +240,7 @@ inline std::string fleetJson(const BobNet& net, const Chronicle& c, const char* 
     for (int i = 0; i < net.probes(); i++) out += (i ? "," : "") + probeJson(net.probe(i), c, stars, w);
     // Things at stars: the relay, the current event, and what probes have found where they have been.
     out += "],\"sites\":[{\"star\":\"Sol\",\"kind\":\"hub\"}";
-    uint32_t visited = 0;
+    uint64_t visited = 0;
     for (int i = 0; i < c.trackCount; i++) visited |= c.tracks[i].visited;
     for (int s = 1; s < bobsim::kNumStars; s++) {
         const bool seen = (visited >> s) & 1;

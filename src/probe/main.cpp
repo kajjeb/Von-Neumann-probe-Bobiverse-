@@ -24,7 +24,7 @@
 #include "ProbeLink.h"
 #include "RadioCare.h"
 
-#define FW_VERSION "2.3.1"
+#define FW_VERSION "2.3.2"
 
 using namespace bobsim;
 
@@ -45,7 +45,7 @@ static boblink::ProbeLink net(radio);
 static boblink::Life life;
 // Its own namespace, so "erase" (the brain) does not end the probe's life.
 static neuroevo::PreferencesStorage lifeStorage("bob_life");
-static constexpr const char* kLifeKey = "life1";   // change the number if boblink::Life changes
+static constexpr const char* kLifeKey = "life2";   // change the number if boblink::Life changes
 static BrainGenome pilot;          // a copy of the champion that steers the live flight
 static uint32_t probeSeed = 1;     // from the MAC: this probe's birth traits
 static char probeName[9] = "Bob1";
