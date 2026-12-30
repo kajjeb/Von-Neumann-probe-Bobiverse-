@@ -38,7 +38,7 @@
 #include "Sound.h"
 #include "Upload.h"
 
-#define FW_VERSION "2.6.3"
+#define FW_VERSION "2.6.4"
 #ifndef BOB_CHANNEL
 #define BOB_CHANNEL 1   // WiFi channel; probes search all 13 for it
 #endif
@@ -50,7 +50,7 @@ static constexpr uint32_t kTickSeconds = 300;
 // ---- Seconds between uploads to the website. 600 = ten minutes; do not go much under that. ----
 static constexpr uint32_t kUploadSeconds = 600;
 
-static constexpr const char* kKey = "world1";
+static constexpr const char* kKey = "world2";   // change the number if boblink::World changes
 static neuroevo::PreferencesStorage storage("bobnet");
 static EspNowRadio radio;
 static BobNet net(radio);
@@ -107,7 +107,9 @@ static void printProbe(const Probe& p) {
     char name[sizeof r.name + 1] = {};
     memcpy(name, r.name, sizeof r.name);
     static const char* const kChoices[] = {"explore", "travel", "replicate"};
-    Serial.printf("  %-8s %02X%02X: TICK %lu, ", name, p.mac.b[4], p.mac.b[5], (unsigned long)r.lastTick);
+    char id[kIdText];
+    idText(p.id, id);
+    Serial.printf("  %-8s %-9s %02X%02X: TICK %lu, ", name, id, p.mac.b[4], p.mac.b[5], (unsigned long)r.lastTick);
     if (r.lastTick == 0) Serial.print("just joined");
     else if (r.at >= 0) Serial.printf("at %s", starName(r.at));
     else Serial.printf("flying %s -> %s", starName(r.from), starName(r.to));
@@ -255,9 +257,10 @@ void loop() {
     handleSerial();
     tttlink::Frame f;
     while (radio.receive(f)) {
-        bool joined = false;
-        const int i = net.onReceive(f.peer, f.data, f.len, millis(), &joined);
+        bool joined = false, named = false;
+        const int i = net.onReceive(f.peer, f.data, f.len, millis(), &joined, &named);
         if (i < 0) continue;
+        if (named) save();   // the ID must survive a restart
         if (joined) Serial.println("[probe] joined:");
         printProbe(net.probe(i));
         redraw = true;

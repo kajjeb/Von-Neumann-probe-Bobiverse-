@@ -77,7 +77,7 @@ const travels = (p) => (p.trail ? `<p>Stars visited: ${p.visited ?? p.trail.leng
 function card(fleet, p) {
   const parent = byId(fleet, p.parent);
   return `<button class="card" data-id="${esc(p.id)}" style="--c:${colorOf(fleet, p)}">
-    <b>${esc(p.name)}</b> <span class="state ${esc(p.state)}">${STATE[p.state] || esc(p.state)}</span><br>
+    <b>${esc(p.name)}</b> <small>${esc(p.id)}</small> <span class="state ${esc(p.state)}">${STATE[p.state] || esc(p.state)}</span><br>
     <small>${esc(where(p))}</small><br>
     <small>gen ${p.generation} · ${parent ? "copy of " + esc(parent.name) : "first of its line"}</small>
   </button>`;
@@ -142,7 +142,7 @@ function renderBios(fleet) {
     const parent = byId(fleet, p.parent), founder = founderOf(fleet, p);
     const kids = fleet.probes.filter((q) => q.parent === p.id).map((q) => esc(q.name)).join(", ") || "none yet";
     return `<article class="bio" style="--c:${colorOf(fleet, p)}">
-      <h3>${esc(p.name)} <small>#${esc(p.id)}</small></h3>
+      <h3>${esc(p.name)} <small>${esc(p.id)}</small></h3>
       <p>Line of ${esc(founder.name)} · generation ${p.generation}${parent ? " · copy of " + esc(parent.name) : " · founder"}
         · copies: ${kids}<br>
         Faction: ${esc(factionOf(p).name)}${isElder(p) ? " · sits on the Council" : ""} · drift ${drift(fleet, p)}

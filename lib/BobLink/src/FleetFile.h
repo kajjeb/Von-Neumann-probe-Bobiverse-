@@ -178,6 +178,13 @@ inline std::string hex4(const uint8_t* mac) {
     return buf;
 }
 
+// The probe's key in the file: its ID ("SOL-1"), or the end of its address if it has none.
+inline std::string probeKey(const World& w, const uint8_t* mac) {
+    char id[kIdText];
+    idText(w.idOf(mac), id);
+    return id[0] ? quoted(id) : hex4(mac);
+}
+
 // 0..127 as the file's 0..100.
 inline int percent(int v) { return v <= 0 ? 0 : v * 100 / bobsim::kInputOn; }
 
@@ -208,7 +215,7 @@ inline std::string probeJson(const Probe& p, const Chronicle& c, const bobsim::S
     const bool flying = r.to >= 0 && r.at < 0;
     char name[sizeof r.name + 1] = {};
     memcpy(name, r.name, sizeof r.name);
-    std::string out = "{\"id\":" + hex4(p.mac.b + 4) + ",\"name\":" + quoted(name) +
+    std::string out = "{\"id\":" + probeKey(w, p.mac.b + 4) + ",\"name\":" + quoted(name) +
                       ",\"avatar\":\"captain\",\"parent\":null,\"generation\":0,\"state\":";
     out += flying ? "\"travel\"" : r.choice == 2 ? "\"replicate\"" : "\"explore\"";
     out += ",\"at\":" + (flying ? std::string("null") : star(r.at));
@@ -261,7 +268,7 @@ inline std::string fleetJson(const BobNet& net, const Chronicle& c, const char* 
     out += "],\"journal\":[";
     for (int i = c.entryCount - 1; i >= 0; i--) {   // newest first
         const Entry& e = c.entries[i];
-        out += "{\"time\":" + isoTime(e.time) + ",\"probe\":" + (e.name[0] ? hex4(e.mac) : std::string("null")) +
+        out += "{\"time\":" + isoTime(e.time) + ",\"probe\":" + (e.name[0] ? probeKey(w, e.mac) : std::string("null")) +
                ",\"kind\":\"" + kindName(e.kind) + "\",\"en\":" + quoted(entryText(e).c_str(), 120) + "}";
         if (i) out += ",";
     }

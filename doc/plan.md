@@ -48,7 +48,10 @@ extra-terrestrial encounter, ore, mood**. Together they give each probe a person
 - **5 SuperMini nodes.** Each board is a node that holds a population of probes, not a single probe.
 - **5 founders** (changed by the [ten phases](#implementation-plan-ten-phases-kajjeb-2026-12-28): one founder, Bob1). Each node starts with one original probe, the founder of its line. Names to be picked
   (kajjeb's examples: Bob, Riker, Bill, Mario).
-- **IDs.** Every probe gets a sequential ID in its line (`Bob_1`, `Bob_2`, ...). The ID never changes.
+- **IDs (kajjeb, 2026-12-29).** Every probe gets a permanent ID: a short code for the star it was born at and its
+  number among the probes born there (`SOL-1` is Bob, then for example `EPSERI-1`). BobNet hands IDs out, so two
+  probes never share one. This replaces the per-line `Bob_1`, `Bob_2` of 2026-12-09. The codes are in
+  [data/stars.json](../data/stars.json).
 - **Names (kajjeb, 2026-12-09).** At birth or replication a probe picks a name from a list, as the probes in the
   books pick names from geek lore rather than at random. The list, [data/names.json](../data/names.json),
   holds names from everything good, fun, geeky and nerdy: Star Wars, Star Trek, Lord of the Rings, the
@@ -63,6 +66,15 @@ extra-terrestrial encounter, ore, mood**. Together they give each probe a person
   3. Take the five closest names and pick one of them at random, so probes alike in personality do not
      all end up with the same kind of name.
   A copy's inputs drift from its parent's, so its name drifts too, which shows the drift on the site.
+- **Step d: a copy's ID and name (kajjeb, 2026-12-29).**
+  1. A probe decides to replicate and builds its copy.
+  2. BobNet issues the copy's ID.
+  3. The new probe chooses its own name from the list, according to its inputs.
+
+  The first one, `SOL-1`, is always Bob (kajjeb, 2026-12-29); only later probes choose.
+
+  So the name list goes on every node, and BobNet tells the new probe which names are taken. If BobNet is out of
+  reach, the copy waits for its ID and name until they reconnect.
 - **Replication stays on the node.** A probe that chooses to replicate makes its copy inside its own node.
   Networks never go over ESP-NOW; only small messages do.
 - **Replication drift.** A copy gets a mutated network and slightly different fixed-at-birth inputs, so each

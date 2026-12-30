@@ -35,7 +35,7 @@ With more than one board plugged in, always name it (`--upload-port PORT` to fla
 builds, uploads, asks you to press RESET, then monitors and logs to `~/dev/Bobiverse-logs/<ID>/`.
 ```
 tools/flash.sh ADAC      # BobNet, the N16R8 gateway (env gateway), port marked USB
-tools/flash.sh 6374      # SuperMini, first probe node, Bob1 (env probe)
+tools/flash.sh 6374      # SuperMini, first probe node, Bob (env probe)
 tools/monitor.sh ADAC    # only the monitor, no flashing
 ```
 Options: `--env ENV`, `--no-monitor`, `--dry-run`. New boards go in `tools/boards.sh`.
@@ -85,10 +85,10 @@ Lines starting with `:`, then Enter: `:every N` (seconds between TICKs), `:alien
 **TICK length:** `kTickSeconds` near the top of `src/gateway/main.cpp`, 300 (five minutes) for now (3600 = one hour). Change
 it and flash again. `f` and `:every` change it only until the gateway restarts.
 
-Expect `[boot] bobnet 2.6.3, flash 16 MB, PSRAM 8 MB`, then `[probe] joined:` once Bob1 finds it, and
+Expect `[boot] bobnet 2.6.4, flash 16 MB, PSRAM 8 MB`, then `[probe] joined:` with `Bob SOL-1` once Bob finds it, and
 `[tick]` lines.
 
-**For step c:** flash both boards, keep both monitors open, Bob1 should report a move
+**For step c:** flash both boards, keep both monitors open, Bob should report a move
 after each TICK (`t` for one at once).
 
 ### Website upload (step f), set up once
@@ -118,10 +118,10 @@ The `probe` firmware (folder `src/probe/`) evolves one probe brain on the board,
 while it keeps learning.
 
 Commands on the serial monitor, **each followed by Enter** (the monitor does not show what you type): `s` status,
-`m` measure the champion on 200 unseen scenarios, `k` save now, `name X` (up to 8 letters, default `Bob1`),
+`m` measure the champion on 200 unseen scenarios, `k` save now, `name X` (up to 8 letters, default `Bob`; the number is in the ID, which BobNet gives),
 `erase` (erase the saved champion and restart; the flight is kept), `h` help. A better champion is saved at most every 15 minutes.
 
-Expect `[boot] probe 2.3.0` with the sizes of a brain, a probe's world and the evolution, `[load]` (whether a champion
+Expect `[boot] probe 2.3.3` with the sizes of a brain, a probe's world and the evolution, `[load]` (whether a champion
 was saved), then `[flight]`, `[radio]`, `[train]` and `[mem]` every 30 s and every 100 generations. Flashing this
 version keeps the champion saved by step b.
 

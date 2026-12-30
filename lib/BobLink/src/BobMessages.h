@@ -10,8 +10,10 @@
 // Networks (the probe's weights) are never sent.
 #include <stddef.h>
 #include <stdint.h>
+#include <stdio.h>
 #include <string.h>
 
+#include "BobSim.h"  // kStars, for the star code in an ID
 #include "Radio.h"   // NeuroEvo's radio interface: send bytes to a MAC address
 
 namespace boblink {
@@ -20,7 +22,7 @@ using tttlink::Mac;
 using tttlink::Radio;
 
 constexpr uint8_t kMagic = 0x42;   // 'B': tells our packets from Tic-Tac-Toe's ('T') and strangers'
-constexpr uint8_t kVersion = 1;    // bump when a layout or a meaning changes
+constexpr uint8_t kVersion = 2;    // bump when a layout or a meaning changes
 constexpr uint8_t kMaxProbes = 5;  // the five SuperMini nodes
 
 enum class Type : uint8_t { Tick = 1, Report = 2 };
@@ -31,6 +33,13 @@ constexpr uint8_t kNoChoice = 255;   // the probe has not chosen anything yet
 struct Header {
     uint8_t magic, version, type;
     uint16_t seq;   // Report: the sender's message number. Tick: unused (see ack)
+};
+
+// A probe's ID: the star it was born at and its number among the probes born there, e.g. SOL-1.
+// BobNet hands them out, so two probes never share one. num = 0 means no ID yet.
+struct ProbeId {
+    uint8_t star;   // index in bobsim::kStars
+    uint16_t num;
 };
 
 struct Tick {
@@ -44,6 +53,7 @@ struct Tick {
     uint8_t event;       // Event
     int8_t eventStar;    // index in bobsim::kStars, -1 without an event
     uint8_t eventLeft;   // TICKs the event still lasts
+    ProbeId id;          // the probe's ID (replies only)
 };
 
 struct Report {
@@ -66,6 +76,14 @@ struct Report {
 
 static_assert(sizeof(Tick) <= tttlink::kMaxMessage, "must fit a radio frame (tttlink::Frame)");
 static_assert(sizeof(Report) <= tttlink::kMaxMessage, "must fit a radio frame (tttlink::Frame)");
+
+constexpr size_t kIdText = 16;   // room for the longest "CODE-number"
+
+// Writes the ID as text ("SOL-1"), or an empty string when there is none.
+inline void idText(const ProbeId& id, char (&out)[kIdText]) {
+    if (id.num == 0 || id.star >= bobsim::kNumStars) out[0] = '\0';
+    else snprintf(out, kIdText, "%s-%u", bobsim::kStars[id.star].code, (unsigned)id.num);
+}
 
 template <typename T>
 void stamp(T& msg, Type type, uint16_t seq) {

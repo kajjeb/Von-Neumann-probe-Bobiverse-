@@ -107,7 +107,7 @@ struct Pair {
                 if (life.advance(t, 3, travel, nullptr) || !born) {
                     Report r = {};
                     life.fill(r);
-                    memcpy(r.name, "Bob1", 4);
+                    memcpy(r.name, "Bob", 3);
                     link.setReport(r);
                     link.report(now, 0);
                 }
@@ -139,6 +139,49 @@ void test_probe_joins_and_follows_ticks() {
     p.run(30000);
     TEST_ASSERT_TRUE(p.link.connected());
     TEST_ASSERT_EQUAL(p.net.world().tick, p.life.lastTick);   // caught up
+}
+
+// BobNet numbers each new board once, the probe learns its ID, and the site file uses it.
+void test_probe_gets_an_id_and_keeps_it() {
+    Pair p;
+    World w;
+    w.seed = 99;
+    w.intervalS = 10;
+    p.net.begin(w, 0);
+    p.run(BobNet::kFirstTickMs + 15000);
+    char id[kIdText];
+    idText(p.life.id, id);
+    TEST_ASSERT_EQUAL_STRING("SOL-1", id);
+    TEST_ASSERT_EQUAL(1, p.net.world().bornCount);   // many reports, one ID
+
+    // A second board gets the next number; after a gateway restart the first keeps its own.
+    Report r = {};
+    stamp(r, Type::Report, 1);
+    static const Mac kOther = {{3, 3, 3, 3, 3, 3}};
+    BobNet again(p.gwRadio);
+    again.begin(p.net.world(), 0);
+    bool named = false;
+    again.onReceive(kOther, reinterpret_cast<const uint8_t*>(&r), sizeof r, 0, nullptr, &named);
+    TEST_ASSERT_TRUE(named);
+    TEST_ASSERT_EQUAL(2, again.probe(0).id.num);
+    again.onReceive(kProbe, reinterpret_cast<const uint8_t*>(&r), sizeof r, 0, nullptr, &named);
+    TEST_ASSERT_FALSE(named);
+    TEST_ASSERT_EQUAL(1, again.probe(1).id.num);
+
+    static Chronicle log;
+    log.startWorld(99);
+    log.note(p.net.probe(0).mac, p.net.probe(0).last, 0);
+    TEST_ASSERT_TRUE(fleetJson(p.net, log, "2.6.3", 0).find("{\"id\":\"SOL-1\",\"name\":\"Bob\"") != std::string::npos);
+
+    p.life.advance(makeTick(1, 100), 3, travel, nullptr);   // a new world: the old ID is gone
+    TEST_ASSERT_EQUAL(0, p.life.id.num);
+}
+
+// Star codes make the IDs, so no two stars may share one.
+void test_star_codes_are_unique() {
+    for (int a = 0; a < bobsim::kNumStars; a++)
+        for (int b = a + 1; b < bobsim::kNumStars; b++)
+            TEST_ASSERT_TRUE(strcmp(bobsim::kStars[a].code, bobsim::kStars[b].code) != 0);
 }
 
 void test_a_commanded_event_starts_with_the_next_tick() {
@@ -214,6 +257,8 @@ int main(int, char**) {
     RUN_TEST(test_probe_joins_and_follows_ticks);
     RUN_TEST(test_a_commanded_event_starts_with_the_next_tick);
     RUN_TEST(test_fleet_file_records_the_flight);
+    RUN_TEST(test_probe_gets_an_id_and_keeps_it);
+    RUN_TEST(test_star_codes_are_unique);
     RUN_TEST(test_a_bob_is_born_once_and_again_for_a_copy);
     UNITY_END();
     return 0;
