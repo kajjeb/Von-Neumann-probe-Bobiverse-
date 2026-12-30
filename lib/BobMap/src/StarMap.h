@@ -10,6 +10,8 @@
 #include <stdio.h>
 #include <string.h>
 
+#include <bitset>
+
 #include "BobNet.h"
 #include "FleetFile.h"   // Chronicle: where each probe has been
 
@@ -40,16 +42,19 @@ constexpr uint16_t kProbeColours[boblink::kMaxProbes] = {
     rgb(88, 224, 255), rgb(255, 176, 0), rgb(141, 255, 106), rgb(255, 110, 199), rgb(197, 140, 255)};
 
 // The spectral class of each star in bobsim::kStars, same order (data/stars.json "type", first letter).
+// A star added to the list but not here is still drawn, in white and with no class shown.
 constexpr char kClasses[] = "GGMMMAKKFMKGKAGGGGAAFFKGFK";
-static_assert(sizeof(kClasses) - 1 == bobsim::kNumStars, "one class letter per star");
+inline char starClass(int s) { return s < (int)sizeof(kClasses) - 1 ? kClasses[s] : '?'; }
+using StarSet = std::bitset<bobsim::kNumStars>;   // one yes/no per star, however many there are
 
 inline uint16_t starColour(int s) {
-    switch (kClasses[s]) {
+    switch (starClass(s)) {
         case 'A': return rgb(207, 224, 255);
         case 'F': return rgb(246, 243, 255);
         case 'G': return rgb(255, 233, 168);
         case 'K': return rgb(255, 194, 122);
-        default: return rgb(255, 143, 112);   // M, red dwarfs
+        case 'M': return rgb(255, 143, 112);   // red dwarfs
+        default: return kText;
     }
 }
 
@@ -102,8 +107,8 @@ struct Scene {
     ProbeView probes[boblink::kMaxProbes];
     int count = 0;
     uint32_t tick = 0, secondsToTick = 0;
-    uint32_t visited = 1;              // bit n = some probe has been at star n; Sol always
-    uint32_t anomaly = 0, alien = 0;   // bit n = reported at star n
+    StarSet visited{1};           // star n: some probe has been there; Sol always
+    StarSet anomaly, alien;       // star n: reported there
 };
 
 inline bool validStar(int s) { return s >= 0 && s < bobsim::kNumStars; }
@@ -115,11 +120,11 @@ inline Scene makeScene(const boblink::BobNet& net, const boblink::Chronicle& log
     const bobsim::Sim stars(w.seed);   // the same stars the probes fly among
     sc.tick = w.tick;
     sc.secondsToTick = net.msToNextTick(nowMs) / 1000;
-    for (int i = 0; i < log.trackCount; i++) sc.visited |= log.tracks[i].visited;
+    for (int i = 0; i < log.trackCount; i++) sc.visited |= StarSet(log.tracks[i].visited);
     for (int s = 1; s < bobsim::kNumStars; s++) {
-        const bool seen = (sc.visited >> s) & 1, now = w.eventStar == s;
-        if ((seen && stars.system(s).anomaly) || (now && w.event == (uint8_t)boblink::Event::Anomaly)) sc.anomaly |= 1u << s;
-        if ((seen && stars.system(s).alien) || (now && w.event == (uint8_t)boblink::Event::Alien)) sc.alien |= 1u << s;
+        const bool seen = sc.visited[s], now = w.eventStar == s;
+        if ((seen && stars.system(s).anomaly) || (now && w.event == (uint8_t)boblink::Event::Anomaly)) sc.anomaly.set(s);
+        if ((seen && stars.system(s).alien) || (now && w.event == (uint8_t)boblink::Event::Alien)) sc.alien.set(s);
     }
     for (int i = 0; i < net.probes(); i++) {
         const boblink::Probe& p = net.probe(i);
@@ -214,7 +219,7 @@ public:
 
 private:
     static constexpr int kButton = 28;
-    static constexpr int kMaxBoxes = 72;   // 26 stars, 5 probes, their names, the buttons
+    static constexpr int kMaxBoxes = 2 * bobsim::kNumStars + 2 * boblink::kMaxProbes + 4;   // dots, names, buttons
     struct Box {
         int x, y, w, h;
     };
@@ -295,13 +300,13 @@ private:
     void starDot(Canvas& c, const Scene& sc, int s) {
         const Screen at = camera.project(starPoint(s));
         if (!near(at)) return;
-        const bool seen = (sc.visited >> s) & 1;
+        const bool seen = sc.visited[s];
         const uint16_t colour = starColour(s);
         c.disc(at.x, at.y, seen ? 5 : 3, fade(colour, 30));   // the glow
         c.disc(at.x, at.y, seen ? 3 : 2, colour);
         if (s == star_) c.circle(at.x, at.y, 9, kText);
-        if ((sc.anomaly >> s) & 1) c.fill(at.x + 3, at.y - 6, 3, 3, kAnomalyTag);
-        if ((sc.alien >> s) & 1) c.fill(at.x - 6, at.y - 6, 3, 3, kAlienTag);
+        if (sc.anomaly[s]) c.fill(at.x + 3, at.y - 6, 3, 3, kAnomalyTag);
+        if (sc.alien[s]) c.fill(at.x - 6, at.y - 6, 3, 3, kAlienTag);
         if (seen || camera.zoom >= 1.8f) take(at.x - 3, at.y - 3, 6, 6);   // keep names off the dot
     }
 
@@ -368,10 +373,12 @@ private:
             snprintf(second, sizeof second, "hull %u  ore %u  mood %d", p.hull, p.ore, p.mood);
         } else {
             const Point p = starPoint(star_);
-            snprintf(first, sizeof first, "%s  %c star", bobsim::kStars[star_].name, kClasses[star_]);
-            const char* found = (sc.alien >> star_) & 1 ? "  alien" : (sc.anomaly >> star_) & 1 ? "  anomaly" : "";
+            const char cls = starClass(star_);
+            if (cls == '?') snprintf(first, sizeof first, "%s", bobsim::kStars[star_].name);
+            else snprintf(first, sizeof first, "%s  %c star", bobsim::kStars[star_].name, cls);
+            const char* found = sc.alien[star_] ? "  alien" : sc.anomaly[star_] ? "  anomaly" : "";
             snprintf(second, sizeof second, "%.1f ly from Sol  %s%s", (double)sqrtf(p.x * p.x + p.y * p.y + p.z * p.z),
-                     (sc.visited >> star_) & 1 ? "visited" : "not visited", found);
+                     sc.visited[star_] ? "visited" : "not visited", found);
         }
         const int w = kWidth - 2 * kButton - 16;
         c.fill(4, kHeight - kButton - 4, w, kButton, kPanel);
@@ -384,14 +391,14 @@ private:
     // named only when zoomed in: all 26 names at once do not fit on this screen.
     void names(Canvas& c, const Scene& sc) {
         for (int i = 0; i < sc.count; i++) label(c, sc.probes[i].name, spot_[i].x, spot_[i].y, kProbeColours[i]);
-        uint32_t important = sc.visited | sc.anomaly | sc.alien;
+        StarSet important = sc.visited | sc.anomaly | sc.alien;
         for (int i = 0; i < sc.count; i++)
-            if (sc.probes[i].to >= 0) important |= 1u << sc.probes[i].to;
-        if (star_ >= 0) important |= 1u << star_;
+            if (sc.probes[i].to >= 0) important.set(sc.probes[i].to);
+        if (star_ >= 0) important.set(star_);
         for (int pass = 0; pass < 2; pass++) {
             if (pass == 1 && camera.zoom < 1.8f) return;
             for (int s = 0; s < bobsim::kNumStars; s++) {
-                if ((int)((important >> s) & 1) == pass) continue;
+                if ((int)important[s] == pass) continue;
                 const Screen at = camera.project(starPoint(s));
                 if (near(at)) label(c, bobsim::kStars[s].name, at.x, at.y, pass ? kDim : kText);
             }

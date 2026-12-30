@@ -71,7 +71,7 @@ void test_scene_places_a_flying_probe_between_the_stars() {
     TEST_ASSERT_EQUAL(11, sc.probes[0].to);
     const float x = sc.probes[0].where.x, a = bobmap::starPoint(6).x, b = bobmap::starPoint(11).x;
     TEST_ASSERT_TRUE(x > a && x <= b);
-    TEST_ASSERT_TRUE(sc.visited & (1u << 6));
+    TEST_ASSERT_TRUE(sc.visited[6]);
     TEST_ASSERT_TRUE(sc.probes[0].trailLen >= 2);
 }
 
