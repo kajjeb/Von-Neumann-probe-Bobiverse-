@@ -62,7 +62,13 @@ pio run -e train -t exec      # evolve a probe brain and measure it (a few minut
 
 ## BobNet, the N16R8 gateway (step c)
 The `gateway` firmware (folder `src/gateway/`) keeps the world's clock and talks to the probes over ESP-NOW
-([doc/radio.md](doc/radio.md)). The screen stays dark until step e.
+([doc/radio.md](doc/radio.md)), and shows the star map on the 2.8" screen (step e).
+
+**Screen:** tap a star or a probe to see what it is and centre on it, tap empty space to go back to Sol, drag to
+turn, **-** and **+** zoom. All star names show once zoomed in. ADAC keeps the touch calibration from Project 1; on a
+board without one, tap the centre of each cross. Hold a finger on the screen at power-up to calibrate again.
+Upside down: change `kRotation` in `src/gateway/Screen.h` from 1 to 3. The screen holds still for a few seconds
+during each upload.
 
 Keys on the serial monitor, **no Enter**, as on the Project 1 gateway: `s` status, `t` next TICK now, `f` switches
 between 30 s and one-hour TICKs, `a` alien encounter and `n` space anomaly where the first probe is, `u` upload to the website now, `h` help.
@@ -73,7 +79,7 @@ Lines starting with `:`, then Enter: `:every N` (seconds between TICKs), `:alien
 **TICK length:** `kTickSeconds` near the top of `src/gateway/main.cpp`, 300 (five minutes) for now (3600 = one hour). Change
 it and flash again. `f` and `:every` change it only until the gateway restarts.
 
-Expect `[boot] bobnet 2.6.0, flash 16 MB, PSRAM 8 MB`, then `[probe] joined:` once Bob1 finds it, and
+Expect `[boot] bobnet 2.6.1, flash 16 MB, PSRAM 8 MB`, then `[probe] joined:` once Bob1 finds it, and
 `[tick]` lines.
 
 **For step c:** flash both boards, keep both monitors open, Bob1 should report a move

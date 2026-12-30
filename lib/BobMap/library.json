@@ -1,0 +1,5 @@
+{
+  "name": "BobMap",
+  "version": "0.1.0",
+  "description": "BobNet's star map for the gateway screen: projection, drawing and touch. No Arduino code."
+}
