@@ -227,6 +227,28 @@ void test_fleet_file_records_the_flight() {
     TEST_ASSERT_EQUAL(0, log.entryCount);
 }
 
+void test_a_bob_is_born_once_and_again_for_a_copy() {
+    Chronicle log;
+    Report r = {};
+    r.at = 0;
+    r.stars = 1;
+    r.lastTick = 1;   // the first report after a new world
+    r.alive = 1;
+    TEST_ASSERT_TRUE(log.isBirth(kProbe, r));
+    log.note(kProbe, r, 0);
+    TEST_ASSERT_EQUAL((int)Kind::Born, log.entries[0].kind);
+    TEST_ASSERT_FALSE(log.isBirth(kProbe, r));
+    r.copies = 1;
+    TEST_ASSERT_TRUE(log.isBirth(kProbe, r));
+    log.note(kProbe, r, 0);
+    TEST_ASSERT_FALSE(log.isBirth(kProbe, r));
+    Chronicle late;   // a probe that has been flying is not a birth
+    r.copies = 0;
+    r.at = 6;
+    r.stars = 3;
+    TEST_ASSERT_FALSE(late.isBirth(kProbe, r));
+}
+
 int main(int, char**) {
     UNITY_BEGIN();
     RUN_TEST(test_life_is_born_then_catches_up);
@@ -237,6 +259,7 @@ int main(int, char**) {
     RUN_TEST(test_fleet_file_records_the_flight);
     RUN_TEST(test_probe_gets_an_id_and_keeps_it);
     RUN_TEST(test_star_codes_are_unique);
+    RUN_TEST(test_a_bob_is_born_once_and_again_for_a_copy);
     UNITY_END();
     return 0;
 }
