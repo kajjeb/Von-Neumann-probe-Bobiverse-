@@ -177,7 +177,7 @@ The M5Stack CoreP4X has no working ESP-NOW with official firmware, so it is not 
 
 ## BobNet site
 - **Planned site changes (kajjeb, 2026-12-09), part of step f:**
-  - Tabs along the top: **BobNet** (home, latest news), **StarMap** (the 3D star-chart table), **Events**
+  - Tabs along the top: **BobNet** (home, latest news), **StarMap** (the deep-space star map), **Events**
     (event log with headlines and reactions), **Bobiverse** (a menu, below), **The Council** (the Elders),
     **The Project** (how it is built: boards, network, links to the repos).
   - The **Bobiverse** menu has sub-pages (Helpers joins them at step h): **History** (the story of our own fleet as the simulation
@@ -381,9 +381,8 @@ Each step names the old README "Update" it comes from, so nothing from the first
   is done (PR 3). (Updates 6, 7, 8, 9)
   Phase 1 part written (gateway 2.6.0): one live fleet file on the `data` branch every 10 minutes, with trail,
   arrival log and Bob1's starting kit ([data-format.md](data-format.md)). Not yet run on the board.
-  - [ ] **StarMap rework.** The current star-chart table layout is not settled: kajjeb will look at other
-    layouts and choose one before it is rebuilt. The fan Bobiverse map (see "Ideas and references") is a
-    source of ideas, for looks only.
+  - [x] **StarMap rework.** A deep-space map replaces the star-chart table (kajjeb chose it from three looks):
+    glowing stars, follow a probe, replay its last 24 stops. The fan Bobiverse map was a source of ideas, for looks only.
 - [ ] **g. More fleets.** Several SuperMini fleets, each probe's position shared between fleets close to
   real time. (Update 9)
 - [ ] **h. Helpers ("guppies").** Each probe carries small helpers, one per kind of task (PLECO, MOLLY,

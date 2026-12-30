@@ -1,5 +1,5 @@
 // BobNet site: loads the star list and the latest fleet file, switches tabs and
-// runs the StarMap tab (3D map, probe panel, avatar). The other pages are drawn
+// runs the StarMap tab (probe panel, avatar; the map is js/starmap.js). The other pages are drawn
 // by js/pages.js; the 3D parts live in js/bobnet3d.js. Data: doc/data-format.md.
 
 // Which avatar clip fits each moment: happy probes cheer, unhappy ones slump.
@@ -7,13 +7,20 @@ const clipFor = (p) => (p.mood >= 50 ? "victory" : p.mood <= -30 ? "dead" : "idl
 const TABS = ["bobnet", "starmap", "events", "history", "biographies", "factions", "council", "project"];
 const IN_MENU = ["history", "biographies", "factions"]; // the Bobiverse menu
 
+// The traits as bars in the probe's own colour (the text pages keep the block-character table).
+const traitBars = (p) => `<dl class="bars">${[...TRAITS, ["mood", "Mood"]].map(([k, n]) => {
+  const v = k === "mood" ? p.mood : p.traits?.[k];
+  return `<dt>${n}</dt><dd><i style="width:${Math.max(0, Math.min(100, v ?? 0))}%"></i></dd><dd>${v ?? "?"}</dd>`;
+}).join("")}</dl>`;
+
 function info(fleet, p) {
   const parent = byId(fleet, p.parent);
-  return `<h3 style="color:${colorOf(fleet, p)}">${esc(p.name)} <small>#${esc(p.id)}</small></h3>
+  $("probe").style.setProperty("--c", colorOf(fleet, p));
+  return `<h3 style="color:var(--c)">${esc(p.name)} <small>#${esc(p.id)}</small></h3>
     <p>${STATE[p.state] || esc(p.state)} · ${esc(where(p))}<br>
-       generation ${p.generation}${parent ? ", copy of " + esc(parent.name) : ""} · mood ${p.mood ?? "?"}<br>
+       generation ${p.generation}${parent ? ", copy of " + esc(parent.name) : ""}<br>
        ${esc(factionOf(p).name)} · drift ${drift(fleet, p)}</p>
-    ${traitTable(p)}`;
+    ${traitBars(p)}`;
 }
 
 // Tabs: the part after # in the address names the open tab, so links and the
@@ -75,10 +82,11 @@ async function main() {
     B.buildSign($("sign"));
     B.buildGateway($("gateway"));
     avatar = B.buildAvatar($("avatar"));
-    map = B.buildMap($("map"), stars.stars, fleet, COLORS, (id) => select(id));
   } catch (e) {
-    console.warn("No 3D:", e); $("mapNote").hidden = false;
+    console.warn("No 3D:", e);
   }
+  // The map is a flat canvas, so it works even where the 3D models cannot be drawn.
+  map = buildStarMap($("tab-starmap"), stars.stars, fleet, (id) => select(id));
 
   function select(id) {
     const p = byId(fleet, id); if (!p) return;

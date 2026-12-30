@@ -18,7 +18,7 @@ Project 2 of [NeuroEvo](https://github.com/kajjeb/NeuroEvo), which holds the sha
 - **BobNet**: an ESP32-S3 N16R8 as the fleet gateway. It sets the tempo (the TICK), feeds some inputs (a space
   anomaly, an alien encounter) and collects the probes' positions over ESP-NOW.
 - **BobNet site**: a GitHub Pages site (https://kajjeb.github.io/Von-Neumann-probe-Bobiverse-/) with tabs:
-  BobNet (latest news), StarMap (3D star chart of real nearby stars, each probe's avatar), Events, a Bobiverse
+  BobNet (latest news), StarMap (3D deep-space map of real nearby stars with a flight replay, each probe's avatar), Events, a Bobiverse
   menu (History, Biographies, Factions), The Council and The Project.
 
 ## Getting the code
@@ -53,7 +53,8 @@ Von-Neumann-probe-Bobiverse-/   repository root
   index.html, style.css         the BobNet site
   js/bobnet.js                  site logic: loads data/fleet/, switches tabs, runs the StarMap tab
   js/pages.js                   the text pages (home, Events, History, Biographies, Factions, Council)
-  js/bobnet3d.js                3D star-chart table (three.js); bundled into js/bobnet3d.bundle.js
+  js/starmap.js                 the StarMap: stars, probes, trails and replay on a 2D canvas
+  js/bobnet3d.js                header sign, avatars and gateway face (three.js); bundled into js/bobnet3d.bundle.js
   data/stars.json               26 real nearby stars (RA, Dec, distance) from a public catalogue
   data/names.json               names probes pick from at birth (bare names + source tag)
   data/fleet/                   sample fleet file (the live one is on the `data` branch)
@@ -98,9 +99,8 @@ Lettered like Project 1. Each step names the "Update" of the first README roadma
   (`doc/data-format.md`), GitHub only, no server, as the Tic Tac Toe Stadium does; probes on the 3D star-chart
   table with flight-path tails; journal from a sentence bank on the gateway. The first site on sample data
   is done (PR 3). (Updates 6, 7, 8, 9)
-  - [ ] **StarMap rework.** The current star-chart table layout is not settled: kajjeb will look at other
-    layouts and choose one before it is rebuilt. The fan Bobiverse map (see "Ideas and references") is a
-    source of ideas, for looks only.
+  - [x] **StarMap rework.** A deep-space map replaces the star-chart table (kajjeb chose it from three looks):
+    glowing stars, follow a probe, replay its last 24 stops. The fan Bobiverse map was a source of ideas, for looks only.
 - [ ] **g. More fleets.** Several SuperMini fleets, each probe's position shared between fleets close to
   real time. (Update 9)
 - [ ] **h. Helpers ("guppies").** Each probe carries small helpers, one per kind of task (PLECO, MOLLY,
