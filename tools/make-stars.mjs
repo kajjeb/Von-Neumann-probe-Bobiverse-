@@ -15,7 +15,7 @@ const rows = stars.map((s) => {
   // Hundredths of a light year, as whole numbers, so PC and board compute identical distances.
   const [x, y, z] = [Math.cos(dec) * Math.cos(ra), Math.cos(dec) * Math.sin(ra), Math.sin(dec)]
     .map((v) => Math.round(v * s.ly * 100) || 0);
-  return `    {"${s.name}", ${x}, ${y}, ${z}},`;
+  return `    {"${s.name}", ${x}, ${y}, ${z}, ${s.potential}},`;
 });
 
 const header = `#pragma once
@@ -25,9 +25,11 @@ const header = `#pragma once
 namespace bobsim {
 
 // x, y, z: position from Sol in hundredths of a light year.
+// potential: how good a target the star is, 0 to 100 (scored in data/stars.json).
 struct Star {
     const char* name;
     int16_t x, y, z;
+    uint8_t potential;
 };
 
 constexpr Star kStars[] = {
