@@ -1,5 +1,5 @@
 // Firmware for BobNet, the ESP32-S3 N16R8 gateway (board ADAC): the world's clock and events, the radio
-// to the probes (step c), the star map on the screen (step e) and the uploads to the website (step f).
+// to the probes (step c), the star map and the "A Bob is born!" call (step e) and the uploads to the website (step f).
 //
 // Screen: tap a star or probe to see it and centre on it, tap empty space to go back to Sol, drag to
 // turn, - and + zoom. Hold a finger on it at power-up to calibrate the touch again.
@@ -14,6 +14,8 @@
 //   a  an alien encounter where the first probe is
 //   n  a space anomaly, same
 //   u  upload the fleet file to the website now
+//   b  plays "A Bob is born!" now (speaker test)
+//   m  sound on or off
 //   h  help
 // A line starting with ':' is read to the Enter key:
 //   :every N         N seconds between TICKs (10 to 86400)
@@ -33,9 +35,10 @@
 #include "PreferencesStorage.h"
 #include "RadioCare.h"
 #include "Screen.h"
+#include "Sound.h"
 #include "Upload.h"
 
-#define FW_VERSION "2.6.2"
+#define FW_VERSION "2.6.3"
 #ifndef BOB_CHANNEL
 #define BOB_CHANNEL 1   // WiFi channel; probes search all 13 for it
 #endif
@@ -111,7 +114,7 @@ static void status() {
 }
 
 static void help() {
-    Serial.println("keys (no Enter): s status, t TICK now, f 30 s or 1 h TICKs, a alien, n anomaly, u upload, h help");
+    Serial.println("keys (no Enter): s status, t TICK now, f 30 s or 1 h TICKs, a alien, n anomaly, u upload, b born sound, m mute, h help");
     Serial.println("lines (then Enter): :every N, :alien [star], :anomaly [star], :newworld");
 }
 
@@ -140,6 +143,8 @@ static void key(char c) {
     else if (c == 'a') event(Event::Alien, "");
     else if (c == 'n') event(Event::Anomaly, "");
     else if (c == 'u') uploadNow = true;
+    else if (c == 'b') sound::play();
+    else if (c == 'm') Serial.printf("[sound] %s\n", sound::toggleMute() ? "off" : "on");
     else if (c == 'h') help();
 }
 
@@ -215,6 +220,7 @@ void setup() {
     if (!radio.begin(BOB_CHANNEL)) Serial.println("[radio] ESP-NOW did not start");
     radio.setPaced(true);
     screen::begin();
+    if (!sound::begin()) Serial.println("[sound] did not start");
     World w;
     if (storage.read(kKey, &w, sizeof w) != sizeof w) {
         w = World();
@@ -242,6 +248,10 @@ void loop() {
         if (joined) Serial.println("[probe] joined:");
         printProbe(net.probe(i));
         redraw = true;
+        if (chronicle.isBirth(net.probe(i).mac, net.probe(i).last)) {   // before note(), which records it
+            Serial.println("[probe] a Bob is born!");
+            sound::play();
+        }
         if (chronicle.note(net.probe(i).mac, net.probe(i).last, upload::now())) saveLog();
     }
     if (net.poll(millis())) {

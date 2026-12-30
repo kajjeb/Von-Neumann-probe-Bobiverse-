@@ -72,11 +72,20 @@ struct Chronicle {
         if (mac) memcpy(e.mac, mac, 2);
     }
 
+    // True when this report shows a Bob just born: a probe BobNet has no history of that is still
+    // fresh at Sol, or a known probe that has finished a copy. Ask before note(), which records it.
+    bool isBirth(const Mac& mac, const Report& r) const {
+        const Track* t = find(mac);
+        if (t) return r.copies > t->copies;
+        return trackCount < kMaxProbes && r.at == 0 && r.copies == 0 && r.stars <= 1;
+    }
+
     // A probe's report. True when something worth saving happened.
     bool note(const Mac& mac, const Report& r, uint32_t time) {
         if (r.lastTick == 0 && r.at != 0) return false;   // nothing lived yet
         const uint8_t* id = mac.b + 4;
         bool changed = false;
+        const bool fresh = isBirth(mac, r);
         Track* t = const_cast<Track*>(find(mac));
         if (!t) {
             if (trackCount == kMaxProbes) return false;
@@ -88,7 +97,7 @@ struct Chronicle {
             t->copies = r.copies;
             t->visited = 1;   // every probe starts at Sol
             t->trail[t->trailLen++] = 0;
-            if (r.lastTick == 0) add(Kind::Born, 0, r.name, id, time);
+            if (fresh) add(Kind::Born, 0, r.name, id, time);
             changed = true;
         }
         if (r.at >= 0 && r.at < bobsim::kNumStars) {
