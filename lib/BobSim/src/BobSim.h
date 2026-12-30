@@ -61,7 +61,7 @@ constexpr int kFullHull = 100, kMaxOre = 100;   // probes need no fuel
 constexpr int kNewStarPull = 40;     // a star not visited yet
 constexpr int kCuriousPull = 60;     // extra for a new star at full curiosity
 constexpr int kCostPerLy = 8;        // every light year of flight counts against a star
-constexpr int kListPromise = 60;     // this promising or more puts a star on the survey list
+constexpr int kListPotential = 65;   // this potential or more puts a star on the survey list
 constexpr int kListPull = 40;        // extra for a new star on the survey list
 constexpr int kRetreatFear = 32;     // above this fear, a probe also considers going back
 constexpr int kRetreatMood = -16;    // below this mood, the same
@@ -120,8 +120,8 @@ public:
     explicit Sim(uint32_t seed, const Rules& rules = Rules()) : rules_(rules), seed_(seed), at_(rules.startStar) {
         for (int s = 0; s < kNumStars; s++) {
             System& sys = systems_[s];
-            // Half from how promising the star is, half luck.
-            sys.ore = (uint8_t)((kStars[s].promise * rules.maxStarOre / 100 +
+            // Half from the star's potential, half luck.
+            sys.ore = (uint8_t)((kStars[s].potential * rules.maxStarOre / 100 +
                                  mix(seed, kOreDice, s) % (uint32_t)(rules.maxStarOre + 1)) / 2);
             sys.hazard = s == 0 ? 0 : (uint8_t)(mix(seed, kHazardDice, s) % (uint32_t)(rules.maxHazard + 1));
             sys.anomaly = s != 0 && (int)(mix(seed, kAnomalyDice, s) % 100) < rules.anomalyPercent;
@@ -196,12 +196,12 @@ public:
     const System& system(int s) const { return systems_[s]; }
     const Outcome& outcome() const { return out_; }
 
-    // What a probe expects to find at star s: the ore left if it has been there, else how promising the
-    // star looks from Earth (a rough guide: the world's luck decides what is really there).
-    int surveyOre(int s) const { return systems_[s].visited ? systems_[s].ore : kStars[s].promise; }
+    // What a probe expects to find at star s: the ore left if it has been there, else its potential as
+    // seen from Earth (a rough guide: the world's luck decides what is really there).
+    int surveyOre(int s) const { return systems_[s].visited ? systems_[s].ore : kStars[s].potential; }
 
     // How much this probe wants to fly to star s from here, now. Higher is better. A new star on the
-    // survey list (promising) gets a head start, so the closest of those usually wins. The inputs decide:
+    // survey list (high potential) gets a head start, so the closest of those usually wins. The inputs decide:
     //   curiosity    new stars, and whatever the gateway reports there
     //   ambition     rich stars, and more so with an empty hold (every probe wants some ore)
     //   ego          far from Sol, the frontier
@@ -216,7 +216,7 @@ public:
         const bool event = s == eventStar_ && (eventAnomaly_ || eventAlien_);
         int pull = -(int)(hop * kCostPerLy / 100);
         if (!sys.visited) pull += kNewStarPull + curiosity * kCuriousPull / kInputOn;
-        if (!sys.visited && kStars[s].promise >= kListPromise) pull += kListPull;
+        if (!sys.visited && kStars[s].potential >= kListPotential) pull += kListPull;
         pull += surveyOre(s) * (ambition + (kMaxOre - ore_) * kInputOn / kMaxOre) / 256;
         pull += (ego - brotherhood) * (int)(distance(0, s) / 100) / 64;
         if (sys.visited && rules_.maxHazard > 0) pull += fear_ * (rules_.maxHazard - sys.hazard) / rules_.maxHazard;

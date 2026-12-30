@@ -48,10 +48,9 @@ void test_same_seed_same_world_and_result() {
 void test_travel_takes_time() {
     Sim sim(1, calm());
     const int hop = sim.nextStar();
-    TEST_ASSERT_EQUAL(find("Alpha Centauri"), hop);   // the nearest star to Sol
     sim.step(Action::kTravel);
     TEST_ASSERT_EQUAL(-1, sim.at());
-    for (int t = 1; t < 5; t++) sim.step(Action::kReplicate);   // ignored while flying
+    for (int t = 1; t < ticksFor(0, hop, calm()); t++) sim.step(Action::kReplicate);   // ignored while flying
     TEST_ASSERT_EQUAL(hop, sim.at());
     TEST_ASSERT_EQUAL(2, sim.outcome().starsVisited);
     TEST_ASSERT_EQUAL(0, sim.outcome().blocked);
@@ -191,9 +190,9 @@ void test_inputs_shape_the_destination() {
     TEST_ASSERT_GREATER_THAN(loyal, proud);
 }
 
-void test_survey_is_the_promise_until_visited() {
+void test_survey_is_the_potential_until_visited() {
     Sim sim(9, calm());
-    for (int s = 1; s < kNumStars; s++) TEST_ASSERT_EQUAL(kStars[s].promise, sim.surveyOre(s));
+    for (int s = 1; s < kNumStars; s++) TEST_ASSERT_EQUAL(kStars[s].potential, sim.surveyOre(s));
     const int to = sim.nextStar();
     sim.step(Action::kTravel);
     while (sim.at() < 0) sim.step(Action::kExplore);
@@ -242,7 +241,7 @@ int main(int, char**) {
     RUN_TEST(test_ore_input_follows_the_hold);
     RUN_TEST(test_mood_and_fear_move_and_fade);
     RUN_TEST(test_inputs_shape_the_destination);
-    RUN_TEST(test_survey_is_the_promise_until_visited);
+    RUN_TEST(test_survey_is_the_potential_until_visited);
     RUN_TEST(test_most_probes_head_for_the_survey_list);
     RUN_TEST(test_a_reported_event_draws_the_curious);
     return UNITY_END();

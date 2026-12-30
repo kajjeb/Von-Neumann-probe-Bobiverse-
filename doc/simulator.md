@@ -12,7 +12,7 @@ runs in PC tests now and on a SuperMini at step b. It uses whole numbers only, s
 - Choosing to replicate without enough ore becomes an explore.
 - **Hazards:** each star but Sol has a 0 to 5 percent chance per TICK of a hit (10 to 30 off a hull of 100). At 0 the
   probe is lost. Flying is safe.
-- **Ore:** a star holds 0 to 100, half from how promising it is in real life and half luck.
+- **Ore:** a star holds 0 to 100, half from its real-life potential and half luck.
 - **Seeds:** a seed fixes each star's ore, hazard, anomaly and encounter, the probe's five personality values and the
   luck at each star and TICK. Every policy tried on the same seed meets the same world and the same dice.
 
@@ -38,9 +38,10 @@ BobNet reports something at an old one.
 | mood | high: farther; low: back to familiar places |
 | an anomaly or encounter BobNet reports | draws the curious; an encounter repels the fearful |
 
-A star's **promise** (0 to 100) comes from `data/stars.json`: mostly whether it has a belt of dust and rubble, then
-its planets and metals (`tools/make-stars.mjs`). A promise of 60 or more puts it on the survey list: today
-Epsilon Eridani and 82 Eridani. The weights are first guesses, at the top of `lib/BobSim/src/BobSim.h`.
+A star's **potential** (0 to 100) is in `data/stars.json`, which also says how it is scored: sun-like and orange
+stars, belts of dust and rubble, planets and metals count for it. A potential of 65 or more puts it on the survey
+list: today Epsilon Eridani, Tau Ceti and 82 Eridani. Alpha Centauri scores 60: it loses points as a close double
+star. The weights are first guesses, at the top of `lib/BobSim/src/BobSim.h`.
 
 ## Inputs
 | # | Input | In the simulator |
